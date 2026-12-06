@@ -1,3 +1,17 @@
+# Fase 3 — Gestão de divulgação e aquisição
+
+- [x] Ler a especificação substitutiva e os documentos das fases anteriores.
+- [x] Inspecionar conexão, conta administradora, schema, grants, RLS e código de autenticação.
+- [x] Executar testes críticos existentes (65 aprovados) e lint (sem erros).
+- [ ] Concluir pré-checkpoint autenticado e matriz de permissões — bloqueio: sessão do Supabase externo indisponível ao agente; ambiente controlado sem dados fictícios no banco oficial ainda não indicado.
+- [ ] Simplificar navegação e dependências comerciais — aguarda liberação do pré-checkpoint.
+- [ ] Implementar grupos, histórico atômico, direcionamento e disponibilidade — aguarda liberação do pré-checkpoint.
+- [ ] Implementar prova social verificada, CMS e leitura pública restrita — aguarda liberação do pré-checkpoint.
+- [ ] Implementar campanhas, orçamento e links UTM — aguarda liberação do pré-checkpoint.
+- [ ] Preparar contratos e status de integrações futuras, atualizar dashboard — aguarda liberação do pré-checkpoint.
+- [ ] Validar segurança, auditoria, seis larguras e fluxos autenticados; completar guias e checkpoint final — aguarda ambiente de validação e implementação.
+- Não iniciar Fase 4, publicar, criar anúncios ou contratar serviços.
+
 # Fase 2 — Supabase, autenticação e painel administrativo
 
 ## Remoção do Google e acesso por e-mail/senha
@@ -5,7 +19,7 @@
 - [x] Confirmar que a conta indicada já possui perfil ativo e papel admin; não criar duplicata.
 - [x] Remover login Google, callback e diagnóstico de IA associado; manter login por e-mail/senha.
 - [x] Validar regressão (59 testes), lint sem erros, compilação automática e login/recuperação em 320/619/1440 px; callback Google retorna 404.
-- [ ] Confirmar primeiro acesso com a conta real — bloqueio: e-mail confirmado; definição pessoal da senha pendente.
+- [x] Confirmar que a conta real está ativa, com e-mail confirmado e senha definida por seu titular; primeira validação independente do painel ainda pendente.
 
 - [x] Validar conexão com o Supabase externo `hkqxsozohsgitbobgkhq`, schema vazio e variáveis presentes.
 - [x] Criar modelo de dados, relacionamentos, constraints, índices, auditoria e RLS.
@@ -14,7 +28,7 @@
 - [x] Adicionar serviços, validações e testes de regras e segurança.
 - [x] Executar regressão da landing, testes, TypeScript, lint, build e navegador sem sessão.
 - [x] Atualizar documentação e entregar checkpoint; não iniciar Fase 3 nem publicar.
-- [ ] Validar login/logout, recuperação e painel com conta administrativa real — bloqueio: e-mail confirmado; senha e autenticação pessoal do proprietário pendentes, sessão externa indisponível ao agente.
+- [ ] Validar login/logout, recuperação e painel com conta administrativa real — bloqueio: sessão externa indisponível ao agente; conta ativa e senha definida confirmadas por consulta, não por login independente.
 - [ ] Validar constraints/FKs e RLS com admin/editor/inativo/sem perfil em ambiente controlado — bloqueio: ambiente e sessões apropriadas não fornecidos; sem autorização para usuários de teste em produção.
 
 # Fase 1.1 — Refinamento

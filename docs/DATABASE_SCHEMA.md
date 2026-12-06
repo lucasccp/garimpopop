@@ -2,6 +2,12 @@
 
 Backend oficial externo: `hkqxsozohsgitbobgkhq`. Schema inicialmente vazio, sem usuários Auth nem buckets Storage. Não se utilizam dados do antigo Cloud ou de outro aplicativo.
 
+## Pré-checkpoint da Fase 3
+
+Schema real revisado em 06/12/2026: 12 tabelas com RLS e grants privados preservados, constraints/FKs validadas no catálogo; quatro migrations existentes (incluindo associação do administrador) revisadas. Conta real ativa com e-mail confirmado e senha definida. Zero registros nas tabelas operacionais/comerciais/configurações/analytics; duas linhas de auditoria. Nenhuma migration ou dado inserido nesta rodada.
+
+`marketplaces`, `featured_offers` e `showcase_products` são legadas para o novo escopo e permanecem intactas; dependências em `SCOPE_REVISION.md`. Convites ainda têm validação legada ampla; hostname exato e novas operações atômicas/CMS/UTM serão implementados somente após liberação do pré-checkpoint.
+
 ## Tabelas e contratos
 
 As 11 tabelas do pedido foram criadas, mais `user_roles`, necessária para separar permissões do perfil. Todas são privadas, têm UUID, timestamp com timezone, grants explícitos e RLS.

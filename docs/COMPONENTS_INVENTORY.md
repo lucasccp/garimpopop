@@ -1,5 +1,7 @@
 # Components Inventory
 
+Pré-checkpoint Fase 3 (06/12/2026): nenhum componente criado, removido ou alterado. A simplificação dos módulos comerciais e os formulários/CMS/integrações previstos ainda aguardam validação autenticada e de permissões. O inventário abaixo registra o estado existente; não representa funcionalidades novas entregues.
+
 Todos em `src/components/landing/`.
 
 | Componente                    | Função                                                                                       | Props principais                                                                                   |

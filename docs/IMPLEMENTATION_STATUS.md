@@ -1,5 +1,16 @@
 # Implementation Status
 
+## Fase 3 — pré-checkpoint incompleto (06/12/2026)
+
+- Documento substitutivo lido integralmente; 16 documentos existentes, código relevante, quatro migrations, schema/grants/RLS reais revisados.
+- Conta `Lucasccp.lins@gmail.com`: e-mail confirmado, perfil ativo, papel admin e senha definida por seu titular. Estado verificado sem acessar a senha.
+- 65/65 testes, dez arquivos, incluindo 13 verificações HTTP reais; lint zero erros e seis avisos existentes; compilação automática OK às 17:57:35 UTC.
+- Navegador nas seis larguras exigidas: landing/login sem overflow ou erro; assets e vitrine preservados; onze módulos bloqueados para visitantes.
+- Linter Supabase: um aviso preexistente de proteção contra senhas vazadas desativada. Não alterado; não classificado como falha crítica comprovada.
+- Bloqueio: agente não consegue emitir sessão do Supabase externo; matriz real admin/editor/inativo/sem perfil, escritas adversariais e painel autenticado independentes ainda não validados. Precisa de ambiente controlado já existente sem dados fictícios no banco oficial.
+- Nenhuma funcionalidade operacional nova, migration ou alteração de landing/banco nesta rodada. Novo escopo e roadmap documentados, tabelas comerciais legadas identificadas e preservadas. **Fase 3 não concluída; Fase 4 não iniciada.**
+- Pré-checkpoint e critérios em `PHASE_03_CHECKPOINT.md`; escopo em `SCOPE_REVISION.md`; roadmap em `PROJECT_ROADMAP.md`.
+
 ## Fase 0 — Preparação do projeto: aprovada (com ressalvas não bloqueantes)
 
 - [x] Assets oficiais organizados em `public/assets/` (ver `ASSETS_INVENTORY.md`)

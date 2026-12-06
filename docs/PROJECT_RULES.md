@@ -12,3 +12,5 @@
 10. Usar exclusivamente o Supabase externo conectado; não ativar outro backend, compartilhar dados/credenciais com Affiliate Intelligence Lite, contratar serviços ou publicar sem autorização.
 11. Papéis separados de perfis, RLS deny-by-default e perfil ativo obrigatório; nenhuma autoatribuição administrativa. Não criar usuários de teste no ambiente oficial sem autorização.
 12. Landing congelada: banco administrativo permanece privado e não substitui a configuração pública nesta fase; CRUDs e dados públicos ficam para Fase 3, coleta para Fase 4.
+13. Novo escopo: divulgação e aquisição de participantes, sem duplicar operação de afiliados. Ofertas, produtos, marketplaces, cupons e links comerciais não fazem parte da Fase 3; tabelas legadas não serão apagadas sem autorização destrutiva explícita.
+14. A Fase 3 exige pré-checkpoint autenticado e de permissões; interface, mocks ou conta ativa no catálogo não substituem validação real. Nenhum dado fictício no banco oficial. Status de integrações futuras não pode simular conexão.

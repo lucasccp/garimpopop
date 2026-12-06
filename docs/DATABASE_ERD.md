@@ -1,5 +1,7 @@
 # Relacionamentos — Fase 2
 
+Pré-checkpoint Fase 3 (06/12/2026): relacionamentos reais consultados e preservados, sem migrations ou exclusões. Marketplaces/ofertas/showcase passam a estruturas legadas no escopo de aquisição; o diagrama abaixo registra o banco existente, não uma remoção já executada. Links UTM e contratos adicionais ainda não foram criados.
+
 ```mermaid
 erDiagram
   AUTH_USERS ||--o| ADMIN_PROFILES : "id / CASCADE"

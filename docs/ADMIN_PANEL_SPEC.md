@@ -1,5 +1,9 @@
 # Painel administrativo — Fase 2
 
+## Revisão para a Fase 3
+
+O documento substitutivo autoriza navegação de comunidade, marketing, personalização, integrações e administração, com retirada dos módulos comerciais. Ainda não aplicada: pré-checkpoint autenticado e de permissões permanece incompleto. As rotas e funcionalidades abaixo descrevem a implementação existente, não o CMS ou os CRUDs futuros. Detalhes em `SCOPE_REVISION.md` e `PHASE_03_CHECKPOINT.md`.
+
 ## Rotas
 
 Públicas: `/admin/login`, `/admin/reset-password`; `/auth` redireciona ao login administrativo. Privadas: `/admin` redireciona a `/admin/dashboard`; `/admin/dashboard`, `/admin/groups`, `/admin/offers`, `/admin/marketplaces`, `/admin/social-proof`, `/admin/campaigns`, `/admin/analytics`, `/admin/content`, `/admin/settings`, `/admin/users`, `/admin/audit`.
@@ -20,4 +24,4 @@ O pedido menciona FAQ e CTA final em lista histórica, mas ambos já haviam sido
 
 ## Validação pendente
 
-Sem administrador real cadastrado, a navegação autenticada, sidebar mobile, dashboard, loading/erro e logout não puderam ser verificados no navegador com sessão real. Não se apresentaram mocks como prova de funcionamento. Validação de banco/roles com sessões apropriadas depende de ambiente controlado ou autorização explícita.
+Administrador real cadastrado, ativo, com e-mail confirmado e senha definida. A navegação autenticada, sidebar mobile, dashboard, loading/erro e logout não puderam ser verificados pelo agente porque a plataforma não emite sessão do Supabase externo. Não se apresentaram mocks como prova de funcionamento. Validação de banco/roles com sessões apropriadas depende de ambiente controlado já existente, sem dados fictícios no banco oficial.

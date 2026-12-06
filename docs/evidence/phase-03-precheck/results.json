@@ -1,0 +1,56 @@
+[
+  {
+    "width": 320,
+    "landing_overflow": false,
+    "mascot_loaded": true,
+    "showcase_visible": true,
+    "anonymous_dashboard_blocked": true,
+    "login_overflow": false,
+    "runtime_errors": 0
+  },
+  {
+    "width": 375,
+    "landing_overflow": false,
+    "mascot_loaded": true,
+    "showcase_visible": true,
+    "anonymous_dashboard_blocked": true,
+    "login_overflow": false,
+    "runtime_errors": 0
+  },
+  {
+    "width": 390,
+    "landing_overflow": false,
+    "mascot_loaded": true,
+    "showcase_visible": true,
+    "anonymous_dashboard_blocked": true,
+    "login_overflow": false,
+    "runtime_errors": 0
+  },
+  {
+    "width": 768,
+    "landing_overflow": false,
+    "mascot_loaded": true,
+    "showcase_visible": true,
+    "anonymous_dashboard_blocked": true,
+    "login_overflow": false,
+    "runtime_errors": 0
+  },
+  {
+    "width": 1024,
+    "landing_overflow": false,
+    "mascot_loaded": true,
+    "showcase_visible": true,
+    "anonymous_dashboard_blocked": true,
+    "login_overflow": false,
+    "runtime_errors": 0
+  },
+  {
+    "width": 1440,
+    "landing_overflow": false,
+    "mascot_loaded": true,
+    "showcase_visible": true,
+    "anonymous_dashboard_blocked": true,
+    "login_overflow": false,
+    "runtime_errors": 0
+  }
+]

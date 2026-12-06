@@ -6,7 +6,7 @@ Projeto Supabase oficial: `hkqxsozohsgitbobgkhq`.
 
 Google e o diagnóstico associado foram removidos a pedido do usuário neste momento. Não configurar OAuth para este acesso.
 
-A conta `Lucasccp.lins@gmail.com` já existe, com perfil ativo e papel `admin` separado. Leitura em 06/12/2026 confirmou e-mail validado, mas senha ainda não definida. Não criar outra conta nem repetir as associações SQL abaixo para esse usuário.
+A conta `Lucasccp.lins@gmail.com` já existe, com perfil ativo e papel `admin` separado. Nova leitura no pré-checkpoint da Fase 3 em 06/12/2026 confirmou e-mail validado e senha definida pelo titular. Não criar outra conta nem repetir as associações SQL abaixo para esse usuário. O agente não acessou a senha nem validou o login com sessão real.
 
 Se o convite já foi aberto, voltar a `/admin/reset-password` na mesma aba/origem: a sessão autenticada permite definir a senha sem novo e-mail. A página reconhece convite (`SIGNED_IN`), recuperação (`PASSWORD_RECOVERY`) e sessão restaurada (`INITIAL_SESSION`). Sem sessão, usar **Esqueci minha senha** e abrir somente o link mais recente, uma vez. Não enviar senha, links de acesso ou códigos no chat. Primeiro login com senha ainda não verificado.
 

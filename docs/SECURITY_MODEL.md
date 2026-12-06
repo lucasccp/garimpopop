@@ -35,6 +35,6 @@ Políticas de escrita são preparação para Fase 3; não há CRUD de interface 
 
 Linter Supabase após correções: nenhum alerta. Testes HTTP reais bloquearam leitura anônima das 12 tabelas e RPC privado; testes unitários cobrem servidor, roles, inativo e sessão inválida. Isso **não substitui teste RLS com sessões reais** de admin/editor/sem perfil/inativo.
 
-Projeto tem zero usuários Auth. Não se criaram usuários de teste sem autorização. Login válido, logout real, recuperação por e-mail recebida, sessão expirada real, alteração de papel em sessão e tentativas de escrita/autoelevação/auditoria com tokens reais estão pendentes em ambiente controlado. Não declarar aprovação integral de segurança até esses testes.
+No pré-checkpoint da Fase 3, a conta real possui e-mail confirmado, senha definida, perfil ativo e papel admin. Não se criaram usuários de teste. A plataforma não emite sessões para este Supabase externo. Login/logout e painel com sessão real independente, expiração, alteração de papel em sessão e tentativas de escrita/autoelevação/auditoria continuam pendentes em ambiente controlado. Não declarar aprovação integral de segurança até esses testes.
 
 Não armazenar segredos em settings ou metadata. JSONB e texto genérico não garantem prevenção automática de dados pessoais: os contratos de escrita da Fase 3 deverão usar allowlists e validação. Não ativar analytics ou social proof sem fonte confiável. Storage não configurado nem exposto nesta fase.
