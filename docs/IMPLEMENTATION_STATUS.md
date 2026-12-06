@@ -64,3 +64,12 @@
 - [x] Chamada final deixada mais agressiva a pedido do usuário: fecho com headline de perda, apoio e botão de peso dentro da apresentação do Popinho; sticky mobile com chamada mais direta. Nenhuma vaga, contagem, prazo ou preço inventado; `src/test/landing-copy.test.ts` cobre a regra.
 
 ## Fase 2 — não iniciada (aguarda aprovação explícita)
+
+## Encerramento da Fase 1.1 (06/12/2026)
+
+- **Identidade visual aprovada e congelada.** Logos, paleta, tipografia, Popinho e layout atual não devem ser alterados sem pedido explícito.
+- Vitrine ilustrativa (sem ofertas reais): título "Achadinhos que você pode encontrar por aqui." e aviso "Imagens ilustrativas. As ofertas e condições são divulgadas diretamente no grupo."; sem preço, selo de verificação ou link de compra.
+- Ofertas reais (`FeaturedOffers`): título "O que o Popinho garimpou?".
+- Apoio da chamada final: "As melhores oportunidades podem durar pouco. Entre no grupo e acompanhe os próximos achadinhos do Popinho."
+- `MarketplaceStrip`: lê `landingConfig.marketplaces` via `getActiveMarketplaces` (exige `active`, `used` e logo autorizado) e retorna nada quando a lista está vazia — pronta para futura configuração administrativa; hoje oculta.
+- Regressão: 21/21 testes, TypeScript sem erros, lint 0 erros (6 avisos da biblioteca UI), build OK.

@@ -13,9 +13,12 @@ export function ProductShowcase() {
         <SectionHeading
           id="showcase-title"
           eyebrow="Um gostinho dos achadinhos"
-          title="O que o Popinho garimpou?"
+          title="Achadinhos que você pode encontrar por aqui."
           subtitle="De casa a tecnologia, boas descobertas para o seu dia a dia."
         />
+        <p className="mt-3 text-center text-xs text-muted-foreground sm:text-sm">
+          Imagens ilustrativas. As ofertas e condições são divulgadas diretamente no grupo.
+        </p>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {showcase.items.map((product, index) => (
             <li key={product.id}>

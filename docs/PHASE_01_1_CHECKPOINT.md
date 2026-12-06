@@ -66,3 +66,19 @@ Banco, login, painel, integrações de marketplaces, analytics externo, automaç
 - Ambas em PNG RGBA 512×512, preservadas byte a byte, com igualdade SHA-256 confirmada frente aos anexos.
 - Validação deste complemento: **17/17 testes aprovados**, compilação automática **build OK**; Playwright em 390×844 e 1440×900 confirmou carregamento da nova pose (512 px), ausência de recorte CSS e de rolagem horizontal/erros de execução. Capturas do CTA final inspecionadas; pose com celular disponível como arquivo estático (HTTP 200).
 - Logos continuam ocultos; nenhuma nova fase ou publicação iniciada.
+
+## Encerramento da Fase 1.1 — checkpoint final
+
+- Identidade visual **aprovada e congelada**; layout preservado (apenas textos alterados).
+- Exemplos ilustrativos diferenciados de ofertas reais (títulos distintos, aviso de imagens ilustrativas, sem verificação).
+- Nova frase de apoio da chamada final aplicada.
+- `MarketplaceStrip` confirmada: preparada para configuração administrativa futura e oculta sem marketplaces ativos (testes em `src/test/marketplace-rules.test.ts`).
+- Testes 21/21, TypeScript OK, lint 0 erros, build OK.
+
+### Pendências de validação
+- Desktop amplo (1440 px+) e celulares estreitos (320 px) após este encerramento: conferidos automaticamente em rodadas anteriores; validação manual em aparelhos reais ainda não realizada.
+- CTAs com convite ativo: **não testados** — o link oficial do grupo ainda não foi fornecido.
+- Mantidas: revisão jurídica, Instagram/contato, imagem de compartilhamento.
+
+### Recomendação
+**GO** para encerrar a Fase 1.1. **NO-GO** para publicação até convite oficial e revisão jurídica. Fase 2 não iniciada; depende de aprovação explícita.

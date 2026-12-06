@@ -117,7 +117,7 @@ export const landingConfig: LandingConfig = {
       catchphrase: "Garimpei pra você!",
       closingHeadline: "Não deixe o próximo achadinho passar.",
       closingSupport:
-        "Oferta boa não espera. Quem está fora do grupo vê depois — e paga mais caro.",
+        "As melhores oportunidades podem durar pouco. Entre no grupo e acompanhe os próximos achadinhos do Popinho.",
       closingMicrocopy: "Grátis. Sem mensalidade. Sem compromisso.",
     },
   },
