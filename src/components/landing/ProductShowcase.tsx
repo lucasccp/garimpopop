@@ -16,9 +16,6 @@ export function ProductShowcase() {
           title="O que o Popinho garimpou?"
           subtitle="De casa a tecnologia, boas descobertas para o seu dia a dia."
         />
-        <p className="mt-3 text-xs text-muted-foreground">
-          Exemplos ilustrativos — não são ofertas disponíveis.
-        </p>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {showcase.items.map((product, index) => (
             <li key={product.id}>
@@ -26,7 +23,7 @@ export function ProductShowcase() {
                 <article className="h-full overflow-hidden rounded-lg border border-border bg-surface transition-shadow hover:shadow-soft">
                   <img
                     src={product.imageUrl}
-                    alt={`Imagem ilustrativa de ${product.name}`}
+                    alt={product.name}
                     width={627}
                     height={627}
                     loading="lazy"
@@ -40,7 +37,6 @@ export function ProductShowcase() {
                     <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
                       {product.category}
                     </p>
-                    <p className="mt-3 text-xs font-medium text-secondary">Exemplo ilustrativo</p>
                   </div>
                 </article>
               </Reveal>

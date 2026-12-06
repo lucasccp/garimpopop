@@ -54,7 +54,7 @@
 - [x] Topo mais compacto, com headline em duas linhas a partir de 768 px e Popinho menor no celular.
 - [x] Espaçamentos entre seções reduzidos de 48 para 36 px no celular; textos comerciais existentes preservados.
 - [x] Cartões de ofertas preparados em duas colunas no celular, fotos quadradas e conteúdo adaptado a telas pequenas.
-- [x] Usuário autorizou simulações: vitrine pública separada com Air Fryer, Fone Bluetooth, Parafusadeira e Robô aspirador, imagens geradas e avisos de exemplo ilustrativo; sem preços, selo de verificação ou links de compra.
+- [x] Usuário autorizou simulações: vitrine pública separada com Air Fryer, Fone Bluetooth, Parafusadeira e Robô aspirador, imagens geradas; avisos de exemplo ilustrativo retirados a pedido. Sem preços, selo de verificação ou links de compra.
 - [x] Verificação em 320/390/768/836/1440 px sem rolagem horizontal ou erros; 17 testes aprovados. Em 390 px, altura do topo passou de 827 para 713 px.
 - [x] Vitrine ilustrativa conferida em 320/390/1188 px; quatro imagens carregadas, sem erros ou rolagem horizontal; 18 testes aprovados.
 - Perguntas frequentes e logos de marketplaces continuam ocultos; nenhuma nova fase iniciada.
