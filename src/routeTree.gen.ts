@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AdminGoogleCallbackRouteImport } from './routes/admin.google-callback'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
 import { Route as DevEstadosRouteImport } from './routes/dev.estados'
@@ -65,6 +66,11 @@ const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AdminGoogleCallbackRoute = AdminGoogleCallbackRouteImport.update({
+  id: '/admin/google-callback',
+  path: '/admin/google-callback',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin/login',
@@ -158,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/termos': typeof TermosRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/admin/google-callback': typeof AdminGoogleCallbackRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/dev/estados': typeof DevEstadosRoute
@@ -180,6 +187,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/privacidade': typeof PrivacidadeRoute
   '/termos': typeof TermosRoute
+  '/admin/google-callback': typeof AdminGoogleCallbackRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/dev/estados': typeof DevEstadosRoute
@@ -205,6 +213,7 @@ export interface FileRoutesById {
   '/privacidade': typeof PrivacidadeRoute
   '/termos': typeof TermosRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/admin/google-callback': typeof AdminGoogleCallbackRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/dev/estados': typeof DevEstadosRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/termos'
     | '/admin'
+    | '/admin/google-callback'
     | '/admin/login'
     | '/admin/reset-password'
     | '/dev/estados'
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/privacidade'
     | '/termos'
+    | '/admin/google-callback'
     | '/admin/login'
     | '/admin/reset-password'
     | '/dev/estados'
@@ -276,6 +287,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/termos'
     | '/_authenticated/admin'
+    | '/admin/google-callback'
     | '/admin/login'
     | '/admin/reset-password'
     | '/dev/estados'
@@ -300,6 +312,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   TermosRoute: typeof TermosRoute
+  AdminGoogleCallbackRoute: typeof AdminGoogleCallbackRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   DevEstadosRoute: typeof DevEstadosRoute
@@ -355,6 +368,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/admin/google-callback': {
+      id: '/admin/google-callback'
+      path: '/admin/google-callback'
+      fullPath: '/admin/google-callback'
+      preLoaderRoute: typeof AdminGoogleCallbackRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/login': {
       id: '/admin/login'
@@ -518,6 +538,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   TermosRoute: TermosRoute,
+  AdminGoogleCallbackRoute: AdminGoogleCallbackRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   DevEstadosRoute: DevEstadosRoute,

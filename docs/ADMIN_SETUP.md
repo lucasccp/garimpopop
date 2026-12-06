@@ -2,6 +2,21 @@
 
 Projeto Supabase oficial: `hkqxsozohsgitbobgkhq`.
 
+## Entrar com Google
+
+O botão usa Supabase Auth externo, sem Gmail/Drive, sem connector de workspace e sem criação automática de perfil ou papel. O provedor está **desabilitado**, conforme leitura de `/auth/v1/settings` em 06/12/2026; a ativação precisa ser feita pelo proprietário:
+
+1. No Google Cloud Console, configurar Google Auth Platform (branding/consentimento e público). Usar somente `openid`, e-mail e perfil; em modo de teste, incluir sua conta como usuário de teste. Autorizar o domínio `hkqxsozohsgitbobgkhq.supabase.co`.
+2. Criar cliente OAuth do tipo **Web application**. Origem JavaScript: `https://id-preview--ab5124b0-7c41-4668-b8bb-e894b5bba601.lovable.app` (e `http://localhost:8080` se usar desenvolvimento local).
+3. No Google, configurar o redirect autorizado **do Supabase**: `https://hkqxsozohsgitbobgkhq.supabase.co/auth/v1/callback`. Confirmar esse endereço no painel do provedor Google do Supabase.
+4. Em Supabase → Authentication → Sign In / Providers → Google, inserir Client ID e Client Secret do cliente OAuth e habilitar o provedor. **Não enviar o secret no chat nem colocá-lo no código.** Não é necessário contratar serviços para essa configuração de autenticação.
+5. Em Supabase → Authentication → URL Configuration → Redirect URLs, adicionar `https://id-preview--ab5124b0-7c41-4668-b8bb-e894b5bba601.lovable.app/admin/google-callback`. Para desenvolvimento local, `http://localhost:8080/admin/google-callback`. Autorizar origens publicadas apenas quando existirem; Site URL deve ser uma URL pública, não uma área protegida.
+6. Testar no preview aberto em **nova aba**, fora do painel incorporado do editor. Após o Google autenticar, o callback verifica o perfil ativo/papel existente no servidor. Uma conta Google sem autorização é desconectada e não entra no painel.
+
+Para o primeiro acesso, provisionar o usuário real e suas permissões pelo procedimento abaixo; conferir o UUID efetivo em Authentication → Users. Se o Google criar um usuário Auth novo, ele continua **sem acesso administrativo** até associação segura ao perfil e a `user_roles`. Não ativar auto-admin por e-mail ou metadata.
+
+Fluxo Google real permanece pendente até configuração do provedor e conta autorizada. O aplicativo trata provedor desabilitado, cancelamento, retorno sem sessão e usuário sem perfil, sem mostrar mensagens externas ou tokens na tela.
+
 1. No Dashboard Supabase deste projeto, abrir Authentication → Users → Add user. Usar seu e-mail real e definir uma senha forte de forma privada; **não enviar senha no chat**. Alternativamente usar convite por e-mail após validar envio/redirects.
 2. Copiar o UUID desse usuário. No SQL Editor do mesmo projeto, executar a associação abaixo, trocando somente UUID e nome. Não usar e-mail ou senha como papel.
 3. Entrar em `/admin/login` com a conta criada. O painel exige perfil ativo e papel separado; um usuário Auth isolado não é administrador.

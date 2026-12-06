@@ -125,6 +125,10 @@
   --sidebar-accent-foreground: var(--brand-forest);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--brand-emerald);
+  /* Google light sign-in theme: provider-mandated values, isolated from brand tokens. */
+  --google-signin-background: #ffffff;
+  --google-signin-border: #747775;
+  --google-signin-foreground: #1f1f1f;
 
   /* Elevation: subtle, tinted with forest green */
   --shadow-soft:
@@ -139,6 +143,13 @@
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 400ms;
+}
+
+.google-sign-in,
+.google-sign-in:hover {
+  background-color: var(--google-signin-background);
+  border-color: var(--google-signin-border);
+  color: var(--google-signin-foreground);
 }
 
 @layer base {

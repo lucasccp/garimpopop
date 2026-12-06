@@ -43,3 +43,4 @@ use the editor.
 - Keep administrative routes under the client-gated `_authenticated` layout and all administrative reads in authenticated server functions using the caller's RLS client; this preserves public SSR and prevents privileged credentials from entering the browser.
 - Store administrative roles separately from profiles and keep role-policy helpers in a non-exposed schema; this prevents self-promotion and recursive RLS without exposing privileged RPCs.
 - Keep public configuration independent of administrative tables until the public-data phase is approved; this preserves the approved landing and deny-by-default data access.
+- Route social sign-in through external Supabase Auth and a public callback that checks existing administrative authorization; Google identity must never provision roles or active profiles automatically.

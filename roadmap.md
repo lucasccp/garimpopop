@@ -1,5 +1,10 @@
 # Fase 2 — Supabase, autenticação e painel administrativo
 
+## Login Google solicitado
+- [x] Adicionar botão Google e retorno público, preservando perfil ativo e autorização do servidor.
+- [x] Validar regressão, estados de erro e documentar ativação no Supabase externo: 62 testes, lint sem erros, build OK e navegador em 320/619/1440 px.
+- [ ] Validar login Google real — bloqueio: provedor Google desabilitado no Supabase e conta administrativa real necessária.
+
 - [x] Validar conexão com o Supabase externo `hkqxsozohsgitbobgkhq`, schema vazio e variáveis presentes.
 - [x] Criar modelo de dados, relacionamentos, constraints, índices, auditoria e RLS.
 - [x] Implementar autenticação administrativa, recuperação de senha e rotas protegidas.

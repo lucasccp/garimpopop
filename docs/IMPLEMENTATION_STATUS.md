@@ -65,6 +65,13 @@
 
 ## Fase 2 — implementada; validação autenticada pendente
 
+### Complemento — login Google
+
+- Botão “Entrar com Google” no login administrativo, usando identidade do Supabase externo e marca oficial Google.
+- Callback público `/admin/google-callback` valida sessão e autorização administrativa existente; sem perfil/papel automático, migrations ou acesso Gmail/Drive.
+- Configuração Google desabilitada no Supabase: Client ID/Secret e URLs devem ser configurados pelo proprietário, conforme `ADMIN_SETUP.md`. Login real continua pendente; nenhum segredo foi solicitado no chat.
+- Landing e permissões existentes preservadas. Validação do complemento: 62/62 testes, lint 0 erros (6 avisos preexistentes), TypeScript/compilação automática build OK às 17:25:36 UTC; navegador em 320/619/1440 px sem overflow/erros, com estados reais de provedor desabilitado, cancelamento e ausência de sessão. Login Google completo permanece bloqueado pela configuração externa e conta administrativa autorizada.
+
 - Conexão externa `hkqxsozohsgitbobgkhq` validada: Auth disponível, variáveis alinhadas, schema inicialmente vazio.
 - 11 tabelas de domínio + `user_roles` separada; três migrations versionadas, grants, RLS, índices e triggers.
 - Linter Supabase sem alertas após revisão; acesso HTTP anônimo às 12 tabelas bloqueado.
