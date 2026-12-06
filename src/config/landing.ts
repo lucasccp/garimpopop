@@ -75,7 +75,7 @@ export interface LandingConfig {
 
 export const landingConfig: LandingConfig = {
   links: {
-    whatsappGroup: "",
+    whatsappGroup: "https://www.scanhubapp.com.br/g/garimpopop",
     instagram: "",
     contactEmail: "",
   },

@@ -73,6 +73,8 @@ export function isValidWhatsAppGroupUrl(url: string | null | undefined): url is 
     if (host === "chat.whatsapp.com") return parsed.pathname.length > 1;
     if (host === "wa.me" || host === "whatsapp.com" || host === "www.whatsapp.com")
       return parsed.pathname.length > 1;
+    if (host === "scanhubapp.com.br" || host === "www.scanhubapp.com.br")
+      return parsed.pathname.length > 1;
     return false;
   } catch {
     return false;
