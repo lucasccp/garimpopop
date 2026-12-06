@@ -40,12 +40,13 @@
 - [x] Resíduos das poses de apresentação/investigação ocultados apenas na exibição; originais intactos.
 - [x] Pose de compras afastada das bordas do painel e substituída pela nova versão oficial `pose_compras-2.png`, recebida em 06/12/2026; sem reconstrução ou edição do PNG.
 - [x] Pose oficial com celular recebida, organizada e catalogada como reserva, sem alterar outras seções.
-- [x] Contraste, foco, toque, FAQ, rodapé e notificações validados.
+- [x] Contraste, foco, toque, rodapé e notificações validados.
 - [x] 16 testes aprovados; seis larguras solicitadas + 753 px; compilação da plataforma OK.
 - [x] Dois avisos da landing corrigidos; seis avisos preexistentes da biblioteca UI mantidos sem suprimir regras.
 - [x] Lojas utilizadas confirmadas pelo usuário e registradas: Mercado Livre, Amazon e Shopee.
 - [x] Pesquisa de fontes oficiais de logos e orientações de marca realizada a pedido.
 - [x] Logos mantidos ocultos por decisão do usuário; três lojas configuradas com `used: true`, `active: false` e logo vazio. Nenhum download ou ativação.
+- [x] Seção de perguntas frequentes retirada da página a pedido do usuário (06/12/2026); o componente e o evento de analytics correspondente foram removidos.
 - Checkpoint e limitações: `PHASE_01_1_CHECKPOINT.md`.
 
 ## Fase 2 — não iniciada (aguarda aprovação explícita)

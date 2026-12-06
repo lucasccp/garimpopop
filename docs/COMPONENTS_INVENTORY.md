@@ -17,7 +17,6 @@ Todos em `src/components/landing/`.
 | CategoriesSection             | 10 categorias + CTA                                                                          | —                                                                                                  |
 | HowItWorks                    | 3 passos + pose "investigando"                                                               | —                                                                                                  |
 | MeetPopinho                   | Apresentação do mascote + bordão + CTA                                                       | —                                                                                                  |
-| FAQSection                    | Accordion acessível (Radix)                                                                  | —                                                                                                  |
 | FinalCTA                      | Painel floresta final + pose "compras"                                                       | —                                                                                                  |
 | Footer                        | Logo branco, links legais, contato/Instagram (ou "em breve"), aviso de preços                | —                                                                                                  |
 | StickyMobileCTA               | CTA fixo mobile com safe area                                                                | `watchId`                                                                                          |
@@ -28,4 +27,6 @@ Todos em `src/components/landing/`.
 
 Apoio: `src/config/landing.ts` (configuração), `src/lib/landing-rules.ts` (regras puras), `src/lib/marketplace-rules.ts` (visibilidade/ordem de lojas confirmadas), `src/lib/analytics.ts`, `src/routes/dev.estados.tsx` (pré-visualização de estados, só em desenvolvimento).
 
-Fase 1.1: WhatsAppCTA usa Button da biblioteca existente; variantes e itens do FAQ são privados ao componente (avisos de fast refresh corrigidos). As poses usam apenas recortes de exibição, sem alterar originais.
+Fase 1.1: WhatsAppCTA usa Button da biblioteca existente; variantes do componente são privadas (avisos de fast refresh corrigidos). As poses usam apenas recortes de exibição, sem alterar originais.
+
+A seção de perguntas frequentes (`FAQSection`) foi retirada da página a pedido do usuário em 06/12/2026; o arquivo do componente foi removido.

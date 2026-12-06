@@ -14,9 +14,11 @@ export type CtaSource =
   | "sticky_mobile"
   | "dev_preview";
 
-export type AnalyticsEvent =
-  | { name: "cta_click"; source: CtaSource; hasInviteLink: boolean }
-  | { name: "faq_open"; question: string };
+export type AnalyticsEvent = {
+  name: "cta_click";
+  source: CtaSource;
+  hasInviteLink: boolean;
+};
 
 type Listener = (event: AnalyticsEvent) => void;
 const listeners = new Set<Listener>();

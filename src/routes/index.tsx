@@ -11,7 +11,6 @@ import { BenefitsGrid } from "@/components/landing/BenefitsGrid";
 import { CategoriesSection } from "@/components/landing/CategoriesSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { MeetPopinho } from "@/components/landing/MeetPopinho";
-import { FAQSection } from "@/components/landing/FAQSection";
 import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Footer } from "@/components/landing/Footer";
 import { StickyMobileCTA } from "@/components/landing/StickyMobileCTA";
@@ -79,7 +78,6 @@ function Index() {
         <HowItWorks />
         <CategoriesSection />
         <MeetPopinho />
-        <FAQSection />
         <FinalCTA />
       </main>
       <Footer />

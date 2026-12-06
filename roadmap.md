@@ -11,3 +11,4 @@
 - [x] Logos: decisão do usuário é manter ocultos. Nenhuma loja ativada com logo; faixa continua oculta.
 - [x] Substituir pose compras pela nova versão oficial recebida, preservando o arquivo sem reconstrução.
 - [x] Organizar e catalogar a pose oficial com celular, sem alterar outras seções.
+- [x] Retirar a seção de perguntas frequentes da página, a pedido do usuário.

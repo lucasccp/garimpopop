@@ -11,7 +11,7 @@ Landing page oficial do **Garimpo Pop** — curadoria de ofertas, cupons e achad
 
 ## Hierarquia prevista pelo manual (para a Fase 1)
 
-Headline clara, Popinho, CTA acima da dobra, benefícios, ofertas, FAQ e CTA fixo no mobile. Prova social apenas com entradas confirmadas e capacidade real; ocultar dados desatualizados; cliques no convite não são entradas.
+Headline clara, Popinho, CTA acima da dobra, benefícios, ofertas e CTA fixo no mobile. A seção de perguntas frequentes foi retirada a pedido do usuário. Prova social apenas com entradas confirmadas e capacidade real; ocultar dados desatualizados; cliques no convite não são entradas.
 
 ## Fases
 

@@ -16,9 +16,8 @@ Objetivo: converter visitantes (Instagram, Facebook, orgânico) em membros dos g
 | 8   | HowItWorks                 | marfim   | —                    | sempre                                                                         |
 | 9   | CategoriesSection          | floresta | `categories`         | sempre                                                                         |
 | 10  | MeetPopinho                | floresta | `meet_popinho`       | sempre                                                                         |
-| 11  | FAQSection                 | marfim   | —                    | sempre                                                                         |
-| 12  | FinalCTA (painel floresta) | marfim   | `final_cta`          | sempre                                                                         |
-| 13  | Footer                     | floresta | —                    | sempre                                                                         |
+| 11  | FinalCTA (painel floresta) | marfim   | `final_cta`          | sempre                                                                         |
+| 12  | Footer                     | floresta | —                    | sempre                                                                         |
 
 Independentes: StickyMobileCTA (< 768 px), quando o CTA do hero sai da tela, e SocialProofToast, somente com eventos reais.
 
@@ -34,7 +33,7 @@ CTAs na página pública: 6 sempre visíveis + 2 condicionais (vagas, ofertas) =
 
 ## Analytics
 
-`src/lib/analytics.ts` — `track()` emite `cta_click` (com `source`) e `faq_open` para listeners registrados via `onAnalyticsEvent()`. Nenhuma integração externa.
+`src/lib/analytics.ts` — `track()` emite `cta_click` (com `source`) para listeners registrados via `onAnalyticsEvent()`. Nenhuma integração externa.
 
 ## Páginas legais
 
@@ -55,3 +54,4 @@ CTAs na página pública: 6 sempre visíveis + 2 condicionais (vagas, ofertas) =
 - Sticky CTA e reserva de espaço no rodapé preservados. Notificações não interceptam cliques fora do botão de fechar.
 - Recortes visuais das poses olá/investigando ocultam fragmentos inferiores; arquivos oficiais não modificados. A pose compras tem recorte no topo já no original; requer novo asset completo.
 - Analytics externo, banco, painel, integrações, automações, serviços pagos e publicação não implementados nesta fase.
+- A seção de perguntas frequentes foi retirada da página a pedido do usuário (06/12/2026); a transparência sobre links de afiliados segue no rodapé e em `/afiliados`.
