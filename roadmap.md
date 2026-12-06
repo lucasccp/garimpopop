@@ -12,3 +12,10 @@
 - [x] Substituir pose compras pela nova versão oficial recebida, preservando o arquivo sem reconstrução.
 - [x] Organizar e catalogar a pose oficial com celular, sem alterar outras seções.
 - [x] Retirar a seção de perguntas frequentes da página, a pedido do usuário.
+
+## Ajustes inspirados nos prints
+
+- [x] Compactar o topo e reduzir espaçamentos no celular, preservando textos comerciais e identidade.
+- [x] Preparar cartões com imagem quadrada e duas colunas no celular.
+- [ ] Exibir produtos reais nos cartões — aguarda links das ofertas enviados pelo usuário.
+- [x] Conferir a página em 320/390/768/836/1440 px, sem overflow ou erros; 17 testes aprovados.

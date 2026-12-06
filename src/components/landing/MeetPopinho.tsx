@@ -8,11 +8,11 @@ export function MeetPopinho() {
   return (
     <section
       aria-labelledby="popinho-title"
-      className="relative overflow-hidden bg-primary py-12 text-primary-foreground md:py-24"
+      className="relative overflow-hidden bg-primary py-9 text-primary-foreground md:py-24"
     >
       <BrandTagMark className="absolute -right-20 bottom-[-4rem] w-80 rotate-12 text-primary-foreground/[0.05]" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
-        <Reveal className="mx-auto w-full max-w-[220px] md:max-w-[320px]">
+        <Reveal className="mx-auto w-full max-w-[180px] md:max-w-[320px]">
           <div className="relative">
             <div aria-hidden className="absolute inset-[8%] rounded-full bg-accent/20" />
             <img

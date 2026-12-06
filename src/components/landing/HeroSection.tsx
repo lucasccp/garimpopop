@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-background">
       <BrandTagMark className="absolute -left-16 top-24 hidden w-56 rotate-[-18deg] text-accent/25 lg:block" />
-      <div className="mx-auto grid max-w-6xl gap-6 px-5 pb-10 pt-4 sm:px-8 sm:pt-12 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-6 lg:pb-24 lg:pt-16">
+      <div className="mx-auto grid max-w-6xl gap-4 px-5 pb-7 pt-4 sm:px-8 sm:pt-8 md:grid-cols-[1.3fr_0.7fr] md:items-center md:gap-5 lg:pb-20 lg:pt-12">
         <div className="relative z-10 min-w-0">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-secondary/25 bg-surface px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-normal text-secondary sm:text-xs">
             <span aria-hidden className="size-1.5 rounded-full bg-secondary" />
@@ -18,7 +18,7 @@ export function HeroSection() {
           </p>
           <h1
             id="hero-title"
-            className="text-[2.2rem] leading-[1.02] min-[375px]:text-[2.6rem] text-primary sm:text-6xl lg:text-[4.5rem]"
+            className="text-[2.2rem] leading-[1.02] min-[375px]:text-[2.6rem] text-primary sm:text-5xl lg:text-[4.5rem]"
           >
             <span className="block">{hero.headlineLines[0]}</span>
             <span className="block text-secondary">{hero.headlineLines[1]}</span>
@@ -37,7 +37,7 @@ export function HeroSection() {
             {hero.microcopy}
           </p>
           <ul
-            className="mt-5 flex flex-wrap sm:mt-6 gap-x-5 gap-y-2 text-sm text-foreground/80"
+            className="mt-4 flex flex-wrap sm:mt-5 gap-x-4 gap-y-1.5 text-sm text-foreground/80"
             aria-label="Por que participar"
           >
             {trust.map((t) => (
@@ -49,7 +49,7 @@ export function HeroSection() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[260px] sm:max-w-[360px] md:max-w-[440px]">
+        <div className="relative mx-auto w-full max-w-[180px] sm:max-w-[260px] md:max-w-[340px] lg:max-w-[440px]">
           <div
             aria-hidden
             className="absolute inset-x-[6%] bottom-[4%] top-[12%] rounded-[45%] bg-accent/45"

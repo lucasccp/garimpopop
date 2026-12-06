@@ -8,7 +8,7 @@ export function OfferCard({ offer, demo = false }: { offer: Offer; demo?: boolea
     offer.previousPriceVerified && offer.previousPrice !== undefined && discount !== null;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-soft transition-[box-shadow,transform] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-elevated motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-soft transition-[box-shadow,transform] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-elevated motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-square bg-muted">
         {offer.imageUrl ? (
           <img
@@ -18,7 +18,7 @@ export function OfferCard({ offer, demo = false }: { offer: Offer; demo?: boolea
             height={400}
             loading="lazy"
             decoding="async"
-            className="size-full object-contain p-6"
+            className="size-full object-contain p-2 sm:p-4"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-muted-foreground">
@@ -37,11 +37,13 @@ export function OfferCard({ offer, demo = false }: { offer: Offer; demo?: boolea
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
+      <div className="flex flex-1 flex-col gap-2 p-3 sm:p-5">
+        <p className="text-xs font-semibold uppercase tracking-normal text-secondary">
           {offer.marketplace}
         </p>
-        <h3 className="line-clamp-2 text-base leading-snug text-primary">{offer.name}</h3>
+        <h3 className="line-clamp-2 text-sm leading-snug sm:text-base text-primary">
+          {offer.name}
+        </h3>
         <div className="mt-auto pt-2">
           {showPrevious && (
             <p className="text-sm text-muted-foreground">
@@ -49,7 +51,7 @@ export function OfferCard({ offer, demo = false }: { offer: Offer; demo?: boolea
               <s>{formatBRL(offer.previousPrice ?? 0)}</s>
             </p>
           )}
-          <p className="font-display text-2xl font-extrabold text-primary">
+          <p className="font-display text-lg font-extrabold sm:text-2xl text-primary">
             <span className="sr-only">Preço atual: </span>
             {formatBRL(offer.price)}
           </p>
@@ -75,7 +77,7 @@ export function OfferCard({ offer, demo = false }: { offer: Offer; demo?: boolea
 
 export function OfferCardSkeleton() {
   return (
-    <div aria-hidden className="overflow-hidden rounded-2xl border border-border bg-surface">
+    <div aria-hidden className="overflow-hidden rounded-lg border border-border bg-surface">
       <div className="aspect-square animate-pulse bg-muted motion-reduce:animate-none" />
       <div className="space-y-3 p-5">
         <div className="h-3 w-1/3 animate-pulse rounded bg-muted motion-reduce:animate-none" />

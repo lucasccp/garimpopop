@@ -49,4 +49,13 @@
 - [x] Seção de perguntas frequentes retirada da página a pedido do usuário (06/12/2026); o componente e o evento de analytics correspondente foram removidos.
 - Checkpoint e limitações: `PHASE_01_1_CHECKPOINT.md`.
 
+## Ajustes inspirados nos prints (06/12/2026)
+
+- [x] Topo mais compacto, com headline em duas linhas a partir de 768 px e Popinho menor no celular.
+- [x] Espaçamentos entre seções reduzidos de 48 para 36 px no celular; textos comerciais existentes preservados.
+- [x] Cartões de ofertas preparados em duas colunas no celular, fotos quadradas e conteúdo adaptado a telas pequenas.
+- [ ] Ofertas públicas aguardam links e informações reais; sem selo de preço verificado ou produtos inventados.
+- [x] Verificação em 320/390/768/836/1440 px sem rolagem horizontal ou erros; 17 testes aprovados. Em 390 px, altura do topo passou de 827 para 713 px.
+- Perguntas frequentes e logos de marketplaces continuam ocultos; nenhuma nova fase iniciada.
+
 ## Fase 2 — não iniciada (aguarda aprovação explícita)
