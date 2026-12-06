@@ -1,20 +1,10 @@
 # Fase 2 — Supabase, autenticação e painel administrativo
 
-## Conta administradora e validação solicitadas
-- [x] Identificar a conta Google indicada pelo usuário e verificar provedor, usuários e políticas existentes.
-- [x] Criar a conta real por convite Supabase Auth e associar perfil ativo/papel admin protegido; associação confirmada por leitura, sem senha padrão.
-- [ ] Validar login Google — bloqueio: provedor Google desabilitado; configuração do cliente OAuth pelo proprietário necessária.
-- [ ] Validar diagnóstico no painel com sessão real — bloqueio: autenticação externa exige acesso da própria conta; não solicitar senha/códigos Google.
-
-## Diagnóstico do login Google por IA
-- [x] Adicionar formulário em Configurações, SDK oficial e autorização administrativa no servidor.
-- [x] Executar regressão (77 testes), chamada real de IA e atualizar documentação; bloqueio de visitantes verificado em 320/619/1440 px.
-- [ ] Validar envio e leitura no painel com sessão real — bloqueio: Supabase externo não permite gerar sessão de teste pela plataforma.
-
-## Login Google solicitado
-- [x] Adicionar botão Google e retorno público, preservando perfil ativo e autorização do servidor.
-- [x] Validar regressão, estados de erro e documentar ativação no Supabase externo: 62 testes, lint sem erros, build OK e navegador em 320/619/1440 px.
-- [ ] Validar login Google real — bloqueio: provedor Google desabilitado no Supabase e conta administrativa real necessária.
+## Remoção do Google e acesso por e-mail/senha
+- [x] Confirmar que a conta indicada já possui perfil ativo e papel admin; não criar duplicata.
+- [x] Remover login Google, callback e diagnóstico de IA associado; manter login por e-mail/senha.
+- [x] Validar regressão (59 testes), lint sem erros, compilação automática e login/recuperação em 320/619/1440 px; callback Google retorna 404.
+- [ ] Confirmar primeiro acesso com a conta real — bloqueio: confirmação do convite e definição pessoal da senha pendentes.
 
 - [x] Validar conexão com o Supabase externo `hkqxsozohsgitbobgkhq`, schema vazio e variáveis presentes.
 - [x] Criar modelo de dados, relacionamentos, constraints, índices, auditoria e RLS.

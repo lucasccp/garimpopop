@@ -4,7 +4,6 @@ import { adminModuleQuery } from "@/lib/admin/queries";
 import { adminModules } from "@/lib/admin/modules";
 import { formatDateTime } from "@/lib/landing-rules";
 import type { AdminModule } from "@/lib/admin/rules";
-import { GoogleLoginDiagnostics } from "./GoogleLoginDiagnostics";
 
 export function AdminModulePage({ module }: { module: AdminModule }) {
   const { data } = useSuspenseQuery(adminModuleQuery(module));
@@ -130,7 +129,6 @@ export function AdminModulePage({ module }: { module: AdminModule }) {
           )}
         </>
       )}
-      {module === "settings" && data.identity?.role === "admin" && <GoogleLoginDiagnostics />}
     </>
   );
 }

@@ -65,6 +65,14 @@
 
 ## Fase 2 — implementada; validação autenticada pendente
 
+### Situação atual — Google removido a pedido (06/12/2026)
+
+- Login Google, callback, diagnóstico de erros Google por IA e dependência exclusiva do AI Gateway removidos neste momento; os relatos abaixo são históricos, não representam recursos ativos.
+- Entrada administrativa apenas por e-mail e senha do Supabase externo, com validação de perfil ativo/papel no servidor e recuperação de senha preservadas. Landing e dados de negócio intactos.
+- Conta `Lucasccp.lins@gmail.com` já criada por convite; nova leitura confirmou perfil ativo e papel admin, sem confirmação do e-mail. Nenhuma duplicata ou senha padrão criada. Primeiro acesso depende de aceitar o convite e definir a senha de forma privada.
+- Não foi necessário alterar tabelas, políticas ou configuração OAuth externa.
+- Validação: 59/59 testes aprovados; lint sem erros (6 avisos preexistentes); TypeScript/compilação automática build OK às 17:44:17 UTC. Navegador em 320/619/1440 px confirmou login somente por senha, recuperação acessível, ausência do botão Google e proteção do painel sem sessão; callback removido retorna 404. Primeiro login real permanece pendente da confirmação/definição de senha pelo titular.
+
 ### Conta administradora solicitada (06/12/2026)
 
 - Conta real indicada pelo usuário criada via `Supabase Auth admin.inviteUserByEmail`; serviço aceitou o envio do convite, sem senha padrão e sem confirmação artificial de e-mail. Entrega e abertura do e-mail ainda não verificadas.

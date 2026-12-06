@@ -8,8 +8,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { authErrorMessage, loginSchema, resetPasswordSchema } from "@/lib/admin/rules";
 import { getAdminIdentity } from "@/lib/admin/admin.functions";
 import { usePasswordRecovery } from "@/hooks/password-recovery";
-import { GoogleSignInButton } from "./GoogleSignInButton";
-import { startGoogleLogin } from "@/lib/admin/google-auth";
 
 export function AuthForm({ reset = false }: { reset?: boolean }) {
   const [email, setEmail] = useState("");
@@ -22,20 +20,6 @@ export function AuthForm({ reset = false }: { reset?: boolean }) {
   const recovering = usePasswordRecovery();
   const navigate = useNavigate();
   const validateIdentity = useServerFn(getAdminIdentity);
-  async function googleLogin() {
-    setMessage("");
-    setSuccess(false);
-    setBusy(true);
-    try {
-      const url = await startGoogleLogin(window.location.origin);
-      window.location.assign(url);
-    } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : "Não foi possível iniciar o login Google.",
-      );
-      setBusy(false);
-    }
-  }
   async function submit(event: FormEvent) {
     event.preventDefault();
     setMessage("");
@@ -123,16 +107,6 @@ export function AuthForm({ reset = false }: { reset?: boolean }) {
               : "Receba as instruções no e-mail da sua conta."
             : "Entre na sua conta Garimpo Pop."}
         </p>
-        {!reset && (
-          <div className="mt-7">
-            <GoogleSignInButton disabled={busy} onClick={() => void googleLogin()} />
-            <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
-              <span className="h-px flex-1 bg-border" />
-              <span>ou entre com e-mail</span>
-              <span className="h-px flex-1 bg-border" />
-            </div>
-          </div>
-        )}
         <form onSubmit={submit} className="mt-7 space-y-5">
           {!(reset && recovering) && (
             <div>
