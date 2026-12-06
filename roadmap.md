@@ -8,5 +8,5 @@
 
 - [x] Pesquisar fontes oficiais dos logos.
 - [x] Registrar lojas utilizadas: Mercado Livre, Amazon e Shopee, confirmadas pelo usuário.
-- [ ] Baixar e ativar logos: aguarda autorização do usuário para uso dos arquivos oficiais; lojas configuradas sem logo e inativas.
+- [x] Logos: decisão do usuário é manter ocultos. Nenhuma loja ativada com logo; faixa continua oculta.
 - [ ] Substituir pose compras truncada: aguarda arquivo oficial completo do usuário.

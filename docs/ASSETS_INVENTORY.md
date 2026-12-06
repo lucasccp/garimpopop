@@ -43,5 +43,5 @@ Pastas vazias reservadas: `public/assets/icons/`, `public/assets/banners/`.
 - `popinho-investigando.png`: fragmento abaixo dos pés também ocultado na exibição.
 - `popinho-compras.png`: apresentação com margem interna, sem corte causado pelo painel; boné e rastro à esquerda já estão truncados no arquivo original. Pendente versão completa, transparente e preferencialmente de maior resolução.
 - Nenhum original foi editado, recomprimido ou redesenhado.
-- Lojas confirmadas pelo usuário: Mercado Livre, Amazon e Shopee. Nenhum logo baixado ou adicionado enquanto aguarda autorização de uso.
+- Lojas confirmadas pelo usuário: Mercado Livre, Amazon e Shopee. Nenhum logo baixado ou adicionado; a decisão registrada do usuário é manter os logos ocultos.
 - Fontes oficiais pesquisadas: Mercado Livre (`https://www.mercadolivre.com.br/` e brandbook jurídico em domínio `http2.mlstatic.com`), Amazon (`https://press.aboutamazon.com/images-and-videos` e diretrizes de marcas do programa de associados), Shopee (página corporativa `https://www.sea.com/products/shopee` e diretrizes criativas em `seller.shopee.ph`). Disponibilidade pública de um arquivo não comprova licença de uso; regras regionais e contratuais devem ser respeitadas.
