@@ -1,36 +1,33 @@
 import { landingConfig } from "@/config/landing";
-import { BrandTagMark } from "./BrandTagMark";
 import { Reveal } from "./Reveal";
 import { WhatsAppCTA } from "./WhatsAppCTA";
 
 export function FinalCTA() {
   const c = landingConfig.copy.final;
   return (
-    <section aria-labelledby="final-title" className="bg-background px-4 pb-9 sm:px-8 md:pb-24">
-      <Reveal className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-[2rem] bg-primary px-6 pb-6 pt-9 text-primary-foreground sm:px-12 md:grid md:grid-cols-[minmax(0,1fr)_300px] md:items-end md:gap-8 md:py-0 lg:px-16">
-          <BrandTagMark className="absolute -left-10 -top-10 w-64 -rotate-12 text-primary-foreground/[0.05]" />
-          <div className="relative md:py-16">
+    <section aria-labelledby="final-title" className="bg-background py-10 sm:py-14 lg:py-16">
+      <Reveal className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_240px] md:gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="min-w-0 text-center md:text-left">
             <h2
               id="final-title"
-              className="text-3xl leading-[1.08] text-primary-foreground sm:text-4xl lg:text-5xl"
+              className="mx-auto max-w-xl text-3xl leading-[1.15] text-primary md:mx-0 sm:text-4xl lg:text-5xl"
             >
               {c.headline}
             </h2>
-            <p className="mt-4 font-display text-lg font-bold text-accent sm:text-xl">
+            <p className="mt-4 font-display text-base font-bold text-secondary sm:text-lg">
               {c.signature}
             </p>
-            <div className="mt-6 md:mt-8">
+            <div className="mx-auto mt-6 max-w-sm md:mx-0 md:mt-8">
               <WhatsAppCTA
                 source="final_cta"
                 label={landingConfig.copy.cta.final}
-                variant="light"
                 size="lg"
                 block
                 className="sm:w-auto"
               />
             </div>
-            <p className="mt-3 text-sm text-primary-foreground/75">
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
               {landingConfig.copy.hero.microcopy}
             </p>
           </div>
@@ -41,7 +38,7 @@ export function FinalCTA() {
             height={512}
             loading="lazy"
             decoding="async"
-            className="relative mx-auto mt-6 h-auto w-full max-w-[240px] md:my-6 md:max-w-[280px]"
+            className="mx-auto h-auto w-full max-w-[180px] sm:max-w-[220px] md:max-w-none"
           />
         </div>
       </Reveal>
