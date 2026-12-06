@@ -65,6 +65,14 @@
 
 ## Fase 2 — implementada; validação autenticada pendente
 
+### Conta administradora solicitada (06/12/2026)
+
+- Conta real indicada pelo usuário criada via `Supabase Auth admin.inviteUserByEmail`; serviço aceitou o envio do convite, sem senha padrão e sem confirmação artificial de e-mail. Entrega e abertura do e-mail ainda não verificadas.
+- Perfil ativo e papel `admin` separados associados por migration restrita ao UUID criado e ao e-mail autorizado; leitura confirmou convite solicitado, perfil ativo e papel admin. E-mail ainda não confirmado.
+- Google continua **desabilitado** em `/auth/v1/settings`; navegador confirmou o aviso do botão Google. O proprietário precisa configurar Client ID/Secret no Supabase, callbacks no Google e URLs exatas no Supabase, conforme `ADMIN_SETUP.md`.
+- Diagnóstico sem sessão continua bloqueado; 26/26 testes específicos de autorização, Google e IA passaram. Compilação automática OK às 17:34:11 UTC. Não foi validado login Google completo nem envio/leitura do diagnóstico com sessão real: requer configuração do provedor e autenticação pessoal do proprietário, sem solicitar senha/códigos no chat.
+- Aviso de segurança preexistente: proteção contra senhas vazadas desabilitada no Supabase; não introduzido pela associação, não alterado neste pedido. Pode ser revisado separadamente pelo proprietário.
+
 ### Complemento — diagnóstico por IA (06/12/2026)
 
 - Formulário em Configurações para mensagem de erro Google; somente administradores ativos, com validação de sessão, perfil e papel no servidor antes da inferência.
@@ -87,7 +95,7 @@
 - Login/recuperação, shell administrativo e 11 módulos protegidos com consultas e estados vazios; sem CRUD, coleta ou integrações.
 - Landing, estilos, configuração e assets sem alterações; regressão de seis larguras e páginas legais aprovada.
 - 57/57 testes automatizados aprovados; TypeScript e compilação automática OK. Lint final registrado no checkpoint.
-- **Bloqueio para aceite integral:** não existe administrador cadastrado; não se criaram usuários de teste sem autorização. Login válido, logout, recuperação recebida, painel autenticado e RLS com sessões apropriadas aguardam conta real/ambiente controlado.
+- **Bloqueio para aceite integral:** administrador real agora cadastrado por convite autorizado; confirmação e autenticação pessoais pendentes. Login válido, logout, recuperação recebida, painel autenticado e RLS com sessões apropriadas aguardam confirmação/ambiente controlado.
 - Sem custos contratados, publicação ou início da Fase 3. Procedimento do primeiro admin em `ADMIN_SETUP.md`; detalhes em `PHASE_02_CHECKPOINT.md`.
 
 ## Encerramento da Fase 1.1 (06/12/2026)

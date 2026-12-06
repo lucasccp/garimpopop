@@ -1,5 +1,11 @@
 # Fase 2 — Supabase, autenticação e painel administrativo
 
+## Conta administradora e validação solicitadas
+- [x] Identificar a conta Google indicada pelo usuário e verificar provedor, usuários e políticas existentes.
+- [x] Criar a conta real por convite Supabase Auth e associar perfil ativo/papel admin protegido; associação confirmada por leitura, sem senha padrão.
+- [ ] Validar login Google — bloqueio: provedor Google desabilitado; configuração do cliente OAuth pelo proprietário necessária.
+- [ ] Validar diagnóstico no painel com sessão real — bloqueio: autenticação externa exige acesso da própria conta; não solicitar senha/códigos Google.
+
 ## Diagnóstico do login Google por IA
 - [x] Adicionar formulário em Configurações, SDK oficial e autorização administrativa no servidor.
 - [x] Executar regressão (77 testes), chamada real de IA e atualizar documentação; bloqueio de visitantes verificado em 320/619/1440 px.
@@ -17,7 +23,7 @@
 - [x] Adicionar serviços, validações e testes de regras e segurança.
 - [x] Executar regressão da landing, testes, TypeScript, lint, build e navegador sem sessão.
 - [x] Atualizar documentação e entregar checkpoint; não iniciar Fase 3 nem publicar.
-- [ ] Validar login/logout, recuperação e painel com conta administrativa real — bloqueio: zero usuários Auth, criação segura da conta pelo proprietário necessária.
+- [ ] Validar login/logout, recuperação e painel com conta administrativa real — bloqueio: conta criada por convite, confirmação e autenticação do proprietário pendentes.
 - [ ] Validar constraints/FKs e RLS com admin/editor/inativo/sem perfil em ambiente controlado — bloqueio: ambiente e sessões apropriadas não fornecidos; sem autorização para usuários de teste em produção.
 
 # Fase 1.1 — Refinamento
