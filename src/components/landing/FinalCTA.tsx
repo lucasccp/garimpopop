@@ -35,7 +35,7 @@ export function FinalCTA() {
             </p>
           </div>
           <img
-            src="/assets/mascot/poses/popinho-compras.png"
+            src="/assets/mascot/poses/popinho-compras-2.png"
             alt="Popinho correndo feliz com uma sacola de compras"
             width={512}
             height={512}

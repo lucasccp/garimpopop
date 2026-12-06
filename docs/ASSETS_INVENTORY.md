@@ -15,7 +15,9 @@ Todos os arquivos são cópias exatas dos originais enviados (sem redesenho, rec
 | vistas_expressoes.png           | `public/assets/mascot/popinho-views-expressions.png`  | PNG 1774×887                 | Referência de vistas e expressões                                                                    |
 | pose_ola.png (Fase 1)           | `public/assets/mascot/poses/popinho-ola.png`          | PNG 512×512, transparente    | Usada em "Conheça o Popinho"; fragmento de outra pose na borda direita (oculto por CSS)              |
 | pose_investigando.png (Fase 1)  | `public/assets/mascot/poses/popinho-investigando.png` | PNG 512×512, transparente    | Usada em "Como funciona" (desktop)                                                                   |
-| pose_compras.png (Fase 1)       | `public/assets/mascot/poses/popinho-compras.png`      | PNG 512×512, transparente    | Usada no CTA final                                                                                   |
+| pose_compras.png (Fase 1)       | `public/assets/mascot/poses/popinho-compras.png`      | PNG 512×512, transparente    | Versão anterior preservada; não usada na página                                                      |
+| pose_compras-2.png (Fase 1.1)   | `public/assets/mascot/poses/popinho-compras-2.png`    | PNG 512×512, transparente    | Nova versão oficial usada no CTA final, sem recorte de exibição                                       |
+| pose_celular.png (Fase 1.1)     | `public/assets/mascot/poses/popinho-celular.png`      | PNG 512×512, transparente    | Catalogada como reserva oficial; não usada na página                                                  |
 | 04_horizontal.png (Fase 1)      | `public/assets/brand/logo-horizontal.png`             | PNG 1900×360, fundo floresta | Reserva; o site usa o SVG                                                                            |
 | 08_monograma.png (Fase 1)       | `public/assets/brand/monogram.png`                    | PNG 600×600, fundo sálvia    | Ainda não utilizado                                                                                  |
 | Garimpo_Pop_Manual_da_Marca.pdf | não incluído no app                                   | PDF 12 páginas               | Fonte das regras em `BRAND_GUIDELINES.md`                                                            |
@@ -26,7 +28,7 @@ Pastas vazias reservadas: `public/assets/icons/`, `public/assets/banners/`.
 
 - Logo branco em **SVG** (`logo-white.svg`): só foi recebido PNG.
 - Versões dos logos horizontal e favicon **sem fundo** (transparentes).
-- Poses individuais em resolução maior (as recebidas têm 512 px) e as poses "celular", "celebrar" e "joinha" separadas.
+- Poses individuais em resolução maior (as recebidas têm 512 px) e as poses "celebrar" e "joinha" separadas. A pose com celular foi recebida em 06/12/2026.
 - Ícones (`icons/`) e banners do Media Kit (`banners/`).
 - Imagem de compartilhamento social (og:image 1200×630).
 - Versões WebP otimizadas para web.
@@ -41,7 +43,10 @@ Pastas vazias reservadas: `public/assets/icons/`, `public/assets/banners/`.
 
 - `popinho-ola.png`: fragmentos na direita e abaixo dos pés ocultados por `clip-path` apenas na exibição.
 - `popinho-investigando.png`: fragmento abaixo dos pés também ocultado na exibição.
-- `popinho-compras.png`: apresentação com margem interna, sem corte causado pelo painel; boné e rastro à esquerda já estão truncados no arquivo original. Pendente versão completa, transparente e preferencialmente de maior resolução.
+- `popinho-compras.png`: versão anterior com boné e rastro à esquerda truncados, preservada apenas como arquivo histórico.
+- `popinho-compras-2.png`: nova versão recebida em 06/12/2026 e aplicada no CTA final, com margens de exibição preservadas. O PNG ainda encosta nas bordas superior/laterais; nenhum pixel ausente foi reconstruído nem se atribui esse limite ao layout.
+- `popinho-celular.png`: nova pose oficial com celular, recebida em 06/12/2026; catalogada sem substituir a pose principal ou de boas-vindas.
+- As duas novas cópias foram verificadas por SHA-256 e são idênticas aos anexos.
 - Nenhum original foi editado, recomprimido ou redesenhado.
 - Lojas confirmadas pelo usuário: Mercado Livre, Amazon e Shopee. Nenhum logo baixado ou adicionado; a decisão registrada do usuário é manter os logos ocultos.
 - Fontes oficiais pesquisadas: Mercado Livre (`https://www.mercadolivre.com.br/` e brandbook jurídico em domínio `http2.mlstatic.com`), Amazon (`https://press.aboutamazon.com/images-and-videos` e diretrizes de marcas do programa de associados), Shopee (página corporativa `https://www.sea.com/products/shopee` e diretrizes criativas em `seller.shopee.ph`). Disponibilidade pública de um arquivo não comprova licença de uso; regras regionais e contratuais devem ser respeitadas.

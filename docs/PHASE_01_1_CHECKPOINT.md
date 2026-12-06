@@ -40,7 +40,7 @@ Capturas revisadas de desktop e mobile entregues na conversa:
 
 1. Lojas confirmadas: **Mercado Livre, Amazon e Shopee**. Registro concluído sem presumir parceria comercial.
 2. Logo oficial autorizado de cada loja: o usuário decidiu manter os logos ocultos, então download e exibição não foram realizados, conforme a restrição da Fase 1.1. Fontes oficiais consultadas: [Mercado Livre](https://www.mercadolivre.com.br/), [brandbook jurídico do Mercado Livre](https://http2.mlstatic.com/storage/cx-support-fcm-api/fcm-pub-os-prod/cx-support-mario-frontend/cmonteagudo/pt%20-%20legal%20brandbook%20ip%20meli.pdf), [Amazon — imagens e marcas](https://press.aboutamazon.com/images-and-videos), [Amazon — regras de marcas para associados](https://affiliate-program.amazon.com/help/operating/amazonmarks/), [Shopee — página corporativa da Sea](https://www.sea.com/products/shopee), [Shopee — diretrizes criativas](https://seller.shopee.ph/edu/article/12769). O acesso público não equivale a licença; diretrizes da Shopee nas Filipinas não comprovam autorização no Brasil. Nenhum arquivo baixado, redesenhado ou exibido, e nenhuma fonte de terceiros tratada como autorização.
-3. Pose de compras completa: o arquivo original já corta o topo do boné e o rastro à esquerda. Não é possível restaurar os pixels ausentes sem reconstrução, proibida pelo pedido. Margens de exibição corrigidas; asset permanece pendente.
+3. Pose de compras: substituição concluída com a nova versão oficial `pose_compras-2.png`, recebida em 06/12/2026. A imagem ainda encosta em algumas bordas do próprio PNG; os limites do anexo foram preservados, sem reconstrução. Resolução maior permanece opcional, conforme inventário.
 4. Pendências anteriores preservadas: link real de convite, Instagram, contato, dados reais de vagas/ofertas/entradas, revisão jurídica, confirmações do FAQ e imagem de compartilhamento.
 5. Seis avisos não bloqueantes da biblioteca UI, descritos acima.
 
@@ -58,3 +58,11 @@ Banco, login, painel, integrações de marketplaces, analytics externo, automaç
 - Suíte completa executada novamente: **17/17 testes aprovados**; lint dos dois arquivos de código alterados sem erros ou avisos; compilação automática **build OK**.
 - Playwright na página inicial: faixa de logos ausente enquanto aguarda autorização, estado de convite indisponível preservado e nenhum erro de execução. Captura inspecionada em `/tmp/browser/marketplaces/confirmed-stores-pending.png` (temporária, não entregável).
 - Nenhum download de logo, integração, nova fase ou publicação realizado.
+
+## Complemento — novas poses oficiais
+
+- `pose_compras-2.png` organizada em `public/assets/mascot/poses/popinho-compras-2.png` e aplicada no CTA final, substituindo a referência à versão anterior.
+- `pose_celular.png` organizada em `public/assets/mascot/poses/popinho-celular.png` como reserva oficial; nenhuma outra seção alterada.
+- Ambas em PNG RGBA 512×512, preservadas byte a byte, com igualdade SHA-256 confirmada frente aos anexos.
+- Validação deste complemento: **17/17 testes aprovados**, compilação automática **build OK**; Playwright em 390×844 e 1440×900 confirmou carregamento da nova pose (512 px), ausência de recorte CSS e de rolagem horizontal/erros de execução. Capturas do CTA final inspecionadas; pose com celular disponível como arquivo estático (HTTP 200).
+- Logos continuam ocultos; nenhuma nova fase ou publicação iniciada.
