@@ -4,6 +4,9 @@ import { adminModuleQuery } from "@/lib/admin/queries";
 import { adminModules } from "@/lib/admin/modules";
 import { formatDateTime } from "@/lib/landing-rules";
 import type { AdminModule } from "@/lib/admin/rules";
+import { BudgetManager } from "./BudgetManager";
+import { UtmLinkManager } from "./UtmLinkManager";
+import { CmsPageEditor } from "./CmsPageEditor";
 
 export function AdminModulePage({ module }: { module: AdminModule }) {
   const { data } = useSuspenseQuery(adminModuleQuery(module));
@@ -20,6 +23,12 @@ export function AdminModulePage({ module }: { module: AdminModule }) {
     );
   if (!config) return null;
   const Icon = config.icon;
+
+  // Módulos operacionais da Fase 3 com componentes dedicados
+  if (module === "budget") return <BudgetManager />;
+  if (module === "utm") return <UtmLinkManager />;
+  if (module === "content") return <CmsPageEditor />;
+
   return (
     <>
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
@@ -30,7 +39,7 @@ export function AdminModulePage({ module }: { module: AdminModule }) {
           </h1>
         </div>
         <span className="rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
-          {module === "dashboard" ? "Dados reais" : "Consulta · Fase 2"}
+          {module === "dashboard" ? "Dados reais" : "Consulta · Fase 3 pendente"}
         </span>
       </div>
       {module === "dashboard" ? (
@@ -65,12 +74,7 @@ export function AdminModulePage({ module }: { module: AdminModule }) {
                 empty: "Sem ocupação atualizada para acompanhar.",
                 icon: Users,
               },
-              { title: "Resumo de ofertas", empty: "Sem ofertas para resumir.", icon: Tags },
-              {
-                title: "Resumo de campanhas",
-                empty: "Sem resultados de campanha disponíveis.",
-                icon: Megaphone,
-              },
+              { title: "Resumo de campanhas", empty: "Sem resultados de campanha disponíveis.", icon: Megaphone },
             ].map((item) => (
               <section key={item.title}>
                 <h2 className="text-lg text-primary">{item.title}</h2>

@@ -30,7 +30,7 @@ export async function readAdminModule(
     return { authorized: false as const, identity, rows: [], count: null, metrics: [] };
   const now = Date.now();
   if (module === "dashboard") {
-    const [groups, groupCount, offers, offerCount, campaigns, audit] = await Promise.all([
+    const [groups, groupCount, campaigns, audit] = await Promise.all([
       client
         .from("whatsapp_groups")
         .select("*")
@@ -41,17 +41,7 @@ export async function readAdminModule(
         .from("whatsapp_groups")
         .select("id", { count: "exact", head: true })
         .eq("status", "active"),
-      client
-        .from("featured_offers")
-        .select("status,current_price,last_verified_at,starts_at,expires_at")
-        .eq("status", "active")
-        .order("created_at", { ascending: false })
-        .limit(100),
-      client
-        .from("featured_offers")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "active"),
-      client.from("marketing_campaigns").select("id", { count: "exact", head: true }),
+      client.from("marketing_campaigns").select("budget,actual_spend"),
       identity.role === "admin"
         ? client
             .from("audit_logs")
@@ -60,23 +50,16 @@ export async function readAdminModule(
             .limit(6)
         : Promise.resolve({ data: [], error: null }),
     ]);
-    if (
-      groups.error ||
-      groupCount.error ||
-      offers.error ||
-      offerCount.error ||
-      campaigns.error ||
-      audit.error
-    )
+    if (groups.error || groupCount.error || campaigns.error || audit.error)
       throw new Error("Não foi possível carregar os indicadores.");
     const snapshots = (groups.data ?? []).map((group) => groupAvailability(group, now));
     const reliableGroups =
       groupCount.count === snapshots.length &&
       snapshots.every((group) => group.status !== "unavailable");
-    const validOfferCount =
-      offerCount.count === offers.data?.length
-        ? (offers.data ?? []).filter((offer) => isOfferCurrent(offer, now)).length
-        : null;
+    const totalBudget =
+      campaigns.data?.reduce((sum, c) => sum + Number(c.budget ?? 0), 0) ?? null;
+    const totalSpend =
+      campaigns.data?.reduce((sum, c) => sum + Number(c.actual_spend ?? 0), 0) ?? null;
     return {
       authorized: true as const,
       identity,
@@ -102,23 +85,24 @@ export async function readAdminModule(
           value: reliableGroups ? snapshots.reduce((sum, group) => sum + group.spotsLeft, 0) : null,
         },
         { label: "Entradas confirmadas", value: null },
-        { label: "Ofertas ativas", value: validOfferCount },
-        { label: "Investimento em campanhas", value: null },
+        { label: "Ofertas ativas", value: null },
+        { label: "Investimento em campanhas", value: totalBudget },
         { label: "Custo por membro confirmado", value: null },
+        { label: "Gasto real em campanhas", value: totalSpend },
       ],
     };
   }
   const table = {
     groups: "whatsapp_groups",
-    offers: "featured_offers",
-    marketplaces: "marketplaces",
     "social-proof": "social_proof_events",
     campaigns: "marketing_campaigns",
-    content: "showcase_products",
+    content: "landing_page_settings",
     settings: "landing_page_settings",
     users: "admin_profiles",
     audit: "audit_logs",
     analytics: "analytics_events",
+    budget: "marketing_campaigns",
+    utm: "analytics_events",
   } as const;
   const result = await client
     .from(table[module])

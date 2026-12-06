@@ -1,8 +1,6 @@
 import {
   LayoutDashboard,
   Users,
-  Tags,
-  Store,
   Bell,
   Megaphone,
   ChartNoAxesCombined,
@@ -10,6 +8,10 @@ import {
   Settings,
   ShieldCheck,
   ScrollText,
+  Link,
+  Document,
+  CreditCard,
+  Code,
 } from "lucide-react";
 import type { AdminModule } from "./rules";
 
@@ -29,20 +31,6 @@ export const adminModules = [
     empty: "Nenhum grupo cadastrado.",
   },
   {
-    id: "offers",
-    title: "Ofertas",
-    group: "Operação",
-    icon: Tags,
-    empty: "Nenhuma oferta cadastrada.",
-  },
-  {
-    id: "marketplaces",
-    title: "Marketplaces",
-    group: "Operação",
-    icon: Store,
-    empty: "Nenhum marketplace cadastrado no painel.",
-  },
-  {
     id: "social-proof",
     title: "Prova social",
     group: "Operação",
@@ -55,6 +43,20 @@ export const adminModules = [
     group: "Marketing",
     icon: Megaphone,
     empty: "Nenhuma campanha cadastrada.",
+  },
+  {
+    id: "utm",
+    title: "Links UTM",
+    group: "Marketing",
+    icon: Link,
+    empty: "Nenhum link de acompanhamento gerado.",
+  },
+  {
+    id: "budget",
+    title: "Orçamento",
+    group: "Marketing",
+    icon: CreditCard,
+    empty: "Nenhum orçamento definido.",
   },
   {
     id: "analytics",

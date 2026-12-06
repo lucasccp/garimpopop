@@ -11,8 +11,6 @@ export type AdminRole = Database["public"]["Enums"]["app_role"];
 export const moduleIds = [
   "dashboard",
   "groups",
-  "offers",
-  "marketplaces",
   "social-proof",
   "campaigns",
   "analytics",
@@ -20,16 +18,17 @@ export const moduleIds = [
   "settings",
   "users",
   "audit",
+  "utm",
+  "budget",
 ] as const;
 export type AdminModule = (typeof moduleIds)[number];
 const editorModules: readonly AdminModule[] = [
   "dashboard",
   "groups",
-  "offers",
-  "marketplaces",
   "social-proof",
   "campaigns",
   "content",
+  "utm",
 ];
 export function canAccessModule(role: AdminRole | null, module: AdminModule): boolean {
   return role === "admin" || (role === "editor" && editorModules.includes(module));
