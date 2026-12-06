@@ -7,6 +7,7 @@ import { HeroSection } from "@/components/landing/HeroSection";
 import { GroupAvailability } from "@/components/landing/GroupAvailability";
 import { MarketplaceStrip } from "@/components/landing/MarketplaceStrip";
 import { FeaturedOffers } from "@/components/landing/FeaturedOffers";
+import { ProductShowcase } from "@/components/landing/ProductShowcase";
 import { BenefitsGrid } from "@/components/landing/BenefitsGrid";
 import { CategoriesSection } from "@/components/landing/CategoriesSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
@@ -71,6 +72,7 @@ function Index() {
           </div>
         )}
         <MarketplaceStrip />
+        {featuredOffers.items.length === 0 && <ProductShowcase />}
         {visibility.featuredOffers && (
           <FeaturedOffers status={featuredOffers.status} items={featuredOffers.items} />
         )}

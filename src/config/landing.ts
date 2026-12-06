@@ -1,5 +1,6 @@
 import type { Marketplace } from "@/lib/marketplace-rules";
 import type { GroupAvailabilityInput, Offer } from "@/lib/landing-rules";
+import { productExamples, type ProductExample } from "./product-examples";
 
 /**
  * Single source of truth for the Garimpo Pop landing page.
@@ -63,6 +64,7 @@ export interface LandingConfig {
     status: "loading" | "ready";
     items: Offer[];
   };
+  productShowcase: { visible: boolean; items: ProductExample[] };
 }
 
 export const landingConfig: LandingConfig = {
@@ -124,4 +126,5 @@ export const landingConfig: LandingConfig = {
     status: "ready",
     items: [],
   },
+  productShowcase: { visible: true, items: productExamples },
 };

@@ -39,3 +39,4 @@ use the editor.
 - Marketplace configuration requires authorized official logos and explicit active/used flags; filter and sort through `src/lib/marketplace-rules.ts` so unconfirmed stores never appear.
 - `/dev/estados` previews component states with demo data and must 404 outside development.
 - Development preview timestamps initialize deterministically and refresh after hydration to avoid server/client text mismatches.
+- Keep illustrative product examples in a separate typed configuration and showcase, never in transactional offers, so simulations cannot acquire price, verification or purchase-link behavior.

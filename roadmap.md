@@ -17,5 +17,6 @@
 
 - [x] Compactar o topo e reduzir espaçamentos no celular, preservando textos comerciais e identidade.
 - [x] Preparar cartões com imagem quadrada e duas colunas no celular.
-- [ ] Exibir produtos reais nos cartões — aguarda links das ofertas enviados pelo usuário.
+- [x] Usuário autorizou simulações: vitrine com quatro produtos ilustrativos, sem preços ou links de compra.
+- [x] Vitrine validada em 320/390/1188 px: quatro imagens carregadas, sem links de compra, overflow ou erros; 18 testes aprovados.
 - [x] Conferir a página em 320/390/768/836/1440 px, sem overflow ou erros; 17 testes aprovados.
