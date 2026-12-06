@@ -23,3 +23,4 @@
 - [x] Conferir a página em 320/390/768/836/1440 px, sem overflow ou erros; 17 testes aprovados.
 - [x] Reequilibrar a chamada final do print: faixa clara sem painel arredondado, alinhamento uniforme e Popinho proporcional.
 - [x] Remover a chamada final repetida a pedido do usuário; manter apresentação do Popinho e rodapé.
+- [x] Separar categorias e rodapé com a apresentação do Popinho em fundo claro, mantendo a alternância entre seções.

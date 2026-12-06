@@ -60,5 +60,6 @@
 - Perguntas frequentes e logos de marketplaces continuam ocultos; nenhuma nova fase iniciada.
 - [x] Chamada final reequilibrada após feedback: faixa clara sem painel escuro arredondado ou marca decorativa repetida; conteúdo centralizado no celular e duas colunas no computador, com Popinho proporcional e inteiro.
 - [x] Chamada final removida posteriormente a pedido do usuário por repetição; a apresentação do Popinho agora é seguida diretamente pelo rodapé.
+- [x] Transição das seções finais ajustada: categorias em floresta, apresentação do Popinho em fundo claro e rodapé em floresta; textos e botão adaptados aos tokens de contraste do fundo claro.
 
 ## Fase 2 — não iniciada (aguarda aprovação explícita)
