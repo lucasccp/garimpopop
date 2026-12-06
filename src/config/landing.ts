@@ -46,12 +46,18 @@ export interface LandingConfig {
       offers: string;
       categories: string;
       meetPopinho: string;
-      final: string;
       sticky: string;
       unavailable: string;
     };
-    meetPopinho: { title: string; description: string; catchphrase: string };
-    final: { headline: string; signature: string };
+    meetPopinho: {
+      title: string;
+      description: string;
+      catchphrase: string;
+      /** Closing push shown right before the final CTA. No invented numbers. */
+      closingHeadline: string;
+      closingSupport: string;
+      closingMicrocopy: string;
+    };
   };
   /** null = no real data; component stays hidden. */
   groupAvailability: GroupAvailabilityInput | null;
@@ -100,9 +106,8 @@ export const landingConfig: LandingConfig = {
       availability: "Garantir minha vaga",
       offers: "Quero receber essas ofertas",
       categories: "Quero receber os achadinhos",
-      meetPopinho: "Vem garimpar comigo!",
-      final: "Entrar agora no WhatsApp",
-      sticky: "Entrar no grupo gratuito",
+      meetPopinho: "Entrar agora no grupo grátis",
+      sticky: "Entrar no grupo grátis agora",
       unavailable: "Convite disponível em breve",
     },
     meetPopinho: {
@@ -110,10 +115,10 @@ export const landingConfig: LandingConfig = {
       description:
         "Sou o caçador de ofertas do Garimpo Pop. Minha missão é encontrar boas oportunidades para você comprar melhor e gastar menos. Deixa o garimpo comigo!",
       catchphrase: "Garimpei pra você!",
-    },
-    final: {
-      headline: "Sua próxima economia começa aqui.",
-      signature: "A gente garimpa. Você economiza.",
+      closingHeadline: "Não deixe o próximo achadinho passar.",
+      closingSupport:
+        "Oferta boa não espera. Quem está fora do grupo vê depois — e paga mais caro.",
+      closingMicrocopy: "Grátis. Sem mensalidade. Sem compromisso.",
     },
   },
   groupAvailability: null,

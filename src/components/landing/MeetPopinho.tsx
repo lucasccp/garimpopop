@@ -45,13 +45,25 @@ export function MeetPopinho() {
             “{c.catchphrase}”
           </blockquote>
           <div className="mt-6 md:mt-8">
-            <WhatsAppCTA
-              source="meet_popinho"
-              label={landingConfig.copy.cta.meetPopinho}
-              size="lg"
-              block
-              className="sm:w-auto"
-            />
+            <span aria-hidden className="mb-4 block h-1 w-16 rounded-full bg-accent" />
+            <h3 className="font-display text-2xl leading-[1.15] font-extrabold text-primary sm:text-3xl lg:text-4xl">
+              {c.closingHeadline}
+            </h3>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-foreground sm:text-lg">
+              {c.closingSupport}
+            </p>
+            <div className="mt-5 md:mt-6">
+              <WhatsAppCTA
+                source="meet_popinho"
+                label={landingConfig.copy.cta.meetPopinho}
+                size="lg"
+                block
+                className="sm:w-auto shadow-elevated"
+              />
+            </div>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              {c.closingMicrocopy}
+            </p>
           </div>
         </Reveal>
       </div>

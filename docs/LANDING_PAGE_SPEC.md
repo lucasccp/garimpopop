@@ -4,20 +4,19 @@ Objetivo: converter visitantes (Instagram, Facebook, orgânico) em membros dos g
 
 ## Ordem das seções (`src/routes/index.tsx`)
 
-| #   | Seção                      | Fundo    | CTA (`source`)       | Visibilidade pública                                                           |
-| --- | -------------------------- | -------- | -------------------- | ------------------------------------------------------------------------------ |
-| 1   | AnnouncementBar            | floresta | —                    | `visibility.announcementBar`; nota de vagas só com dados reais                 |
-| 2   | Header (sticky)            | floresta | `header`             | sempre                                                                         |
-| 3   | HeroSection                | marfim   | `hero`               | sempre                                                                         |
-| 4   | GroupAvailability          | marfim   | `group_availability` | só com dados reais e atualizados (≤ 24 h)                                      |
-| 5   | MarketplaceStrip           | branco   | —                    | somente lojas ativas, efetivamente usadas e com nome/logo oficial configurados |
-| 6   | FeaturedOffers             | marfim   | `featured_offers`    | só com `status: "ready"` e ofertas reais                                       |
-| 7   | BenefitsGrid (bento)       | branco   | —                    | sempre                                                                         |
-| 8   | HowItWorks                 | marfim   | —                    | sempre                                                                         |
-| 9   | CategoriesSection          | floresta | `categories`         | sempre                                                                         |
-| 10  | MeetPopinho                | floresta | `meet_popinho`       | sempre                                                                         |
-| 11  | FinalCTA (painel floresta) | marfim   | `final_cta`          | sempre                                                                         |
-| 12  | Footer                     | floresta | —                    | sempre                                                                         |
+| #   | Seção                | Fundo    | CTA (`source`)       | Visibilidade pública                                                           |
+| --- | -------------------- | -------- | -------------------- | ------------------------------------------------------------------------------ |
+| 1   | AnnouncementBar      | floresta | —                    | `visibility.announcementBar`; nota de vagas só com dados reais                 |
+| 2   | Header (sticky)      | floresta | `header`             | sempre                                                                         |
+| 3   | HeroSection          | marfim   | `hero`               | sempre                                                                         |
+| 4   | GroupAvailability    | marfim   | `group_availability` | só com dados reais e atualizados (≤ 24 h)                                      |
+| 5   | MarketplaceStrip     | branco   | —                    | somente lojas ativas, efetivamente usadas e com nome/logo oficial configurados |
+| 6   | FeaturedOffers       | marfim   | `featured_offers`    | só com `status: "ready"` e ofertas reais                                       |
+| 7   | BenefitsGrid (bento) | branco   | —                    | sempre                                                                         |
+| 8   | HowItWorks           | marfim   | —                    | sempre                                                                         |
+| 9   | CategoriesSection    | floresta | `categories`         | sempre                                                                         |
+| 10  | MeetPopinho          | marfim   | `meet_popinho`       | sempre                                                                         |
+| 11  | Footer               | floresta | —                    | sempre                                                                         |
 
 Independentes: StickyMobileCTA (< 768 px), quando o CTA do hero sai da tela, e SocialProofToast, somente com eventos reais.
 
@@ -55,3 +54,4 @@ CTAs na página pública: 6 sempre visíveis + 2 condicionais (vagas, ofertas) =
 - Recortes visuais das poses olá/investigando ocultam fragmentos inferiores; arquivos oficiais não modificados. A pose compras tem recorte no topo já no original; requer novo asset completo.
 - Analytics externo, banco, painel, integrações, automações, serviços pagos e publicação não implementados nesta fase.
 - A seção de perguntas frequentes foi retirada da página a pedido do usuário (06/12/2026); a transparência sobre links de afiliados segue no rodapé e em `/afiliados`.
+- Chamada final mais agressiva a pedido do usuário (06/12/2026): dentro da apresentação do Popinho, fecho com headline de perda ("Não deixe o próximo achadinho passar."), apoio ("Oferta boa não espera. Quem está fora do grupo vê depois — e paga mais caro."), botão de peso ("Entrar agora no grupo grátis") e microcopy de garantia ("Grátis. Sem mensalidade. Sem compromisso."). O sticky mobile passou a "Entrar no grupo grátis agora". A agressividade é de redação: nenhuma vaga, contagem, prazo ou preço inventado (regra coberta por `src/test/landing-copy.test.ts`). Cópias mortas da antiga seção final (`copy.final`, `cta.final`) saíram da configuração.

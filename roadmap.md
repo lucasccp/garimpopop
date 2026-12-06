@@ -24,3 +24,4 @@
 - [x] Reequilibrar a chamada final do print: faixa clara sem painel arredondado, alinhamento uniforme e Popinho proporcional.
 - [x] Remover a chamada final repetida a pedido do usuário; manter apresentação do Popinho e rodapé.
 - [x] Separar categorias e rodapé com a apresentação do Popinho em fundo claro, mantendo a alternância entre seções.
+- [x] Deixar a chamada final mais agressiva: fecho com headline de perda, apoio e botão de peso; cópias mortas da antiga seção final removidas da configuração.

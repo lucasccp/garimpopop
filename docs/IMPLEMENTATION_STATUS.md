@@ -61,5 +61,6 @@
 - [x] Chamada final reequilibrada após feedback: faixa clara sem painel escuro arredondado ou marca decorativa repetida; conteúdo centralizado no celular e duas colunas no computador, com Popinho proporcional e inteiro.
 - [x] Chamada final removida posteriormente a pedido do usuário por repetição; a apresentação do Popinho agora é seguida diretamente pelo rodapé.
 - [x] Transição das seções finais ajustada: categorias em floresta, apresentação do Popinho em fundo claro e rodapé em floresta; textos e botão adaptados aos tokens de contraste do fundo claro.
+- [x] Chamada final deixada mais agressiva a pedido do usuário: fecho com headline de perda, apoio e botão de peso dentro da apresentação do Popinho; sticky mobile com chamada mais direta. Nenhuma vaga, contagem, prazo ou preço inventado; `src/test/landing-copy.test.ts` cobre a regra.
 
 ## Fase 2 — não iniciada (aguarda aprovação explícita)
