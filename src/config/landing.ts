@@ -21,7 +21,7 @@ export interface LandingConfig {
     instagram: string;
     contactEmail: string;
   };
-  /** Authorized official logos; active and used must both be confirmed. */
+  /** Confirmed stores; activate only after an authorized official logo is configured. */
   marketplaces: Marketplace[];
   visibility: {
     announcementBar: boolean;
@@ -71,7 +71,11 @@ export const landingConfig: LandingConfig = {
     instagram: "",
     contactEmail: "",
   },
-  marketplaces: [],
+  marketplaces: [
+    { name: "Mercado Livre", logo: "", active: false, used: true, order: 1 },
+    { name: "Amazon", logo: "", active: false, used: true, order: 2 },
+    { name: "Shopee", logo: "", active: false, used: true, order: 3 },
+  ],
   visibility: {
     announcementBar: true,
     groupAvailability: true,

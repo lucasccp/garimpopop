@@ -42,7 +42,9 @@
 - [x] Contraste, foco, toque, FAQ, rodapé e notificações validados.
 - [x] 16 testes aprovados; seis larguras solicitadas + 753 px; compilação da plataforma OK.
 - [x] Dois avisos da landing corrigidos; seis avisos preexistentes da biblioteca UI mantidos sem suprimir regras.
-- [x] Pesquisa de fontes oficiais de logos realizada a pedido; seleção/ativação aguarda confirmação das lojas utilizadas.
+- [x] Lojas utilizadas confirmadas pelo usuário e registradas: Mercado Livre, Amazon e Shopee.
+- [x] Pesquisa de fontes oficiais de logos e orientações de marca realizada a pedido.
+- [ ] Download e ativação dos logos aguardam autorização de uso; três lojas configuradas com `used: true`, `active: false` e logo vazio, mantendo a faixa oculta.
 - Checkpoint e limitações: `PHASE_01_1_CHECKPOINT.md`.
 
 ## Fase 2 — não iniciada (aguarda aprovação explícita)

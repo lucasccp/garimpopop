@@ -8,7 +8,7 @@ Data: 06/12/2026. Status: entregue para revisão, sem publicação e sem iniciar
 - Mobile compactado: seções 64 → 48 px, cards 24 → 18 px, hero 56 → 40 px de respiro inferior; espaçamentos internos ajustados sem eliminar o respiro premium.
 - Dez categorias em duas colunas em celulares/tablets e cinco no desktop; nenhuma sobra isolada.
 - Ordem: barra, cabeçalho, hero, vagas, marketplaces, ofertas, benefícios, como funciona, categorias, apresentação do Popinho, FAQ, CTA final, rodapé.
-- MarketplaceStrip e configuração central com nome, logo oficial, ativo, uso confirmado e ordem. Lista vazia; faixa oculta.
+- MarketplaceStrip e configuração central com nome, logo oficial, ativo, uso confirmado e ordem. Mercado Livre, Amazon e Shopee confirmadas pelo usuário; configuradas como usadas, mas inativas e sem logo enquanto aguardam autorização. Faixa oculta.
 - Quatro ofertas em quatro colunas desktop; cinco/seis em três colunas; duas a partir de 420 px e uma em telas estreitas. Sem dados reais, seção pública oculta.
 - Resíduos de apresentação/investigação ocultados por recorte apenas na exibição, sem editar arquivos originais. Compras afastada das bordas do painel.
 - Números das etapas com contraste melhorado; CTA integra o Button existente e preserva medição desacoplada, sem conectar analytics.
@@ -38,8 +38,8 @@ Capturas revisadas de desktop e mobile entregues na conversa:
 
 ## Pendências
 
-1. Confirmar quais marketplaces o Garimpo Pop efetivamente utiliza. Pesquisa na internet autorizada pelo usuário; não é possível descobrir esse fato operacional com segurança. Faixa permanece oculta.
-2. Logo oficial autorizado de cada loja confirmada: não baixado nem substituído por desenho/texto. Fontes oficiais localizadas: [Amazon — imagens e marcas](https://press.aboutamazon.com/images-and-videos), [Amazon — logos](https://press.aboutamazon.com/logos), [Magalu — imprensa](https://ri.magazineluiza.com.br/ShowCanal/Press?=v%2FuwU0bI4sCOR0g5jjZZxQ%3D%3D). A página da Amazon orienta terceiros não pertencentes à imprensa a consultar marcas registradas; condições de uso devem ser respeitadas. Fontes de terceiros encontradas não foram tratadas como autorização.
+1. Lojas confirmadas: **Mercado Livre, Amazon e Shopee**. Registro concluído sem presumir parceria comercial.
+2. Logo oficial autorizado de cada loja: download e exibição aguardam autorização do usuário, conforme a restrição da Fase 1.1. Fontes oficiais consultadas: [Mercado Livre](https://www.mercadolivre.com.br/), [brandbook jurídico do Mercado Livre](https://http2.mlstatic.com/storage/cx-support-fcm-api/fcm-pub-os-prod/cx-support-mario-frontend/cmonteagudo/pt%20-%20legal%20brandbook%20ip%20meli.pdf), [Amazon — imagens e marcas](https://press.aboutamazon.com/images-and-videos), [Amazon — regras de marcas para associados](https://affiliate-program.amazon.com/help/operating/amazonmarks/), [Shopee — página corporativa da Sea](https://www.sea.com/products/shopee), [Shopee — diretrizes criativas](https://seller.shopee.ph/edu/article/12769). O acesso público não equivale a licença; diretrizes da Shopee nas Filipinas não comprovam autorização no Brasil. Nenhum arquivo baixado, redesenhado ou exibido, e nenhuma fonte de terceiros tratada como autorização.
 3. Pose de compras completa: o arquivo original já corta o topo do boné e o rastro à esquerda. Não é possível restaurar os pixels ausentes sem reconstrução, proibida pelo pedido. Margens de exibição corrigidas; asset permanece pendente.
 4. Pendências anteriores preservadas: link real de convite, Instagram, contato, dados reais de vagas/ofertas/entradas, revisão jurídica, confirmações do FAQ e imagem de compartilhamento.
 5. Seis avisos não bloqueantes da biblioteca UI, descritos acima.
@@ -51,3 +51,10 @@ Capturas revisadas de desktop e mobile entregues na conversa:
 ## Fora do escopo / não realizado
 
 Banco, login, painel, integrações de marketplaces, analytics externo, automação de WhatsApp, contratação de serviços, novos personagens ou publicação.
+
+## Complemento — confirmação das lojas
+
+- Registro das três lojas confirmadas concluído, com teste que exige exatamente Mercado Livre, Amazon e Shopee como utilizadas.
+- Suíte completa executada novamente: **17/17 testes aprovados**; lint dos dois arquivos de código alterados sem erros ou avisos; compilação automática **build OK**.
+- Playwright na página inicial: faixa de logos ausente enquanto aguarda autorização, estado de convite indisponível preservado e nenhum erro de execução. Captura inspecionada em `/tmp/browser/marketplaces/confirmed-stores-pending.png` (temporária, não entregável).
+- Nenhum download de logo, integração, nova fase ou publicação realizado.

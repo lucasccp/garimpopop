@@ -7,5 +7,6 @@
 - [x] Atualizar documentação e checkpoint; não iniciar Fase 2 nem publicar.
 
 - [x] Pesquisar fontes oficiais dos logos.
-- [ ] Selecionar e ativar logos: aguarda confirmação do usuário sobre lojas efetivamente utilizadas.
+- [x] Registrar lojas utilizadas: Mercado Livre, Amazon e Shopee, confirmadas pelo usuário.
+- [ ] Baixar e ativar logos: aguarda autorização do usuário para uso dos arquivos oficiais; lojas configuradas sem logo e inativas.
 - [ ] Substituir pose compras truncada: aguarda arquivo oficial completo do usuário.

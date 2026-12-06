@@ -7,6 +7,7 @@ Landing page oficial do **Garimpo Pop** — curadoria de ofertas, cupons e achad
 - Idioma: português do Brasil (`lang="pt-BR"`).
 - Stack: TanStack Start (React + Vite), Tailwind CSS v4, shadcn/ui, Lucide Icons. Sem banco de dados.
 - Configuração da página: `src/config/landing.ts` (links, textos, visibilidade, vagas, prova social, ofertas).
+- Lojas efetivamente utilizadas, confirmadas pelo usuário: Mercado Livre, Amazon e Shopee. Isso não implica parceria oficial. Logos seguem ocultos até autorização de uso e configuração dos arquivos oficiais.
 
 ## Hierarquia prevista pelo manual (para a Fase 1)
 
