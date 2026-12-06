@@ -23,15 +23,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import {
-  FileText,
-  Globe,
-  Play,
-  Save,
-  Archive,
-  Eye,
-} from "lucide-react";
+import { FileText, Globe, Play, Save, Archive, Eye, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { saveLandingSettingsMutation, publishLandingSettingsMutation } from "@/lib/admin/mutations.server";
 
 const cmsSchema = z.object({
   announcement: z.string().trim().min(1, "Informe o texto do anúncio."),
@@ -59,19 +53,44 @@ const defaultContent = {
 
 export function CmsPageEditor() {
   const [status, setStatus] = useState<CmsStatus>("draft");
+  const [saving, setSaving] = useState(false);
   const form = useForm<z.infer<typeof cmsSchema>>({
     resolver: zodResolver(cmsSchema),
     defaultValues: defaultContent,
   });
 
-  async function onPublish(values: z.infer<typeof cmsSchema>) {
-    setStatus("published");
-    toast.success("Conteúdo publicado com sucesso.");
-  }
+  const saveSettings = saveLandingSettingsMutation.useMutation({
+    onSuccess: () => {
+      setStatus("draft");
+      setSaving(false);
+      toast.success("Rascunho salvo com sucesso.");
+    },
+    onError: () => {
+      setSaving(false);
+      toast.error("Não foi possível salvar o rascunho. Tente novamente.");
+    },
+  });
+
+  const publishSettings = publishLandingSettingsMutation.useMutation({
+    onSuccess: () => {
+      setStatus("published");
+      setSaving(false);
+      toast.success("Conteúdo publicado com sucesso.");
+    },
+    onError: () => {
+      setSaving(false);
+      toast.error("Não foi possível publicar. Tente novamente.");
+    },
+  });
 
   async function onSaveDraft(values: z.infer<typeof cmsSchema>) {
-    setStatus("draft");
-    toast.success("Rascunho salvo.");
+    setSaving(true);
+    void saveSettings.mutate(values);
+  }
+
+  async function onPublish(values: z.infer<typeof cmsSchema>) {
+    setSaving(true);
+    void publishSettings.mutate(values);
   }
 
   return (
@@ -169,12 +188,22 @@ export function CmsPageEditor() {
                 type="button"
                 variant="outline"
                 onClick={() => onSaveDraft(form.getValues())}
-                disabled={form.formState.isSubmitting}
+                disabled={saving || saveSettings.isPending}
               >
-                <Save className="mr-2 size-4" /> Salvar rascunho
+                {saving || saveSettings.isPending ? (
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                ) : (
+                  <Save className="mr-2 size-4" />
+                )}
+                Salvar rascunho
               </Button>
-              <Button type="submit" disabled={form.formState.isSubmitting}>
-                <Globe className="mr-2 size-4" /> Publicar
+              <Button type="submit" disabled={saving || publishSettings.isPending}>
+                {saving || publishSettings.isPending ? (
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                ) : (
+                  <Globe className="mr-2 size-4" />
+                )}
+                Publicar
               </Button>
             </CardFooter>
           </form>

@@ -21,9 +21,8 @@ import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-pas
 import { Route as DevEstadosRouteImport } from './routes/dev.estados'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authenticated/admin/analytics'
-import { Route as AuthenticatedAdminBudgetRouteImport } from './routes/_authenticated/admin/budget'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin/audit'
-import { Route as AuthenticatedAdminUtmRouteImport } from './routes/_authenticated/admin/utm'
+import { Route as AuthenticatedAdminBudgetRouteImport } from './routes/_authenticated/admin/budget'
 import { Route as AuthenticatedAdminCampaignsRouteImport } from './routes/_authenticated/admin/campaigns'
 import { Route as AuthenticatedAdminContentRouteImport } from './routes/_authenticated/admin/content'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin/dashboard'
@@ -33,6 +32,7 @@ import { Route as AuthenticatedAdminOffersRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
 import { Route as AuthenticatedAdminSocialProofRouteImport } from './routes/_authenticated/admin/social-proof'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin/users'
+import { Route as AuthenticatedAdminUtmRouteImport } from './routes/_authenticated/admin/utm'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,21 +94,17 @@ const AuthenticatedAdminAnalyticsRoute =
     path: '/analytics',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedAdminBudgetRoute = AuthenticatedAdminBudgetRouteImport.update({
-  id: '/budget',
-  path: '/budget',
-  getParentRoute: () => AuthenticatedAdminRouteRoute,
-} as any)
 const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
-const AuthenticatedAdminUtmRoute = AuthenticatedAdminUtmRouteImport.update({
-  id: '/utm',
-  path: '/utm',
-  getParentRoute: () => AuthenticatedAdminRouteRoute,
-} as any)
+const AuthenticatedAdminBudgetRoute =
+  AuthenticatedAdminBudgetRouteImport.update({
+    id: '/budget',
+    path: '/budget',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminCampaignsRoute =
   AuthenticatedAdminCampaignsRouteImport.update({
     id: '/campaigns',
@@ -162,6 +158,11 @@ const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const AuthenticatedAdminUtmRoute = AuthenticatedAdminUtmRouteImport.update({
+  id: '/utm',
+  path: '/utm',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -177,7 +178,6 @@ export interface FileRoutesByFullPath {
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/budget': typeof AuthenticatedAdminBudgetRoute
   '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
-  '/admin/utm': typeof AuthenticatedAdminUtmRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/groups': typeof AuthenticatedAdminGroupsRoute
@@ -186,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/social-proof': typeof AuthenticatedAdminSocialProofRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/admin/utm': typeof AuthenticatedAdminUtmRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -201,7 +202,6 @@ export interface FileRoutesByTo {
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/budget': typeof AuthenticatedAdminBudgetRoute
   '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
-  '/admin/utm': typeof AuthenticatedAdminUtmRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/groups': typeof AuthenticatedAdminGroupsRoute
@@ -210,6 +210,7 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/social-proof': typeof AuthenticatedAdminSocialProofRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/admin/utm': typeof AuthenticatedAdminUtmRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -226,6 +227,7 @@ export interface FileRoutesById {
   '/dev/estados': typeof DevEstadosRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/_authenticated/admin/budget': typeof AuthenticatedAdminBudgetRoute
   '/_authenticated/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/_authenticated/admin/content': typeof AuthenticatedAdminContentRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
@@ -235,6 +237,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/social-proof': typeof AuthenticatedAdminSocialProofRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/_authenticated/admin/utm': typeof AuthenticatedAdminUtmRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -251,6 +254,7 @@ export interface FileRouteTypes {
     | '/dev/estados'
     | '/admin/analytics'
     | '/admin/audit'
+    | '/admin/budget'
     | '/admin/campaigns'
     | '/admin/content'
     | '/admin/dashboard'
@@ -260,6 +264,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/social-proof'
     | '/admin/users'
+    | '/admin/utm'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -273,6 +278,7 @@ export interface FileRouteTypes {
     | '/dev/estados'
     | '/admin/analytics'
     | '/admin/audit'
+    | '/admin/budget'
     | '/admin/campaigns'
     | '/admin/content'
     | '/admin/dashboard'
@@ -282,6 +288,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/social-proof'
     | '/admin/users'
+    | '/admin/utm'
     | '/admin'
   id:
     | '__root__'
@@ -297,6 +304,7 @@ export interface FileRouteTypes {
     | '/dev/estados'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/audit'
+    | '/_authenticated/admin/budget'
     | '/_authenticated/admin/campaigns'
     | '/_authenticated/admin/content'
     | '/_authenticated/admin/dashboard'
@@ -306,6 +314,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/social-proof'
     | '/_authenticated/admin/users'
+    | '/_authenticated/admin/utm'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -414,6 +423,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAuditRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/budget': {
+      id: '/_authenticated/admin/budget'
+      path: '/budget'
+      fullPath: '/admin/budget'
+      preLoaderRoute: typeof AuthenticatedAdminBudgetRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/campaigns': {
       id: '/_authenticated/admin/campaigns'
       path: '/campaigns'
@@ -477,12 +493,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/utm': {
+      id: '/_authenticated/admin/utm'
+      path: '/utm'
+      fullPath: '/admin/utm'
+      preLoaderRoute: typeof AuthenticatedAdminUtmRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminAnalyticsRoute: typeof AuthenticatedAdminAnalyticsRoute
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
+  AuthenticatedAdminBudgetRoute: typeof AuthenticatedAdminBudgetRoute
   AuthenticatedAdminCampaignsRoute: typeof AuthenticatedAdminCampaignsRoute
   AuthenticatedAdminContentRoute: typeof AuthenticatedAdminContentRoute
   AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
@@ -492,6 +516,7 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminSocialProofRoute: typeof AuthenticatedAdminSocialProofRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
+  AuthenticatedAdminUtmRoute: typeof AuthenticatedAdminUtmRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
@@ -499,6 +524,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
   {
     AuthenticatedAdminAnalyticsRoute: AuthenticatedAdminAnalyticsRoute,
     AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
+    AuthenticatedAdminBudgetRoute: AuthenticatedAdminBudgetRoute,
     AuthenticatedAdminCampaignsRoute: AuthenticatedAdminCampaignsRoute,
     AuthenticatedAdminContentRoute: AuthenticatedAdminContentRoute,
     AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
@@ -508,6 +534,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
     AuthenticatedAdminSocialProofRoute: AuthenticatedAdminSocialProofRoute,
     AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
+    AuthenticatedAdminUtmRoute: AuthenticatedAdminUtmRoute,
     AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   }
 

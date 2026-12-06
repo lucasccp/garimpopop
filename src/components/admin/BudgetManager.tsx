@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -21,7 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Plus } from "lucide-react";
+import { Plus, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { createCampaignMutation } from "@/lib/admin/mutations.server";
@@ -39,6 +40,7 @@ const campaignSchema = z.object({
 });
 
 export function BudgetManager() {
+  const [saving, setSaving] = useState(false);
   const form = useForm<z.infer<typeof campaignSchema>>({
     resolver: zodResolver(campaignSchema),
     defaultValues: {
@@ -54,14 +56,21 @@ export function BudgetManager() {
     },
   });
 
+  const createCampaign = createCampaignMutation.useMutation({
+    onSuccess: () => {
+      setSaving(false);
+      toast.success("Campanha criada com sucesso.");
+      form.reset();
+    },
+    onError: () => {
+      setSaving(false);
+      toast.error("Não foi possível criar a campanha. Tente novamente.");
+    },
+  });
+
   async function onCreate(values: z.infer<typeof campaignSchema>) {
-    const { data, error } = await createCampaignMutation(values);
-    if (error) {
-      toast.error(error.message || "Não foi possível criar a campanha.");
-      return;
-    }
-    toast.success("Campanha criada com sucesso.");
-    form.reset();
+    setSaving(true);
+    void createCampaign.mutate(values);
   }
 
   return (
@@ -167,7 +176,10 @@ export function BudgetManager() {
               />
             </div>
             <CardFooter>
-              <Button type="submit" disabled={form.formState.isSubmitting}>
+              <Button type="submit" disabled={saving || createCampaign.isPending}>
+                {saving || createCampaign.isPending ? (
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                ) : null}
                 Salvar campanha
               </Button>
             </CardFooter>

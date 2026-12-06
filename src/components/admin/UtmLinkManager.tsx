@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -20,8 +21,10 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Link as RouterLink } from "@tanstack/react-router";
-import { ExternalLink, Link, Copy, CheckCircle2 } from "lucide-react";
+import { ExternalLink, Link, Copy, CheckCircle2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+import { createUtmLinkMutation } from "@/lib/admin/mutations.server";
 
 const utmSchema = z.object({
   url: z.string().url("Informe uma URL válida."),
@@ -33,6 +36,7 @@ const utmSchema = z.object({
 });
 
 export function UtmLinkManager() {
+  const [saving, setSaving] = useState(false);
   const form = useForm<z.infer<typeof utmSchema>>({
     resolver: zodResolver(utmSchema),
     defaultValues: {
@@ -42,6 +46,17 @@ export function UtmLinkManager() {
       utm_campaign: "",
       utm_term: "",
       utm_content: "",
+    },
+  });
+
+  const createUtmLink = createUtmLinkMutation.useMutation({
+    onSuccess: () => {
+      setSaving(false);
+      toast.success("Link UTM registrado com sucesso.");
+    },
+    onError: () => {
+      setSaving(false);
+      toast.error("Não foi possível registrar o link UTM. Tente novamente.");
     },
   });
 
