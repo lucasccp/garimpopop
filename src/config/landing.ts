@@ -1,0 +1,119 @@
+import type { GroupAvailabilityInput, Offer } from "@/lib/landing-rules";
+
+/**
+ * Single source of truth for the Garimpo Pop landing page.
+ * Empty values mean "not provided yet": the page hides or disables what depends on them.
+ * Never put fictitious numbers, links, prices or events here.
+ */
+
+export interface SocialProofEvent {
+  id: string;
+  message: string;
+  /** ISO 8601 timestamp of the real event. */
+  at: string;
+}
+
+export interface LandingConfig {
+  links: {
+    /** Official WhatsApp group invite (https://chat.whatsapp.com/...). */
+    whatsappGroup: string;
+    instagram: string;
+    contactEmail: string;
+  };
+  visibility: {
+    announcementBar: boolean;
+    groupAvailability: boolean;
+    featuredOffers: boolean;
+    socialProof: boolean;
+    stickyMobileCta: boolean;
+  };
+  copy: {
+    announcement: string;
+    hero: {
+      eyebrow: string;
+      headlineLines: [string, string];
+      description: string;
+      cta: string;
+      microcopy: string;
+    };
+    cta: {
+      header: string;
+      availability: string;
+      offers: string;
+      categories: string;
+      meetPopinho: string;
+      final: string;
+      sticky: string;
+      unavailable: string;
+    };
+    meetPopinho: { title: string; description: string; catchphrase: string };
+    final: { headline: string; signature: string };
+  };
+  /** null = no real data; component stays hidden. */
+  groupAvailability: GroupAvailabilityInput | null;
+  socialProof: {
+    events: SocialProofEvent[];
+    displayMs: number;
+    gapMs: number;
+  };
+  featuredOffers: {
+    status: "loading" | "ready";
+    items: Offer[];
+  };
+}
+
+export const landingConfig: LandingConfig = {
+  links: {
+    whatsappGroup: "",
+    instagram: "",
+    contactEmail: "",
+  },
+  visibility: {
+    announcementBar: true,
+    groupAvailability: true,
+    featuredOffers: true,
+    socialProof: true,
+    stickyMobileCta: true,
+  },
+  copy: {
+    announcement: "Sua comunidade de compras inteligentes.",
+    hero: {
+      eyebrow: "Deixe o garimpo com a gente",
+      headlineLines: ["Boas escolhas.", "Melhores preços."],
+      description:
+        "O Popinho caça as melhores oportunidades da internet para você economizar nas suas compras. Receba ofertas, cupons e achadinhos diretamente no seu WhatsApp.",
+      cta: "Garantir minha vaga grátis",
+      microcopy: "100% gratuito. Sem mensalidade. Sem compromisso.",
+    },
+    cta: {
+      header: "Participar grátis",
+      availability: "Garantir minha vaga",
+      offers: "Quero receber essas ofertas",
+      categories: "Quero receber os achadinhos",
+      meetPopinho: "Vem garimpar comigo!",
+      final: "Entrar agora no WhatsApp",
+      sticky: "Entrar no grupo gratuito",
+      unavailable: "Convite disponível em breve",
+    },
+    meetPopinho: {
+      title: "Prazer, eu sou o Popinho!",
+      description:
+        "Sou o caçador de ofertas do Garimpo Pop. Minha missão é encontrar boas oportunidades para você comprar melhor e gastar menos. Deixa o garimpo comigo!",
+      catchphrase: "Garimpei pra você!",
+    },
+    final: {
+      headline: "Sua próxima economia começa aqui.",
+      signature: "A gente garimpa. Você economiza.",
+    },
+  },
+  groupAvailability: null,
+  socialProof: {
+    events: [],
+    displayMs: 5000,
+    gapMs: 9000,
+  },
+  featuredOffers: {
+    status: "ready",
+    items: [],
+  },
+};

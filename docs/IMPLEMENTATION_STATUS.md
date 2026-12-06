@@ -1,6 +1,6 @@
 # Implementation Status
 
-## Fase 0 — Preparação do projeto: concluída (aguardando aprovação)
+## Fase 0 — Preparação do projeto: aprovada (com ressalvas não bloqueantes)
 - [x] Assets oficiais organizados em `public/assets/` (ver `ASSETS_INVENTORY.md`)
 - [x] Favicon oficial aplicado (`public/favicon.png`); favicon padrão removido
 - [x] Design tokens Modern Premium em `src/styles.css`
@@ -17,6 +17,13 @@
 
 ## Pendências
 - Assets faltantes listados em `ASSETS_INVENTORY.md`.
-- A página inicial ainda é o placeholder padrão (landing page = Fase 1).
 
-## Fase 1 — Landing page: não iniciada (aguarda aprovação)
+## Fase 1 — Landing page: concluída (aguardando aprovação)
+- [x] 14 blocos da página implementados (ver `LANDING_PAGE_SPEC.md`)
+- [x] Configuração central em `src/config/landing.ts`; regras em `src/lib/landing-rules.ts`; analytics desacoplado
+- [x] Estados sem link, sem ofertas, sem vagas e sem eventos tratados
+- [x] Páginas legais em rascunho (`/privacidade`, `/termos`, `/afiliados`)
+- [x] Pré-visualização de estados em `/dev/estados` (somente desenvolvimento)
+- Detalhes, testes e pendências: `PHASE_01_CHECKPOINT.md`
+
+## Fase 2 — não iniciada (aguarda aprovação)

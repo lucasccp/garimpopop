@@ -34,3 +34,6 @@ use the editor.
 - Brand colors only via tokens in `src/styles.css` (`--brand-*` mapped to shadcn tokens and `forest/emerald/sage/ivory/graphite/surface` utilities) — single source of truth.
 - Fonts: Manrope (`font-display`, headings) and Inter (`font-sans`, body) loaded by `<link>` in `__root.tsx` — Tailwind v4 can't @import remote URLs.
 - Project docs live in `docs/`; update `docs/IMPLEMENTATION_STATUS.md` at the end of each phase.
+- Landing content, links and visibility live in `src/config/landing.ts`; data rules (availability, invite link, discount) in `src/lib/landing-rules.ts` with tests — keeps fictitious data out of components.
+- Every CTA is `WhatsAppCTA` with its own `source`; no other link to the group — one destination, per-source tracking.
+- `/dev/estados` previews component states with demo data and must 404 outside development.

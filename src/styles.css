@@ -85,11 +85,11 @@
 
 :root {
   /* Garimpo Pop — Modern Premium. Official brand palette (hex in comments). */
-  --brand-forest: oklch(0.2675 0.0389 164.37);   /* #142D24 Primary */
-  --brand-emerald: oklch(0.5072 0.0789 157.26);  /* #39765B Secondary */
-  --brand-sage: oklch(0.8128 0.0507 127.93);     /* #B8C9A3 Accent */
-  --brand-ivory: oklch(0.9673 0.0068 106.52);    /* #F5F5F0 Background */
-  --brand-graphite: oklch(0.2532 0.0081 155.08); /* #202522 Text */
+  --brand-forest: oklch(0.2737 0.0357 168.22);   /* #142D24 Primary */
+  --brand-emerald: oklch(0.5168 0.0775 162.87);  /* #39765B Secondary */
+  --brand-sage: oklch(0.8128 0.0551 127.22);     /* #B8C9A3 Accent */
+  --brand-ivory: oklch(0.9688 0.0066 106.52);    /* #F5F5F0 Background */
+  --brand-graphite: oklch(0.2583 0.0091 159.40); /* #202522 Text */
   --brand-surface: oklch(1 0 0);                 /* #FFFFFF Surface */
 
   --radius: 0.875rem;
@@ -149,6 +149,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-weight: 400;
+    overflow-x: clip;
   }
 
   h1 {
@@ -172,5 +173,43 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Scroll reveal: hidden only when JS runs and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity var(--duration-slow) var(--ease-premium),
+      transform var(--duration-slow) var(--ease-premium);
+  }
+  .js .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Social proof toast enter/exit. */
+.toast-motion {
+  transition:
+    opacity var(--duration-base) var(--ease-premium),
+    transform var(--duration-base) var(--ease-premium);
+}
+.toast-motion[data-open="false"] {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-base) var(--ease-premium),
+    transform var(--duration-base) var(--ease-premium),
+    visibility 0s linear var(--duration-base);
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-motion,
+  .toast-motion[data-open="false"] {
+    transform: none;
   }
 }

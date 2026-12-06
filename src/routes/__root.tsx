@@ -80,16 +80,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Garimpo Pop — Achados incríveis. Preços melhores." },
-      { name: "description", content: "A gente garimpa. Você economiza. Ofertas, cupons e achadinhos selecionados." },
+      {
+        name: "description",
+        content: "A gente garimpa. Você economiza. Ofertas, cupons e achadinhos selecionados.",
+      },
       { name: "author", content: "Garimpo Pop" },
       { property: "og:title", content: "Garimpo Pop" },
-      { property: "og:description", content: "A gente garimpa. Você economiza. Ofertas, cupons e achadinhos selecionados." },
+      {
+        property: "og:description",
+        content: "A gente garimpa. Você economiza. Ofertas, cupons e achadinhos selecionados.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
+    scripts: [{ children: "document.documentElement.classList.add('js')" }],
     links: [
       {
         rel: "stylesheet",
@@ -112,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

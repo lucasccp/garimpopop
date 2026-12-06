@@ -13,6 +13,11 @@ Todos os arquivos são cópias exatas dos originais enviados (sem redesenho, rec
 | popinho_principal.png | `public/assets/mascot/popinho-principal.png` | PNG 1199×1312, transparente | Pose principal |
 | poses.png | `public/assets/mascot/poses/poses-sheet.png` | PNG 1536×1024 | Folha com 6 poses (acenar, investigar, celular, celebrar, correr com sacola, joinha) — não recortada |
 | vistas_expressoes.png | `public/assets/mascot/popinho-views-expressions.png` | PNG 1774×887 | Referência de vistas e expressões |
+| pose_ola.png (Fase 1) | `public/assets/mascot/poses/popinho-ola.png` | PNG 512×512, transparente | Usada em "Conheça o Popinho"; fragmento de outra pose na borda direita (oculto por CSS) |
+| pose_investigando.png (Fase 1) | `public/assets/mascot/poses/popinho-investigando.png` | PNG 512×512, transparente | Usada em "Como funciona" (desktop) |
+| pose_compras.png (Fase 1) | `public/assets/mascot/poses/popinho-compras.png` | PNG 512×512, transparente | Usada no CTA final |
+| 04_horizontal.png (Fase 1) | `public/assets/brand/logo-horizontal.png` | PNG 1900×360, fundo floresta | Reserva; o site usa o SVG |
+| 08_monograma.png (Fase 1) | `public/assets/brand/monogram.png` | PNG 600×600, fundo sálvia | Ainda não utilizado |
 | Garimpo_Pop_Manual_da_Marca.pdf | não incluído no app | PDF 12 páginas | Fonte das regras em `BRAND_GUIDELINES.md` |
 
 Pastas vazias reservadas: `public/assets/icons/`, `public/assets/banners/`.
@@ -20,8 +25,12 @@ Pastas vazias reservadas: `public/assets/icons/`, `public/assets/banners/`.
 ## Faltantes
 - Logo branco em **SVG** (`logo-white.svg`): só foi recebido PNG.
 - Versões dos logos horizontal e favicon **sem fundo** (transparentes).
-- Poses do Popinho como **arquivos individuais** (hoje há apenas a folha combinada).
+- Poses individuais em resolução maior (as recebidas têm 512 px) e as poses "celular", "celebrar" e "joinha" separadas.
 - Ícones (`icons/`) e banners do Media Kit (`banners/`).
 - Imagem de compartilhamento social (og:image 1200×630).
 - Versões WebP otimizadas para web.
 - Logo para fundo escuro (versão colorida) citado no manual.
+
+## Uso na landing page (Fase 1)
+- Header: `logo-horizontal.svg` · Footer: `logo-white.png` · Hero: `popinho-principal.png` (prioridade alta) · Demais poses com lazy loading.
+- `poses-sheet.png` e `popinho-views-expressions.png` não são usadas como imagens promocionais.
