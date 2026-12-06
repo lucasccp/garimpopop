@@ -1,0 +1,11 @@
+# Project Rules
+
+1. Usar somente assets oficiais de `public/assets/`. Não redesenhar logos, não gerar novos mascotes, não usar imagens genéricas no lugar do Popinho.
+2. Cores apenas via tokens de `src/styles.css` (`primary`, `secondary`, `accent`, `background`, `foreground`, `card`, `forest`, `emerald`, `sage`, `ivory`, `graphite`, `surface`). Nunca classes como `text-white`/`bg-black` nem hex soltos em componentes.
+3. Tipografia: `h1` Manrope 800; `h2`–`h4` Manrope 700; texto Inter 400/500; botões Inter 600.
+4. Contraste mínimo WCAG AA. Sálvia nunca como cor de texto sobre marfim/branco.
+5. Mobile-first; espaços generosos; bordas suaves; sombras `shadow-soft`/`shadow-elevated`; animações discretas com `--ease-premium`, respeitando `prefers-reduced-motion`.
+6. Proibido: neon, laranja vibrante, gradientes excessivos, estética de panfleto.
+7. Comunicação sem promessas exageradas nem urgência falsa; transparência sobre afiliados; não inventar preços, avaliações, descontos ou números de prova social.
+8. Não inventar arquivos que não foram fornecidos; registrar faltantes em `ASSETS_INVENTORY.md`.
+9. Cada fase só começa após aprovação explícita. Atualizar `IMPLEMENTATION_STATUS.md` ao fim de cada fase.

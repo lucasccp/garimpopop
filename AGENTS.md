@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Garimpo Pop
+- Brand assets live in `public/assets/{brand,mascot,icons,banners}` as exact copies of official files — user explicitly chose this location; never redesign or regenerate them.
+- Brand colors only via tokens in `src/styles.css` (`--brand-*` mapped to shadcn tokens and `forest/emerald/sage/ivory/graphite/surface` utilities) — single source of truth.
+- Fonts: Manrope (`font-display`, headings) and Inter (`font-sans`, body) loaded by `<link>` in `__root.tsx` — Tailwind v4 can't @import remote URLs.
+- Project docs live in `docs/`; update `docs/IMPLEMENTATION_STATUS.md` at the end of each phase.
