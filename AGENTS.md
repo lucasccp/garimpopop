@@ -40,3 +40,6 @@ use the editor.
 - `/dev/estados` previews component states with demo data and must 404 outside development.
 - Development preview timestamps initialize deterministically and refresh after hydration to avoid server/client text mismatches.
 - Keep illustrative product examples in a separate typed configuration and showcase, never in transactional offers, so simulations cannot acquire price, verification or purchase-link behavior.
+- Keep administrative routes under the client-gated `_authenticated` layout and all administrative reads in authenticated server functions using the caller's RLS client; this preserves public SSR and prevents privileged credentials from entering the browser.
+- Store administrative roles separately from profiles and keep role-policy helpers in a non-exposed schema; this prevents self-promotion and recursive RLS without exposing privileged RPCs.
+- Keep public configuration independent of administrative tables until the public-data phase is approved; this preserves the approved landing and deny-by-default data access.

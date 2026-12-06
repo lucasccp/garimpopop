@@ -9,3 +9,6 @@
 7. Comunicação sem promessas exageradas nem urgência falsa; transparência sobre afiliados; não inventar preços, avaliações, descontos ou números de prova social.
 8. Não inventar arquivos que não foram fornecidos; registrar faltantes em `ASSETS_INVENTORY.md`.
 9. Cada fase só começa após aprovação explícita. Atualizar `IMPLEMENTATION_STATUS.md` ao fim de cada fase.
+10. Usar exclusivamente o Supabase externo conectado; não ativar outro backend, compartilhar dados/credenciais com Affiliate Intelligence Lite, contratar serviços ou publicar sem autorização.
+11. Papéis separados de perfis, RLS deny-by-default e perfil ativo obrigatório; nenhuma autoatribuição administrativa. Não criar usuários de teste no ambiente oficial sem autorização.
+12. Landing congelada: banco administrativo permanece privado e não substitui a configuração pública nesta fase; CRUDs e dados públicos ficam para Fase 3, coleta para Fase 4.

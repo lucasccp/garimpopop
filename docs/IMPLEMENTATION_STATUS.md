@@ -63,7 +63,16 @@
 - [x] Transição das seções finais ajustada: categorias em floresta, apresentação do Popinho em fundo claro e rodapé em floresta; textos e botão adaptados aos tokens de contraste do fundo claro.
 - [x] Chamada final deixada mais agressiva a pedido do usuário: fecho com headline de perda, apoio e botão de peso dentro da apresentação do Popinho; sticky mobile com chamada mais direta. Nenhuma vaga, contagem, prazo ou preço inventado; `src/test/landing-copy.test.ts` cobre a regra.
 
-## Fase 2 — não iniciada (aguarda aprovação explícita)
+## Fase 2 — implementada; validação autenticada pendente
+
+- Conexão externa `hkqxsozohsgitbobgkhq` validada: Auth disponível, variáveis alinhadas, schema inicialmente vazio.
+- 11 tabelas de domínio + `user_roles` separada; três migrations versionadas, grants, RLS, índices e triggers.
+- Linter Supabase sem alertas após revisão; acesso HTTP anônimo às 12 tabelas bloqueado.
+- Login/recuperação, shell administrativo e 11 módulos protegidos com consultas e estados vazios; sem CRUD, coleta ou integrações.
+- Landing, estilos, configuração e assets sem alterações; regressão de seis larguras e páginas legais aprovada.
+- 57/57 testes automatizados aprovados; TypeScript e compilação automática OK. Lint final registrado no checkpoint.
+- **Bloqueio para aceite integral:** não existe administrador cadastrado; não se criaram usuários de teste sem autorização. Login válido, logout, recuperação recebida, painel autenticado e RLS com sessões apropriadas aguardam conta real/ambiente controlado.
+- Sem custos contratados, publicação ou início da Fase 3. Procedimento do primeiro admin em `ADMIN_SETUP.md`; detalhes em `PHASE_02_CHECKPOINT.md`.
 
 ## Encerramento da Fase 1.1 (06/12/2026)
 

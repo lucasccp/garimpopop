@@ -17,7 +17,6 @@ Todos em `src/components/landing/`.
 | CategoriesSection             | 10 categorias + CTA                                                                          | —                                                                                                  |
 | HowItWorks                    | 3 passos + pose "investigando"                                                               | —                                                                                                  |
 | MeetPopinho                   | Apresentação do mascote + bordão + CTA                                                       | —                                                                                                  |
-| FinalCTA                      | Painel floresta final + pose "compras"                                                       | —                                                                                                  |
 | Footer                        | Logo branco, links legais, contato/Instagram (ou "em breve"), aviso de preços                | —                                                                                                  |
 | StickyMobileCTA               | CTA fixo mobile com safe area                                                                | `watchId`                                                                                          |
 | LegalPage                     | Moldura das páginas legais em rascunho                                                       | `title`, `children`                                                                                |
@@ -30,3 +29,15 @@ Apoio: `src/config/landing.ts` (configuração), `src/lib/landing-rules.ts` (reg
 Fase 1.1: WhatsAppCTA usa Button da biblioteca existente; variantes do componente são privadas (avisos de fast refresh corrigidos). As poses usam apenas recortes de exibição, sem alterar originais.
 
 A seção de perguntas frequentes (`FAQSection`) foi retirada da página a pedido do usuário em 06/12/2026; o arquivo do componente foi removido.
+
+## Fase 2 — painel administrativo
+
+- `AuthForm`: login/solicitação e redefinição de senha, validação e mensagens em português.
+- `AdminShell`: sidebar recolhível/mobile, breadcrumb, conta, logout e Outlet.
+- `AdminModulePage`: KPIs, consulta de registros recentes e estados vazios sem dados simulados.
+- `AdminLoading` / `AdminError`: carregamento e falhas recuperáveis.
+- `AdminAuthObserver`: único observador de identidade e evento de recuperação; cache administrativo limpo no logout.
+- `Toaster`: montado uma única vez no root, sem alteração visual na landing quando não há feedback.
+- Regras, contratos Zod, módulos, queries, funções e repository em `src/lib/admin`; sem duplicar clientes Supabase.
+
+FAQ e `FinalCTA` independente permanecem removidos, conforme decisões anteriores.

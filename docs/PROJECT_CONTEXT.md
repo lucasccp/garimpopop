@@ -5,7 +5,7 @@ Landing page oficial do **Garimpo Pop** — curadoria de ofertas, cupons e achad
 - Propósito: facilitar o acesso a ofertas selecionadas, com transparência e praticidade.
 - Público: pessoas que desejam comprar melhor em diversas categorias (sem nicho específico).
 - Idioma: português do Brasil (`lang="pt-BR"`).
-- Stack: TanStack Start (React + Vite), Tailwind CSS v4, shadcn/ui, Lucide Icons. Sem banco de dados.
+- Stack: TanStack Start (React + Vite), Tailwind CSS v4, shadcn/ui, Lucide Icons; Supabase externo oficial `hkqxsozohsgitbobgkhq` para Auth e banco privado do painel.
 - Configuração da página: `src/config/landing.ts` (links, textos, visibilidade, vagas, prova social, ofertas).
 - Lojas efetivamente utilizadas, confirmadas pelo usuário: Mercado Livre, Amazon e Shopee. Isso não implica parceria oficial. Logos seguem ocultos até autorização de uso e configuração dos arquivos oficiais.
 
@@ -19,4 +19,5 @@ Headline clara, Popinho, CTA acima da dobra, benefícios, ofertas e CTA fixo no 
 - **Fase 0**: aprovada.
 - **Fase 1 — Landing page**: aprovação técnica e visual preliminar recebida (ver `PHASE_01_CHECKPOINT.md`).
 - **Fase 1.1 — Refinamento**: entregue para aprovação, com pendências registradas em `PHASE_01_1_CHECKPOINT.md`.
-- **Fase 2**: não iniciada.
+- **Fase 2**: autorizada no documento enviado; conexão validada e implementação realizada, com validação autenticada e RLS por sessão pendente. Ver `PHASE_02_CHECKPOINT.md`.
+- Identidade e layout público aprovados e congelados; configuração pública continua local nesta fase. FAQ e chamada final independente removidos anteriormente não foram restaurados.

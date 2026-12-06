@@ -1,12 +1,14 @@
 # Fase 2 — Supabase, autenticação e painel administrativo
 
 - [x] Validar conexão com o Supabase externo `hkqxsozohsgitbobgkhq`, schema vazio e variáveis presentes.
-- [ ] Criar modelo de dados, relacionamentos, constraints, índices, auditoria e RLS.
-- [ ] Implementar autenticação administrativa, recuperação de senha e rotas protegidas.
-- [ ] Criar layout responsivo, dashboard com dados reais e estados vazios dos módulos.
-- [ ] Adicionar serviços, validações e testes de regras e segurança.
-- [ ] Executar regressão da landing, testes, TypeScript, lint, build e navegador.
-- [ ] Atualizar documentação e entregar checkpoint; não iniciar Fase 3 nem publicar.
+- [x] Criar modelo de dados, relacionamentos, constraints, índices, auditoria e RLS.
+- [x] Implementar autenticação administrativa, recuperação de senha e rotas protegidas.
+- [x] Criar layout responsivo, dashboard com dados reais e estados vazios dos módulos.
+- [x] Adicionar serviços, validações e testes de regras e segurança.
+- [x] Executar regressão da landing, testes, TypeScript, lint, build e navegador sem sessão.
+- [x] Atualizar documentação e entregar checkpoint; não iniciar Fase 3 nem publicar.
+- [ ] Validar login/logout, recuperação e painel com conta administrativa real — bloqueio: zero usuários Auth, criação segura da conta pelo proprietário necessária.
+- [ ] Validar constraints/FKs e RLS com admin/editor/inativo/sem perfil em ambiente controlado — bloqueio: ambiente e sessões apropriadas não fornecidos; sem autorização para usuários de teste em produção.
 
 # Fase 1.1 — Refinamento
 
