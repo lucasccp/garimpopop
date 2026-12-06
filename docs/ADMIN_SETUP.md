@@ -4,6 +4,12 @@ Projeto Supabase oficial: `hkqxsozohsgitbobgkhq`.
 
 ## Entrar com Google
 
+### Diagnóstico assistido por IA
+
+Em `/admin/settings`, administradores ativos podem informar uma mensagem de erro e selecionar **Analisar erro com IA**. A análise usa `openai/gpt-6-astra` no AI Gateway, apresenta causas prováveis e verificações/correções seguras, sem alterar configurações. Cada envio consome créditos do workspace. Não enviar senhas, Client Secret, tokens, cookies ou códigos OAuth; padrões sensíveis são rejeitados e e-mails são removidos antes da inferência. O app não grava a mensagem nem o resultado no banco; o conteúdo é enviado ao modelo. Não é um diagnóstico confirmado, nem um recurso disponível a visitantes/editores. É possível entrar por senha para analisar um erro Google; não depende do Google funcionar.
+
+Erros de crédito, permissão ou conexão encerram o processamento e preservam o texto. Não há reenvio automático da aplicação; saída parcial é identificada. Apenas o proprietário deve revisar configurações sensíveis nos painéis oficiais.
+
 O botão usa Supabase Auth externo, sem Gmail/Drive, sem connector de workspace e sem criação automática de perfil ou papel. O provedor está **desabilitado**, conforme leitura de `/auth/v1/settings` em 06/12/2026; a ativação precisa ser feita pelo proprietário:
 
 1. No Google Cloud Console, configurar Google Auth Platform (branding/consentimento e público). Usar somente `openid`, e-mail e perfil; em modo de teste, incluir sua conta como usuário de teste. Autorizar o domínio `hkqxsozohsgitbobgkhq.supabase.co`.

@@ -44,3 +44,4 @@ use the editor.
 - Store administrative roles separately from profiles and keep role-policy helpers in a non-exposed schema; this prevents self-promotion and recursive RLS without exposing privileged RPCs.
 - Keep public configuration independent of administrative tables until the public-data phase is approved; this preserves the approved landing and deny-by-default data access.
 - Route social sign-in through external Supabase Auth and a public callback that checks existing administrative authorization; Google identity must never provision roles or active profiles automatically.
+- Keep Google-login AI diagnostics in admin settings, authorize active admins server-side, and consume the SDK stream on the server without storing submitted errors or applying fixes; this bounds access and keeps secrets and operational changes out of the UI flow.

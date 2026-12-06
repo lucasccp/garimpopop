@@ -1,5 +1,10 @@
 # Fase 2 — Supabase, autenticação e painel administrativo
 
+## Diagnóstico do login Google por IA
+- [x] Adicionar formulário em Configurações, SDK oficial e autorização administrativa no servidor.
+- [x] Executar regressão (77 testes), chamada real de IA e atualizar documentação; bloqueio de visitantes verificado em 320/619/1440 px.
+- [ ] Validar envio e leitura no painel com sessão real — bloqueio: Supabase externo não permite gerar sessão de teste pela plataforma.
+
 ## Login Google solicitado
 - [x] Adicionar botão Google e retorno público, preservando perfil ativo e autorização do servidor.
 - [x] Validar regressão, estados de erro e documentar ativação no Supabase externo: 62 testes, lint sem erros, build OK e navegador em 320/619/1440 px.

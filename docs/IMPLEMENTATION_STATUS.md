@@ -65,6 +65,15 @@
 
 ## Fase 2 — implementada; validação autenticada pendente
 
+### Complemento — diagnóstico por IA (06/12/2026)
+
+- Formulário em Configurações para mensagem de erro Google; somente administradores ativos, com validação de sessão, perfil e papel no servidor antes da inferência.
+- SDK oficial do AI Gateway instalado; catálogo autenticado confirmou `openai/gpt-6-astra` na superfície Responses, retenção zero; contratos gerados incluídos no TypeScript.
+- Stream consumido integralmente no servidor; interface indica processamento e apresenta causa provável, verificação, correção segura e teste. Sem alterações automáticas, gravação no banco, migrations ou acesso a credenciais Google.
+- Rejeição de padrões de credenciais/códigos OAuth e remoção de e-mails antes da inferência; alerta explícito de dados sensíveis e consumo de créditos. Falhas preservam entrada e texto parcial, sem reenvio automático.
+- Validação autenticada completa em `/admin/settings` pendente: a plataforma não pode fornecer sessão para o Supabase externo; nenhum usuário/credencial de teste foi criado ou solicitado.
+- Verificação: 77/77 testes de regressão aprovados; chamada real do SDK para `redirect_uri_mismatch` retornou causa, conferência dos callbacks e correção segura sem recomendar redução de permissões. Navegador em 320/619/1440 px bloqueou visitantes em `/admin/settings`, sem overflow nem erros de execução. Compilação/TypeScript automática: build OK às 17:31:37 UTC. Lint: 0 erros e 6 avisos preexistentes; contratos gerados preservados sem reformatação manual, com regras semânticas de lint mantidas.
+
 ### Complemento — login Google
 
 - Botão “Entrar com Google” no login administrativo, usando identidade do Supabase externo e marca oficial Google.
