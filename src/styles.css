@@ -85,12 +85,12 @@
 
 :root {
   /* Garimpo Pop — Modern Premium. Official brand palette (hex in comments). */
-  --brand-forest: oklch(0.2737 0.0357 168.22);   /* #142D24 Primary */
-  --brand-emerald: oklch(0.5168 0.0775 162.87);  /* #39765B Secondary */
-  --brand-sage: oklch(0.8128 0.0551 127.22);     /* #B8C9A3 Accent */
-  --brand-ivory: oklch(0.9688 0.0066 106.52);    /* #F5F5F0 Background */
-  --brand-graphite: oklch(0.2583 0.0091 159.40); /* #202522 Text */
-  --brand-surface: oklch(1 0 0);                 /* #FFFFFF Surface */
+  --brand-forest: oklch(0.2737 0.0357 168.22); /* #142D24 Primary */
+  --brand-emerald: oklch(0.5168 0.0775 162.87); /* #39765B Secondary */
+  --brand-sage: oklch(0.8128 0.0551 127.22); /* #B8C9A3 Accent */
+  --brand-ivory: oklch(0.9688 0.0066 106.52); /* #F5F5F0 Background */
+  --brand-graphite: oklch(0.2583 0.0091 159.4); /* #202522 Text */
+  --brand-surface: oklch(1 0 0); /* #FFFFFF Surface */
 
   --radius: 0.875rem;
   --background: var(--brand-ivory);
@@ -127,9 +127,11 @@
   --sidebar-ring: var(--brand-emerald);
 
   /* Elevation: subtle, tinted with forest green */
-  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--brand-forest) 6%, transparent),
+  --shadow-soft:
+    0 1px 2px color-mix(in oklab, var(--brand-forest) 6%, transparent),
     0 4px 16px -4px color-mix(in oklab, var(--brand-forest) 8%, transparent);
-  --shadow-elevated: 0 2px 4px color-mix(in oklab, var(--brand-forest) 6%, transparent),
+  --shadow-elevated:
+    0 2px 4px color-mix(in oklab, var(--brand-forest) 6%, transparent),
     0 16px 40px -12px color-mix(in oklab, var(--brand-forest) 16%, transparent);
 
   /* Motion: discreet micro-animations */
@@ -155,7 +157,7 @@
   h1 {
     font-family: var(--font-display);
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
   h2,
@@ -163,7 +165,7 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {

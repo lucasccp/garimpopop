@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { UserRoundPlus, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { SocialProofEvent } from "@/config/landing";
 import { cn } from "@/lib/utils";
 
@@ -64,7 +65,7 @@ export function SocialProofToast({
       role="status"
       aria-live="polite"
       className={cn(
-        "fixed left-4 z-50 w-[calc(100vw-2rem)] max-w-sm md:bottom-6 md:left-6",
+        "pointer-events-none fixed left-4 z-50 w-[calc(100vw-2rem)] max-w-sm md:bottom-6 md:left-6",
         aboveStickyCta ? "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]" : "bottom-4",
       )}
     >
@@ -87,15 +88,16 @@ export function SocialProofToast({
             )}
           </p>
         </div>
-        <button
+        <Button
+          variant="ghost"
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Fechar notificação"
           tabIndex={open ? 0 : -1}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+          className="pointer-events-auto inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
         >
           <X aria-hidden className="size-4" />
-        </button>
+        </Button>
       </div>
     </div>
   );

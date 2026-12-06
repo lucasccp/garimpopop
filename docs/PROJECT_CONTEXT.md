@@ -9,10 +9,13 @@ Landing page oficial do **Garimpo Pop** — curadoria de ofertas, cupons e achad
 - Configuração da página: `src/config/landing.ts` (links, textos, visibilidade, vagas, prova social, ofertas).
 
 ## Hierarquia prevista pelo manual (para a Fase 1)
+
 Headline clara, Popinho, CTA acima da dobra, benefícios, ofertas, FAQ e CTA fixo no mobile. Prova social apenas com entradas confirmadas e capacidade real; ocultar dados desatualizados; cliques no convite não são entradas.
 
 ## Fases
+
 - **Fase 0 — Preparação**: assets, design system, documentação.
 - **Fase 0**: aprovada.
-- **Fase 1 — Landing page**: concluída, aguardando aprovação (ver `PHASE_01_CHECKPOINT.md`).
+- **Fase 1 — Landing page**: aprovação técnica e visual preliminar recebida (ver `PHASE_01_CHECKPOINT.md`).
+- **Fase 1.1 — Refinamento**: entregue para aprovação, com pendências registradas em `PHASE_01_1_CHECKPOINT.md`.
 - **Fase 2**: não iniciada.

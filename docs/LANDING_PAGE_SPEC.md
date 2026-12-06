@@ -1,28 +1,31 @@
-# Landing Page Spec — Fase 1
+# Landing Page Spec — Fase 1.1
 
 Objetivo: converter visitantes (Instagram, Facebook, orgânico) em membros dos grupos de WhatsApp. Sem cadastro, formulário ou login.
 
 ## Ordem das seções (`src/routes/index.tsx`)
-| # | Seção | Fundo | CTA (`source`) | Visibilidade pública |
-|---|---|---|---|---|
-| 1 | AnnouncementBar | floresta | — | `visibility.announcementBar`; nota de vagas só com dados reais |
-| 2 | Header (sticky) | floresta | `header` | sempre |
-| 3 | HeroSection | marfim | `hero` | sempre |
-| 4 | GroupAvailability | marfim | `group_availability` | só com dados reais e atualizados (≤ 24 h) |
-| 5 | FeaturedOffers | marfim | `featured_offers` | só com `status: "ready"` e ofertas reais |
-| 6 | BenefitsGrid (bento) | branco | — | sempre |
-| 7 | CategoriesSection | floresta | `categories` | sempre |
-| 8 | HowItWorks | marfim | — | sempre |
-| 9 | MeetPopinho | floresta | `meet_popinho` | sempre |
-| 10 | FAQSection | marfim | — | sempre |
-| 11 | FinalCTA (painel floresta) | marfim | `final_cta` | sempre |
-| 12 | Footer | floresta | — | sempre |
-| 13 | StickyMobileCTA (< 768 px) | marfim translúcido | `sticky_mobile` | aparece quando o CTA do hero sai da tela |
-| 14 | SocialProofToast | — | — | só com eventos reais |
+
+| #   | Seção                      | Fundo    | CTA (`source`)       | Visibilidade pública                                                           |
+| --- | -------------------------- | -------- | -------------------- | ------------------------------------------------------------------------------ |
+| 1   | AnnouncementBar            | floresta | —                    | `visibility.announcementBar`; nota de vagas só com dados reais                 |
+| 2   | Header (sticky)            | floresta | `header`             | sempre                                                                         |
+| 3   | HeroSection                | marfim   | `hero`               | sempre                                                                         |
+| 4   | GroupAvailability          | marfim   | `group_availability` | só com dados reais e atualizados (≤ 24 h)                                      |
+| 5   | MarketplaceStrip           | branco   | —                    | somente lojas ativas, efetivamente usadas e com nome/logo oficial configurados |
+| 6   | FeaturedOffers             | marfim   | `featured_offers`    | só com `status: "ready"` e ofertas reais                                       |
+| 7   | BenefitsGrid (bento)       | branco   | —                    | sempre                                                                         |
+| 8   | HowItWorks                 | marfim   | —                    | sempre                                                                         |
+| 9   | CategoriesSection          | floresta | `categories`         | sempre                                                                         |
+| 10  | MeetPopinho                | floresta | `meet_popinho`       | sempre                                                                         |
+| 11  | FAQSection                 | marfim   | —                    | sempre                                                                         |
+| 12  | FinalCTA (painel floresta) | marfim   | `final_cta`          | sempre                                                                         |
+| 13  | Footer                     | floresta | —                    | sempre                                                                         |
+
+Independentes: StickyMobileCTA (< 768 px), quando o CTA do hero sai da tela, e SocialProofToast, somente com eventos reais.
 
 CTAs na página pública: 6 sempre visíveis + 2 condicionais (vagas, ofertas) = até 8.
 
 ## Regras de dados
+
 - Link do grupo: aceito só `https://chat.whatsapp.com/...` (ou `wa.me`/`whatsapp.com`). Sem link válido, todos os CTAs viram botão desabilitado "Convite disponível em breve" (cabeçalho: "Em breve").
 - Vagas: `available` < 70% · `filling` ≥ 70% · `last_spots` ≥ 90% · `full` sem vagas · `unavailable` sem dados, dados inválidos ou com mais de 24 h. Nada de números aleatórios nem contagem regressiva.
 - Ofertas: desconto e preço anterior só aparecem com `previousPriceVerified: true` e preço anterior maior que o atual. Links de oferta usam `rel="sponsored"`.
@@ -30,7 +33,25 @@ CTAs na página pública: 6 sempre visíveis + 2 condicionais (vagas, ofertas) =
 - Datas exibidas no fuso America/Sao_Paulo.
 
 ## Analytics
+
 `src/lib/analytics.ts` — `track()` emite `cta_click` (com `source`) e `faq_open` para listeners registrados via `onAnalyticsEvent()`. Nenhuma integração externa.
 
 ## Páginas legais
+
 `/privacidade`, `/termos`, `/afiliados`: rascunhos marcados "Documento em preparação", `noindex`. Precisam de revisão jurídica antes da publicação.
+
+## Refinamento visual — Fase 1.1
+
+- Headline preservada: "Boas escolhas. Melhores preços.".
+- Eyebrow: "SEU GRUPO GRATUITO DE OFERTAS".
+- Descrição: "Receba ofertas selecionadas, cupons de desconto e achadinhos diretamente no seu WhatsApp. O Popinho garimpa. Você economiza.".
+- CTA ativo: "Entrar no grupo gratuito"; microcopy: "100% gratuito. Sem obrigação de compra.". Sem convite válido, estado indisponível preservado.
+- Balão do Popinho na região dos pés, sem sobrepor o rosto.
+- Mobile: seções de 64 para 48 px (25%); cards de 24 para 18 px (25%); apresentação do Popinho e margens internas mais compactas, mantendo desktop.
+- Categorias: dez itens, duas colunas abaixo de 1024 px e cinco a partir de 1024 px.
+- Ofertas: uma coluna em celulares estreitos, duas a partir de 420 px; desktop em quatro colunas para até quatro itens e três para cinco/seis itens.
+- Marketplaces: `landingConfig.marketplaces` contém `name`, `logo`, `active`, `used`, `order`; filtragem e ordenação em `marketplace-rules.ts`. Nenhuma loja adicionada sem confirmação de uso; nenhuma alegação de parceria.
+- CTAs ativos: contraste 5,36:1 (principal) e 8,33:1 (claro); números de etapas em esmeralda, 5,36:1 sobre branco.
+- Sticky CTA e reserva de espaço no rodapé preservados. Notificações não interceptam cliques fora do botão de fechar.
+- Recortes visuais das poses olá/investigando ocultam fragmentos inferiores; arquivos oficiais não modificados. A pose compras tem recorte no topo já no original; requer novo asset completo.
+- Analytics externo, banco, painel, integrações, automações, serviços pagos e publicação não implementados nesta fase.

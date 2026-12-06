@@ -7,7 +7,7 @@ import {
 import { track } from "@/lib/analytics";
 import { SectionHeading } from "./SectionHeading";
 
-export const faqItems: { q: string; a: string }[] = [
+const faqItems: { q: string; a: string }[] = [
   {
     q: "O grupo é gratuito?",
     a: "Sim. A participação é 100% gratuita, sem mensalidade e sem compromisso.",
@@ -40,7 +40,7 @@ export const faqItems: { q: string; a: string }[] = [
 
 export function FAQSection() {
   return (
-    <section aria-labelledby="faq-title" className="bg-background py-16 sm:py-24">
+    <section aria-labelledby="faq-title" className="bg-background py-12 md:py-24">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <SectionHeading
           id="faq-title"
@@ -51,7 +51,7 @@ export function FAQSection() {
         <Accordion
           type="single"
           collapsible
-          className="mt-10 rounded-3xl border border-border bg-surface px-5 shadow-soft sm:px-7"
+          className="mt-7 rounded md:mt-10-3xl border border-border bg-surface px-5 shadow-soft sm:px-7"
           onValueChange={(v) => v && track({ name: "faq_open", question: v })}
         >
           {faqItems.map((item) => (

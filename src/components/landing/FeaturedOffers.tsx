@@ -26,7 +26,7 @@ export function FeaturedOffers({
   if (hideWhenEmpty && !ready) return null;
 
   return (
-    <section aria-labelledby="offers-title" className="bg-background py-16 sm:py-24">
+    <section aria-labelledby="offers-title" className="bg-background py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <SectionHeading
@@ -44,7 +44,7 @@ export function FeaturedOffers({
           )}
         </div>
 
-        <div className="mt-10" aria-busy={status === "loading"}>
+        <div className="mt-7 md:mt-10" aria-busy={status === "loading"}>
           {status === "loading" ? (
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {Array.from({ length: 4 }, (_, i) => (
@@ -63,7 +63,13 @@ export function FeaturedOffers({
               </p>
             </div>
           ) : (
-            <ul className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4">
+            <ul
+              className={
+                items.length <= 4
+                  ? "grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4"
+                  : "grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3"
+              }
+            >
               {items.map((offer, i) => (
                 <li key={offer.id}>
                   <Reveal delay={i * 60} className="h-full">

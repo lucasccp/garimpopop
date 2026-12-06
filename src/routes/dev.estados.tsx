@@ -1,5 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { landingConfig } from "@/config/landing";
 import type { SocialProofEvent } from "@/config/landing";
 import { getGroupAvailability, type Offer } from "@/lib/landing-rules";
 import { GroupAvailability } from "@/components/landing/GroupAvailability";
@@ -15,10 +17,18 @@ export const Route = createFileRoute("/dev/estados")({
   head: () => ({
     meta: [
       { title: "Estados dos componentes (demonstração) — Garimpo Pop" },
-      { name: "description", content: "Pré-visualização de desenvolvimento." },
+      {
+        name: "description",
+        content:
+          "Estados de vagas, convites e ofertas do Garimpo Pop, somente para desenvolvimento.",
+      },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Demonstração" },
-      { property: "og:description", content: "Pré-visualização de desenvolvimento." },
+      { property: "og:title", content: "Estados dos componentes (demonstração) — Garimpo Pop" },
+      {
+        property: "og:description",
+        content:
+          "Estados de vagas, convites e ofertas do Garimpo Pop, somente para desenvolvimento.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -29,11 +39,13 @@ export const Route = createFileRoute("/dev/estados")({
 const DEMO_LINK = "https://chat.whatsapp.com/DEMONSTRACAO";
 
 function DevStates() {
-  const [now] = useState(() => Date.now());
+  // Stable initial demo date keeps server HTML and the first browser render identical.
+  const [now, setNow] = useState(Date.parse("2026-12-06T12:00:00Z"));
+  useEffect(() => setNow(Date.now()), []);
   const at = new Date(now - 10 * 60000).toISOString();
   const snap = (members: number) =>
     getGroupAvailability({ capacity: 1000, members, updatedAt: at }, now);
-  const demoOffers: Offer[] = [1, 2, 3, 4].map((n) => ({
+  const demoOffers: Offer[] = [1, 2, 3, 4, 5, 6].map((n) => ({
     id: `demo-${n}`,
     name: `Produto de demonstração ${n}`,
     marketplace: "Loja exemplo",
@@ -70,6 +82,13 @@ function DevStates() {
         <h2 className="text-xl text-primary">WhatsAppCTA</h2>
         <div className="flex flex-wrap gap-3">
           <WhatsAppCTA source="dev_preview" label="Com link (demo)" href={DEMO_LINK} />
+          <WhatsAppCTA source="dev_preview" label={landingConfig.copy.hero.cta} href={DEMO_LINK} />
+          <WhatsAppCTA
+            source="dev_preview"
+            label="Convite claro (demo)"
+            variant="light"
+            href={DEMO_LINK}
+          />
           <WhatsAppCTA source="dev_preview" label="Sem link" href="" />
         </div>
       </section>
@@ -77,6 +96,13 @@ function DevStates() {
         <h2 className="text-xl text-primary">FeaturedOffers</h2>
         <FeaturedOffers status="loading" items={[]} hideWhenEmpty={false} />
         <FeaturedOffers status="ready" items={[]} hideWhenEmpty={false} />
+        <FeaturedOffers
+          status="ready"
+          items={demoOffers.slice(0, 4)}
+          hideWhenEmpty={false}
+          demo
+          ctaHref={DEMO_LINK}
+        />
         <FeaturedOffers
           status="ready"
           items={demoOffers}
@@ -87,13 +113,14 @@ function DevStates() {
       </section>
       <section className="space-y-3">
         <h2 className="text-xl text-primary">SocialProofToast</h2>
-        <button
+        <Button
+          variant="outline"
           type="button"
           className="min-h-11 rounded-full border border-border px-4 text-sm font-semibold"
           onClick={() => setToastKey((k) => k + 1)}
         >
           Reiniciar demonstração
-        </button>
+        </Button>
         <SocialProofToast
           key={toastKey}
           events={events}

@@ -6,9 +6,9 @@ import { WhatsAppCTA } from "./WhatsAppCTA";
 export function FinalCTA() {
   const c = landingConfig.copy.final;
   return (
-    <section aria-labelledby="final-title" className="bg-background px-4 pb-16 sm:px-8 sm:pb-24">
+    <section aria-labelledby="final-title" className="bg-background px-4 pb-12 sm:px-8 md:pb-24">
       <Reveal className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-[2rem] bg-primary px-6 pt-12 text-primary-foreground sm:px-12 md:grid md:grid-cols-[minmax(0,1fr)_300px] md:items-end md:gap-8 md:pt-0 lg:px-16">
+        <div className="relative overflow-hidden rounded-[2rem] bg-primary px-6 pb-6 pt-9 text-primary-foreground sm:px-12 md:grid md:grid-cols-[minmax(0,1fr)_300px] md:items-end md:gap-8 md:py-0 lg:px-16">
           <BrandTagMark className="absolute -left-10 -top-10 w-64 -rotate-12 text-primary-foreground/[0.05]" />
           <div className="relative md:py-16">
             <h2
@@ -20,7 +20,7 @@ export function FinalCTA() {
             <p className="mt-4 font-display text-lg font-bold text-accent sm:text-xl">
               {c.signature}
             </p>
-            <div className="mt-8">
+            <div className="mt-6 md:mt-8">
               <WhatsAppCTA
                 source="final_cta"
                 label={landingConfig.copy.cta.final}
@@ -41,7 +41,7 @@ export function FinalCTA() {
             height={512}
             loading="lazy"
             decoding="async"
-            className="relative mx-auto mt-6 h-auto w-full max-w-[240px] md:mt-0 md:max-w-[300px]"
+            className="relative mx-auto mt-6 h-auto w-full max-w-[240px] md:my-6 md:max-w-[280px]"
           />
         </div>
       </Reveal>

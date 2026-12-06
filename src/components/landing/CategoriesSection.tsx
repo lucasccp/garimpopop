@@ -33,7 +33,7 @@ export function CategoriesSection() {
   return (
     <section
       aria-labelledby="categories-title"
-      className="bg-primary py-16 text-primary-foreground sm:py-24"
+      className="bg-primary py-12 text-primary-foreground md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
@@ -45,7 +45,7 @@ export function CategoriesSection() {
             subtitle="Oportunidades em várias categorias, para quem quer comprar melhor no dia a dia."
           />
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-7 grid grid-cols-2 gap-3 md:mt-10 lg:grid-cols-5">
           {categories.map(({ icon: Icon, label }, i) => (
             <li key={label}>
               <Reveal delay={i * 35} className="h-full">
@@ -57,7 +57,7 @@ export function CategoriesSection() {
             </li>
           ))}
         </ul>
-        <div className="mt-10 flex justify-center">
+        <div className="mt-7 flex md:mt-10 justify-center">
           <WhatsAppCTA
             source="categories"
             label={landingConfig.copy.cta.categories}

@@ -67,14 +67,14 @@ const benefits: Benefit[] = [
 
 export function BenefitsGrid() {
   return (
-    <section aria-labelledby="benefits-title" className="bg-surface py-16 sm:py-24">
+    <section aria-labelledby="benefits-title" className="bg-surface py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="benefits-title"
           eyebrow="Por que participar"
           title="Você compra. O Popinho garimpa."
         />
-        <ul className="mt-10 grid auto-rows-auto grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-7 grid md:mt-10 auto-rows-auto grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((b, i) => {
             const Icon = b.icon;
             const feature = b.tone === "feature";
@@ -83,8 +83,9 @@ export function BenefitsGrid() {
                 <Reveal delay={i * 50} className="h-full">
                   <div
                     className={cn(
-                      "relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-[transform,box-shadow] duration-300 ease-premium hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7",
-                      feature && "min-h-64 justify-end bg-primary text-primary-foreground",
+                      "relative flex h-full flex-col overflow-hidden rounded-3xl p-[1.125rem] transition-[transform,box-shadow] duration-300 ease-premium hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-7",
+                      feature &&
+                        "min-h-48 md:min-h-64 justify-end bg-primary text-primary-foreground",
                       b.tone === "plain" && "border border-border bg-background hover:shadow-soft",
                       b.tone === "wide" &&
                         "border border-secondary/20 bg-accent/30 sm:flex-row sm:items-center sm:gap-6",
@@ -95,7 +96,7 @@ export function BenefitsGrid() {
                     )}
                     <span
                       className={cn(
-                        "mb-5 inline-flex size-12 shrink-0 items-center justify-center rounded-2xl sm:mb-6",
+                        "mb-4 inline-flex size-12 shrink-0 items-center justify-center rounded-2xl md:mb-6",
                         feature
                           ? "bg-accent text-primary"
                           : "bg-surface text-secondary shadow-soft",

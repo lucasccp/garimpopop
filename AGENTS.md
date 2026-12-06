@@ -36,4 +36,6 @@ use the editor.
 - Project docs live in `docs/`; update `docs/IMPLEMENTATION_STATUS.md` at the end of each phase.
 - Landing content, links and visibility live in `src/config/landing.ts`; data rules (availability, invite link, discount) in `src/lib/landing-rules.ts` with tests — keeps fictitious data out of components.
 - Every CTA is `WhatsAppCTA` with its own `source`; no other link to the group — one destination, per-source tracking.
+- Marketplace configuration requires authorized official logos and explicit active/used flags; filter and sort through `src/lib/marketplace-rules.ts` so unconfirmed stores never appear.
 - `/dev/estados` previews component states with demo data and must 404 outside development.
+- Development preview timestamps initialize deterministically and refresh after hydration to avoid server/client text mismatches.

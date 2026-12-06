@@ -5,6 +5,7 @@ import { AnnouncementBar } from "@/components/landing/AnnouncementBar";
 import { Header } from "@/components/landing/Header";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { GroupAvailability } from "@/components/landing/GroupAvailability";
+import { MarketplaceStrip } from "@/components/landing/MarketplaceStrip";
 import { FeaturedOffers } from "@/components/landing/FeaturedOffers";
 import { BenefitsGrid } from "@/components/landing/BenefitsGrid";
 import { CategoriesSection } from "@/components/landing/CategoriesSection";
@@ -70,12 +71,13 @@ function Index() {
             </div>
           </div>
         )}
+        <MarketplaceStrip />
         {visibility.featuredOffers && (
           <FeaturedOffers status={featuredOffers.status} items={featuredOffers.items} />
         )}
         <BenefitsGrid />
-        <CategoriesSection />
         <HowItWorks />
+        <CategoriesSection />
         <MeetPopinho />
         <FAQSection />
         <FinalCTA />

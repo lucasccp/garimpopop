@@ -22,29 +22,29 @@ const steps: { icon: LucideIcon; title: string; text: string }[] = [
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-title" className="bg-background py-16 sm:py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <section aria-labelledby="how-title" className="bg-background py-12 md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:gap-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div>
           <SectionHeading
             id="how-title"
             eyebrow="Como funciona"
             title="Economizar nunca foi tão simples."
           />
-          <ol className="mt-10 grid gap-4 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+          <ol className="mt-7 grid md:mt-10 gap-4 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {steps.map(({ icon: Icon, title, text }, i) => (
               <li key={title}>
                 <Reveal delay={i * 80} className="h-full">
-                  <div className="flex h-full flex-col rounded-3xl border border-border bg-surface p-6 shadow-soft">
+                  <div className="flex h-full flex-col rounded-3xl border border-border bg-surface p-[1.125rem] md:p-6 shadow-soft">
                     <div className="flex items-center justify-between">
                       <span
-                        className="font-display text-4xl font-extrabold text-accent"
+                        className="font-display text-4xl font-extrabold text-secondary"
                         aria-hidden
                       >
                         0{i + 1}
                       </span>
                       <Icon aria-hidden className="size-6 text-secondary" strokeWidth={1.75} />
                     </div>
-                    <h3 className="mt-5 text-lg leading-snug text-primary">
+                    <h3 className="mt-4 text-lg md:mt-5 leading-snug text-primary">
                       <span className="sr-only">Passo {i + 1}: </span>
                       {title}
                     </h3>
@@ -63,6 +63,7 @@ export function HowItWorks() {
             height={512}
             loading="lazy"
             decoding="async"
+            style={{ clipPath: "inset(0 0 3% 0)" }}
             className="h-auto w-full"
           />
         </Reveal>

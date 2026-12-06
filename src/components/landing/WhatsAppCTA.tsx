@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowRight, Clock } from "lucide-react";
 import { landingConfig } from "@/config/landing";
@@ -5,7 +6,7 @@ import { track, type CtaSource } from "@/lib/analytics";
 import { isValidWhatsAppGroupUrl } from "@/lib/landing-rules";
 import { cn } from "@/lib/utils";
 
-export const ctaVariants = cva(
+const ctaVariants = cva(
   "group/cta inline-flex items-center justify-center gap-2 rounded-full font-sans font-semibold text-center transition-[background-color,box-shadow,transform] duration-200 ease-premium focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
@@ -49,40 +50,45 @@ export function WhatsAppCTA({
   unavailableLabel,
 }: WhatsAppCTAProps) {
   const url = href ?? landingConfig.links.whatsappGroup;
-  const classes = cn(ctaVariants({ variant, size, block }), className);
+  const classes = cn(ctaVariants({ variant, size, block }), "h-auto whitespace-normal", className);
 
   if (!isValidWhatsAppGroupUrl(url)) {
     return (
-      <button
+      <Button
+        variant="ghost"
         type="button"
         disabled
         data-cta-source={source}
         data-cta-state="unavailable"
-        className={cn(classes, "cursor-not-allowed opacity-70 shadow-none active:scale-100")}
+        className={cn(
+          classes,
+          "cursor-not-allowed opacity-70 disabled:opacity-70 shadow-none active:scale-100",
+        )}
       >
         <Clock aria-hidden className="size-4 shrink-0" />
         {unavailableLabel ?? landingConfig.copy.cta.unavailable}
-      </button>
+      </Button>
     );
   }
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-cta-source={source}
-      onClick={() => track({ name: "cta_click", source, hasInviteLink: true })}
-      className={classes}
-    >
-      {label}
-      {showIcon && (
-        <ArrowRight
-          aria-hidden
-          className="size-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
-        />
-      )}
-      <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
-    </a>
+    <Button asChild variant="ghost" className={classes}>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta-source={source}
+        onClick={() => track({ name: "cta_click", source, hasInviteLink: true })}
+      >
+        {label}
+        {showIcon && (
+          <ArrowRight
+            aria-hidden
+            className="size-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
+          />
+        )}
+        <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
+      </a>
+    </Button>
   );
 }

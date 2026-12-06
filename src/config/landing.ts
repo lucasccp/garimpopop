@@ -1,3 +1,4 @@
+import type { Marketplace } from "@/lib/marketplace-rules";
 import type { GroupAvailabilityInput, Offer } from "@/lib/landing-rules";
 
 /**
@@ -20,6 +21,8 @@ export interface LandingConfig {
     instagram: string;
     contactEmail: string;
   };
+  /** Authorized official logos; active and used must both be confirmed. */
+  marketplaces: Marketplace[];
   visibility: {
     announcementBar: boolean;
     groupAvailability: boolean;
@@ -68,6 +71,7 @@ export const landingConfig: LandingConfig = {
     instagram: "",
     contactEmail: "",
   },
+  marketplaces: [],
   visibility: {
     announcementBar: true,
     groupAvailability: true,
@@ -78,12 +82,12 @@ export const landingConfig: LandingConfig = {
   copy: {
     announcement: "Sua comunidade de compras inteligentes.",
     hero: {
-      eyebrow: "Deixe o garimpo com a gente",
+      eyebrow: "SEU GRUPO GRATUITO DE OFERTAS",
       headlineLines: ["Boas escolhas.", "Melhores preços."],
       description:
-        "O Popinho caça as melhores oportunidades da internet para você economizar nas suas compras. Receba ofertas, cupons e achadinhos diretamente no seu WhatsApp.",
-      cta: "Garantir minha vaga grátis",
-      microcopy: "100% gratuito. Sem mensalidade. Sem compromisso.",
+        "Receba ofertas selecionadas, cupons de desconto e achadinhos diretamente no seu WhatsApp. O Popinho garimpa. Você economiza.",
+      cta: "Entrar no grupo gratuito",
+      microcopy: "100% gratuito. Sem obrigação de compra.",
     },
     cta: {
       header: "Participar grátis",
