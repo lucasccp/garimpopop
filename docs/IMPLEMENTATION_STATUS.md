@@ -59,5 +59,6 @@
 - [x] Vitrine ilustrativa conferida em 320/390/1188 px; quatro imagens carregadas, sem erros ou rolagem horizontal; 18 testes aprovados.
 - Perguntas frequentes e logos de marketplaces continuam ocultos; nenhuma nova fase iniciada.
 - [x] Chamada final reequilibrada após feedback: faixa clara sem painel escuro arredondado ou marca decorativa repetida; conteúdo centralizado no celular e duas colunas no computador, com Popinho proporcional e inteiro.
+- [x] Chamada final removida posteriormente a pedido do usuário por repetição; a apresentação do Popinho agora é seguida diretamente pelo rodapé.
 
 ## Fase 2 — não iniciada (aguarda aprovação explícita)

@@ -12,7 +12,6 @@ import { BenefitsGrid } from "@/components/landing/BenefitsGrid";
 import { CategoriesSection } from "@/components/landing/CategoriesSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { MeetPopinho } from "@/components/landing/MeetPopinho";
-import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Footer } from "@/components/landing/Footer";
 import { StickyMobileCTA } from "@/components/landing/StickyMobileCTA";
 import { SocialProofToast } from "@/components/landing/SocialProofToast";
@@ -80,7 +79,6 @@ function Index() {
         <HowItWorks />
         <CategoriesSection />
         <MeetPopinho />
-        <FinalCTA />
       </main>
       <Footer />
       {visibility.stickyMobileCta && <StickyMobileCTA />}
