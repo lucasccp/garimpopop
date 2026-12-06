@@ -1,10 +1,11 @@
 # Fase 2 — Supabase, autenticação e painel administrativo
 
 ## Remoção do Google e acesso por e-mail/senha
+- [x] Corrigir criação de senha após convite e sessão restaurada; 25 testes aprovados, lint sem erros e visitante bloqueado; validação com sessão real depende do titular.
 - [x] Confirmar que a conta indicada já possui perfil ativo e papel admin; não criar duplicata.
 - [x] Remover login Google, callback e diagnóstico de IA associado; manter login por e-mail/senha.
 - [x] Validar regressão (59 testes), lint sem erros, compilação automática e login/recuperação em 320/619/1440 px; callback Google retorna 404.
-- [ ] Confirmar primeiro acesso com a conta real — bloqueio: confirmação do convite e definição pessoal da senha pendentes.
+- [ ] Confirmar primeiro acesso com a conta real — bloqueio: e-mail confirmado; definição pessoal da senha pendente.
 
 - [x] Validar conexão com o Supabase externo `hkqxsozohsgitbobgkhq`, schema vazio e variáveis presentes.
 - [x] Criar modelo de dados, relacionamentos, constraints, índices, auditoria e RLS.
@@ -13,7 +14,7 @@
 - [x] Adicionar serviços, validações e testes de regras e segurança.
 - [x] Executar regressão da landing, testes, TypeScript, lint, build e navegador sem sessão.
 - [x] Atualizar documentação e entregar checkpoint; não iniciar Fase 3 nem publicar.
-- [ ] Validar login/logout, recuperação e painel com conta administrativa real — bloqueio: conta criada por convite, confirmação e autenticação do proprietário pendentes.
+- [ ] Validar login/logout, recuperação e painel com conta administrativa real — bloqueio: e-mail confirmado; senha e autenticação pessoal do proprietário pendentes, sessão externa indisponível ao agente.
 - [ ] Validar constraints/FKs e RLS com admin/editor/inativo/sem perfil em ambiente controlado — bloqueio: ambiente e sessões apropriadas não fornecidos; sem autorização para usuários de teste em produção.
 
 # Fase 1.1 — Refinamento

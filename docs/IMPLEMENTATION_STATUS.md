@@ -67,6 +67,10 @@
 
 ### Situação atual — Google removido a pedido (06/12/2026)
 
+- Correção de recuperação: convite confirmado e sessão restaurada passam a habilitar criação de senha na página de recuperação, sem novo e-mail. Nenhuma mudança de permissões ou senha feita pelo agente.
+- Estado atualizado da conta: perfil ativo, papel admin e e-mail confirmado; senha não definida na última leitura. Logs mostram envio aceito, autenticação por link e tentativas posteriores bloqueadas por limite de e-mail/links reutilizados. Primeiro login com senha ainda depende da ação privada do titular.
+- Validação da correção: 25/25 testes (convite, sessão restaurada, recuperação, logout, falha de atualização e login), lint dos arquivos alterados sem erros, compilação automática OK. Navegador em 619×529 confirmou visitante sem campos de atualização e sem erros. Fluxo com sessão real indisponível: Supabase externo não permite sessão emitida pela plataforma; não foi criada senha ou sessão de teste em produção.
+
 - Login Google, callback, diagnóstico de erros Google por IA e dependência exclusiva do AI Gateway removidos neste momento; os relatos abaixo são históricos, não representam recursos ativos.
 - Entrada administrativa apenas por e-mail e senha do Supabase externo, com validação de perfil ativo/papel no servidor e recuperação de senha preservadas. Landing e dados de negócio intactos.
 - Conta `Lucasccp.lins@gmail.com` já criada por convite; nova leitura confirmou perfil ativo e papel admin, sem confirmação do e-mail. Nenhuma duplicata ou senha padrão criada. Primeiro acesso depende de aceitar o convite e definir a senha de forma privada.

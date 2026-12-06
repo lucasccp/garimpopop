@@ -113,7 +113,9 @@ export const campaignSchema = z
 export function authErrorMessage(error: Pick<AuthError, "code">): string {
   if (error.code === "invalid_credentials") return "E-mail ou senha incorretos.";
   if (error.code === "email_not_confirmed") return "Confirme seu e-mail antes de entrar.";
-  if (error.code === "over_request_rate_limit" || error.code === "over_email_send_rate_limit")
+  if (error.code === "over_email_send_rate_limit")
+    return "O limite de envio de e-mails foi atingido. Aguarde a liberação antes de solicitar outro link. Se já abriu o convite nesta aba, acesse novamente a página de recuperação para definir sua senha.";
+  if (error.code === "over_request_rate_limit")
     return "Muitas tentativas. Aguarde um pouco antes de tentar novamente.";
   if (error.code === "same_password") return "Escolha uma senha diferente da anterior.";
   return "Não foi possível concluir. Verifique sua conexão e tente novamente.";

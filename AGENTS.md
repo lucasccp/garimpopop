@@ -44,3 +44,4 @@ use the editor.
 - Store administrative roles separately from profiles and keep role-policy helpers in a non-exposed schema; this prevents self-promotion and recursive RLS without exposing privileged RPCs.
 - Keep public configuration independent of administrative tables until the public-data phase is approved; this preserves the approved landing and deny-by-default data access.
 - Keep administrative sign-in on Supabase email/password with server-validated active profiles and separate roles; this preserves authorization without a social-login dependency.
+- Allow password setup on the reset page for authenticated invite, recovery, and restored sessions; Supabase updates only the session owner's password and administrative access still requires server authorization.

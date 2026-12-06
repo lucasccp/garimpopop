@@ -6,9 +6,11 @@ Projeto Supabase oficial: `hkqxsozohsgitbobgkhq`.
 
 Google e o diagnóstico associado foram removidos a pedido do usuário neste momento. Não configurar OAuth para este acesso.
 
-A conta `Lucasccp.lins@gmail.com` já existe, com perfil ativo e papel `admin` separado. O Supabase aceitou o envio de convite em 06/12/2026; confirmação do e-mail e definição da senha ainda pendentes. Não criar outra conta nem repetir as associações SQL abaixo para esse usuário.
+A conta `Lucasccp.lins@gmail.com` já existe, com perfil ativo e papel `admin` separado. Leitura em 06/12/2026 confirmou e-mail validado, mas senha ainda não definida. Não criar outra conta nem repetir as associações SQL abaixo para esse usuário.
 
-Aceitar o convite recebido e definir a senha de forma privada. Se necessário, usar **Esqueci minha senha** em `/admin/login` após confirmar a conta. Não enviar senha, links de acesso ou códigos no chat. Entrega do e-mail, confirmação e primeiro login real ainda não foram verificados.
+Se o convite já foi aberto, voltar a `/admin/reset-password` na mesma aba/origem: a sessão autenticada permite definir a senha sem novo e-mail. A página reconhece convite (`SIGNED_IN`), recuperação (`PASSWORD_RECOVERY`) e sessão restaurada (`INITIAL_SESSION`). Sem sessão, usar **Esqueci minha senha** e abrir somente o link mais recente, uma vez. Não enviar senha, links de acesso ou códigos no chat. Primeiro login com senha ainda não verificado.
+
+Os registros confirmaram envio de recuperação às 17:45:16 UTC e autenticação/confirmação às 17:45:32 UTC. Tentativas seguintes retornaram link inválido/expirado e limite de envio de e-mails (429). Não repetir solicitações enquanto o limite estiver ativo; não foi alterado o limite ou contratado SMTP. Se a sessão original não existir mais, aguardar liberação do envio; o tempo exato não foi confirmado.
 
 O procedimento abaixo é reservado à criação autorizada de outras contas, não à duplicação da existente.
 
