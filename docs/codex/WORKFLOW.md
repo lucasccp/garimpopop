@@ -1,0 +1,10 @@
+# Fluxo de trabalho exclusivamente Codex
+
+1. Abrir repo lucasccp/garimpopop e branch codex/retomada-fase-3 no Codex. Atualizar a branch sem reescrever histórico; verificar alterações locais antes de qualquer checkout.
+2. Executar RETOMAR. Ler documentos e reconciliar HEAD; se divergência, documentar e não sobrescrever trabalho.
+3. Executar somente fase/lote explicitamente solicitado. Fase 3A permite correções locais independentes; não contornar pré-checkpoint para recursos operacionais.
+4. Usar ambiente local/controlado, dependências conforme lockfile, variáveis locais sem segredos no Git. Não usar produção para testes de escrita. Se ambiente indisponível, solicitar apenas ação segura do titular, nunca senha/token no chat.
+5. Gestão de schema: AGENTS.md ainda reserva migrations ao Lovable. Para operar sem créditos, elaborar proposta SQL fora dos diretórios gerenciados e plano de migração de governança, com backup, staging, rollback e aprovação explícita antes de mudar regras ou aplicar SQL. Não presumir desconexão Lovable.
+6. Rodar CHECKPOINT, atualizar documentos, commit e PR. Titular revisa; somente depois solicita próxima fase. Não mergear/publicar automaticamente.
+
+Leia AGENTS.md, docs/SCOPE_REVISION.md, docs/PROJECT_ROADMAP.md, roadmap.md, docs/IMPLEMENTATION_STATUS.md, docs/CODEX_HANDOFF_PHASE3.md e docs/codex/STATE.md. Inspecione HEAD e git status; não confie apenas em checkpoints antigos. Trabalhe na branch autorizada, preserve main e histórico. Não avance fases sem aprovação explícita. Preserve TanStack Start/React/TypeScript/Tailwind/Supabase e identidade aprovada. Não altere migrations gerenciadas ou banco remoto; proponha SQL revisável e peça autorização para qualquer transição de gestão do schema. Não exponha segredos, invente dados, publique, contrate serviços ou crie anúncios. Execute testes reais disponíveis (bunx vitest run --maxWorkers=2, bun run lint, bun run build e typecheck conforme scripts); registre comandos, resultados e bloqueios. Atualize STATE.md, roadmap.md, IMPLEMENTATION_STATUS.md e checkpoint da fase com evidências. Faça commit na branch e atualize PR; não faça merge automático.

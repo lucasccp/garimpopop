@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { canAccessModule, groupAvailability, isOfferCurrent, type AdminModule } from "./rules";
+import { canAccessModule, groupAvailability, type AdminModule } from "./rules";
 
 export async function readAdminIdentity(client: SupabaseClient<Database>, userId: string) {
   const { data: user, error: userError } = await client.auth.getUser();
@@ -41,7 +41,7 @@ export async function readAdminModule(
         .from("whatsapp_groups")
         .select("id", { count: "exact", head: true })
         .eq("status", "active"),
-      client.from("marketing_campaigns").select("budget,actual_spend"),
+      client.from("marketing_campaigns").select("budget,actual_spend", { count: "exact" }),
       identity.role === "admin"
         ? client
             .from("audit_logs")
@@ -56,10 +56,12 @@ export async function readAdminModule(
     const reliableGroups =
       groupCount.count === snapshots.length &&
       snapshots.every((group) => group.status !== "unavailable");
+    const completeCampaigns =
+      campaigns.data && campaigns.data.length === campaigns.count ? campaigns.data : null;
     const totalBudget =
-      campaigns.data?.reduce((sum, c) => sum + Number(c.budget ?? 0), 0) ?? null;
+      completeCampaigns?.reduce((sum, campaign) => sum + campaign.budget, 0) ?? null;
     const totalSpend =
-      campaigns.data?.reduce((sum, c) => sum + Number(c.actual_spend ?? 0), 0) ?? null;
+      completeCampaigns?.reduce((sum, campaign) => sum + campaign.actual_spend, 0) ?? null;
     return {
       authorized: true as const,
       identity,
@@ -85,24 +87,23 @@ export async function readAdminModule(
           value: reliableGroups ? snapshots.reduce((sum, group) => sum + group.spotsLeft, 0) : null,
         },
         { label: "Entradas confirmadas", value: null },
-        { label: "Ofertas ativas", value: null },
-        { label: "Investimento em campanhas", value: totalBudget },
+        { label: "Orçamento planejado de campanhas", value: totalBudget, currency: true },
         { label: "Custo por membro confirmado", value: null },
-        { label: "Gasto real em campanhas", value: totalSpend },
+        { label: "Gasto real em campanhas", value: totalSpend, currency: true },
       ],
     };
   }
+  if (module === "utm" || module === "content" || module === "budget")
+    return { authorized: true as const, identity, rows: [], count: null, metrics: [] };
+
   const table = {
     groups: "whatsapp_groups",
     "social-proof": "social_proof_events",
     campaigns: "marketing_campaigns",
-    content: "landing_page_settings",
     settings: "landing_page_settings",
     users: "admin_profiles",
     audit: "audit_logs",
     analytics: "analytics_events",
-    budget: "marketing_campaigns",
-    utm: "analytics_events",
   } as const;
   const result = await client
     .from(table[module])
@@ -115,19 +116,17 @@ export async function readAdminModule(
     title:
       "name" in row
         ? row.name
-        : "title" in row
-          ? row.title
-          : "display_name" in row
-            ? row.display_name
-            : "setting_key" in row
-              ? row.setting_key
-              : "event_name" in row
-                ? row.event_name
-                : "event_type" in row
-                  ? row.event_type
-                  : "entity_type" in row
-                    ? row.entity_type
-                    : "Registro",
+        : "display_name" in row
+          ? row.display_name
+          : "setting_key" in row
+            ? row.setting_key
+            : "event_name" in row
+              ? row.event_name
+              : "event_type" in row
+                ? row.event_type
+                : "entity_type" in row
+                  ? row.entity_type
+                  : "Registro",
     detail:
       "status" in row
         ? String(row.status)
