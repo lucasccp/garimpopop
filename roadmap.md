@@ -4,7 +4,9 @@
 - [x] Inspecionar conexão, conta administradora, schema, grants, RLS e código de autenticação.
 - [x] Executar testes críticos existentes (65 aprovados) e lint (sem erros).
 - [ ] Concluir pré-checkpoint autenticado e matriz de permissões — bloqueio: sessão do Supabase externo indisponível ao agente; ambiente controlado sem dados fictícios no banco oficial ainda não indicado.
-- [ ] Simplificar navegação e dependências comerciais — aguarda liberação do pré-checkpoint.
+- [x] Estabilizar 03A: UTM local sem eventos fictícios, formulário de orçamento, prévia local do CMS, compatibilidade das rotas legadas e auditoria do `.env`.
+- [ ] Obter aceite do lote 03A e validar campanha e permissões com sessões reais em ambiente controlado.
+- [ ] Revisar dependências comerciais remanescentes da página pública nas etapas autorizadas.
 - [ ] Implementar grupos, histórico atômico, direcionamento e disponibilidade — aguarda liberação do pré-checkpoint.
 - [ ] Implementar prova social verificada, CMS e leitura pública restrita — aguarda liberação do pré-checkpoint.
 - [ ] Implementar campanhas, orçamento e links UTM — aguarda liberação do pré-checkpoint.

@@ -19,8 +19,8 @@ describe("Administrative permissions", () => {
   });
   it("allows editors to read operational content", () => {
     expect(
-      (["groups", "offers", "marketplaces", "social-proof", "campaigns", "content"] as const).every(
-        (module) => canAccessModule("editor", module),
+      (["groups", "social-proof", "campaigns", "content", "utm"] as const).every((module) =>
+        canAccessModule("editor", module),
       ),
     ).toBe(true);
   });
@@ -29,12 +29,15 @@ describe("Administrative permissions", () => {
     expect(canAccessModule("editor", "settings")).toBe(false);
     expect(canAccessModule("editor", "audit")).toBe(false);
     expect(canAccessModule("editor", "analytics")).toBe(false);
+    expect(canAccessModule("editor", "budget")).toBe(false);
   });
   it("rejects external redirects and login/reset loops", () => {
     expect(safeAdminRedirect("https://attacker.example")).toBe("/admin/dashboard");
     expect(safeAdminRedirect("//attacker.example")).toBe("/admin/dashboard");
     expect(safeAdminRedirect("/admin/login")).toBe("/admin/dashboard");
     expect(safeAdminRedirect("/admin/groups")).toBe("/admin/groups");
+    expect(safeAdminRedirect("/admin/offers")).toBe("/admin/dashboard");
+    expect(safeAdminRedirect("/admin/marketplaces")).toBe("/admin/dashboard");
   });
 });
 

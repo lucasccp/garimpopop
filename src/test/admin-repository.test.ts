@@ -48,3 +48,15 @@ describe("Administrative server repository authorization", () => {
     expect(from.mock.calls).toHaveLength(1);
   });
 });
+
+it.each(["utm", "budget", "content"] as const)(
+  "authorizes module %s without consulting campaign settings or analytics",
+  async (module) => {
+    const { client, from } = clientFor("admin", true);
+    expect(await readAdminModule(client, "user-id", module)).toMatchObject({
+      authorized: true,
+      rows: [],
+    });
+    expect(from.mock.calls).toHaveLength(1);
+  },
+);

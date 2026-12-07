@@ -1,5 +1,15 @@
 # Implementation Status
 
+## Escopo atual — métricas da landing e Meta Ads
+
+A nova branch `codex/painel-meta-metricas` apresenta somente métricas da landing e campanhas do Meta Ads no painel de administração. A leitura real da conta Meta e a gravação de métricas aguardam configuração do servidor. O trabalho anterior de grupos, CMS e orçamento fica em histórico. Ver o [guia de configuração](METRICAS_META_ADS.md).
+
+## Fase 3A — estabilização (07/12/2026)
+
+Gerador UTM reativo no navegador, com substituição de parâmetros existentes e sem leitura ou gravação de eventos. O formulário de orçamento valida valores e datas, e passa pela função de campanha existente. O dashboard diferencia orçamento planejado de gasto registrado. O CMS oferece prévia local e informa que salvar e publicar estão indisponíveis. Endereços administrativos legados redirecionam ao dashboard sob o layout autenticado. O CTA continua direcionando ao ScanHub.
+
+GO condicionado para revisão no PR #1. A validação autenticada da Fase 2 e do pré-checkpoint permanece pendente em ambiente controlado. Evidências e escopo no [checkpoint](PHASE_03_CHECKPOINT.md#10-lote-03a--estabilização).
+
 ## Fase 3 — pré-checkpoint incompleto (06/12/2026)
 
 - Documento substitutivo lido integralmente; 16 documentos existentes, código relevante, quatro migrations, schema/grants/RLS reais revisados.

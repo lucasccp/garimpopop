@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { landingConfig } from "@/config/landing";
 import {
   getDiscountPercent,
   getGroupAvailability,
@@ -40,6 +41,11 @@ describe("group availability", () => {
 });
 
 describe("whatsapp link", () => {
+  it("accepts the approved public ScanHub destination", () => {
+    expect(landingConfig.links.whatsappGroup).toBe("https://www.scanhubapp.com.br/g/garimpopop");
+    expect(isValidWhatsAppGroupUrl(landingConfig.links.whatsappGroup)).toBe(true);
+  });
+
   it("rejects empty or non-WhatsApp links", () => {
     expect(isValidWhatsAppGroupUrl("")).toBe(false);
     expect(isValidWhatsAppGroupUrl("https://example.com/x")).toBe(false);
