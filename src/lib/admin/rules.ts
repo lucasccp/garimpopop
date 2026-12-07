@@ -101,14 +101,30 @@ export function offerDiscount(
 }
 export const campaignSchema = z
   .object({
-    budget: z.number().nonnegative(),
-    actual_spend: z.number().nonnegative(),
-    start_date: z.iso.date(),
-    end_date: z.iso.date().nullable(),
+    budget: z
+      .number("Informe um orçamento válido.")
+      .nonnegative("O orçamento não pode ser negativo.")
+      .max(999999999999.99, "O orçamento excede o valor permitido.")
+      .multipleOf(0.01, "Use até duas casas decimais."),
+    actual_spend: z
+      .number("Informe um gasto válido.")
+      .nonnegative("O gasto não pode ser negativo.")
+      .max(999999999999.99, "O gasto excede o valor permitido.")
+      .multipleOf(0.01, "Use até duas casas decimais."),
+    start_date: z.iso.date("Informe a data de início."),
+    end_date: z.iso.date().nullish(),
   })
   .refine((data) => !data.end_date || data.end_date >= data.start_date, {
     message: "O término não pode ser anterior ao início.",
+    path: ["end_date"],
   });
+export const campaignDetailsSchema = campaignSchema.safeExtend({
+  name: z.string().trim().min(2, "Informe o nome da campanha."),
+  platform: z.string().trim().min(1, "Informe a plataforma."),
+  objective: z.string().optional(),
+  status: z.enum(["draft", "active", "paused", "completed", "archived"]),
+  utm_campaign: z.string().optional(),
+});
 export function authErrorMessage(error: Pick<AuthError, "code">): string {
   if (error.code === "invalid_credentials") return "E-mail ou senha incorretos.";
   if (error.code === "email_not_confirmed") return "Confirme seu e-mail antes de entrar.";

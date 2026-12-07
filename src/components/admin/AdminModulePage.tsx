@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ShieldX, ChartNoAxesCombined, Users, Tags, Megaphone, ScrollText } from "lucide-react";
+import { ShieldX, ChartNoAxesCombined, Users, Megaphone, ScrollText } from "lucide-react";
 import { adminModuleQuery } from "@/lib/admin/queries";
 import { adminModules } from "@/lib/admin/modules";
 import { formatDateTime } from "@/lib/landing-rules";
@@ -52,10 +52,19 @@ export function AdminModulePage({ module }: { module: AdminModule }) {
               >
                 <p className="min-h-10 text-xs font-medium text-muted-foreground">{metric.label}</p>
                 <p className="mt-3 font-display text-3xl font-extrabold text-primary">
-                  {metric.value === null ? "—" : metric.value.toLocaleString("pt-BR")}
+                  {metric.value === null
+                    ? "—"
+                    : metric.value.toLocaleString(
+                        "pt-BR",
+                        metric.currency ? { style: "currency", currency: "BRL" } : undefined,
+                      )}
                 </p>
                 <p className="mt-3 text-[11px] text-muted-foreground">
-                  {metric.value === null ? "Indisponível" : "Contagem conhecida"}
+                  {metric.value === null
+                    ? "Indisponível"
+                    : metric.currency
+                      ? "Valor registrado"
+                      : "Contagem conhecida"}
                 </p>
               </div>
             ))}
@@ -74,7 +83,11 @@ export function AdminModulePage({ module }: { module: AdminModule }) {
                 empty: "Sem ocupação atualizada para acompanhar.",
                 icon: Users,
               },
-              { title: "Resumo de campanhas", empty: "Sem resultados de campanha disponíveis.", icon: Megaphone },
+              {
+                title: "Resumo de campanhas",
+                empty: "Sem resultados de campanha disponíveis.",
+                icon: Megaphone,
+              },
             ].map((item) => (
               <section key={item.title}>
                 <h2 className="text-lg text-primary">{item.title}</h2>

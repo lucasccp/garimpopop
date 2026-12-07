@@ -9,9 +9,7 @@ import {
   ShieldCheck,
   ScrollText,
   Link,
-  Document,
   CreditCard,
-  Code,
 } from "lucide-react";
 import type { AdminModule } from "./rules";
 
