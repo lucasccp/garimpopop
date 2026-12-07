@@ -3,12 +3,13 @@
 - [x] Ler a especificação substitutiva e os documentos das fases anteriores.
 - [x] Inspecionar conexão, conta administradora, schema, grants, RLS e código de autenticação.
 - [x] Executar testes críticos existentes (65 aprovados) e lint (sem erros).
-- [ ] Concluir pré-checkpoint autenticado e matriz de permissões — bloqueio: sessão do Supabase externo indisponível ao agente; ambiente controlado sem dados fictícios no banco oficial ainda não indicado.
+- [x] Login autenticado confirmado pelo titular no Codespaces. Matriz RLS com contas de teste dispensada pelo titular para esta retomada.
 - [x] Estabilizar 03A: UTM local sem eventos fictícios, formulário de orçamento, prévia local do CMS, compatibilidade das rotas legadas e auditoria do `.env`.
-- [ ] Obter aceite do lote 03A e validar campanha e permissões com sessões reais em ambiente controlado.
+- [x] Obter aceite do lote 03A. A gravação real de campanhas ficou fora da validação realizada.
 - [ ] Revisar dependências comerciais remanescentes da página pública nas etapas autorizadas.
-- [ ] Implementar grupos, histórico atômico, direcionamento e disponibilidade — aguarda liberação do pré-checkpoint.
-- [ ] Implementar prova social verificada, CMS e leitura pública restrita — aguarda liberação do pré-checkpoint.
+- [x] Implementar cadastro, edição e arquivamento de grupos, com prioridade e disponibilidade internas.
+- [ ] Integrar histórico atômico de membros após aprovação e aplicação do SQL pelo fluxo do Lovable. O CTA público segue com o ScanHub.
+- [ ] Implementar prova social verificada e leitura pública restrita no 03B. CMS pertence ao 03C.
 - [ ] Implementar campanhas, orçamento e links UTM — aguarda liberação do pré-checkpoint.
 - [ ] Preparar contratos e status de integrações futuras, atualizar dashboard — aguarda liberação do pré-checkpoint.
 - [ ] Validar segurança, auditoria, seis larguras e fluxos autenticados; completar guias e checkpoint final — aguarda ambiente de validação e implementação.

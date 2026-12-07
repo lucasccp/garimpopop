@@ -1,5 +1,9 @@
 # Implementation Status
 
+## Fase 3B — gestão inicial de grupos (07/12/2026)
+
+A conta administrativa permite cadastrar grupos em espera, editar capacidade e prioridade, pausar e arquivar. O painel indica o primeiro grupo elegível a partir de convites oficiais e ocupação recente. O histórico atômico e a prova social pública permanecem pendentes. A proposta SQL de snapshots está em [PHASE_03B_SNAPSHOTS.md](PHASE_03B_SNAPSHOTS.md). O titular aprovou o 03A e dispensou a matriz RLS com contas de teste para esta retomada.
+
 ## Fase 3A — estabilização (07/12/2026)
 
 Gerador UTM reativo no navegador, com substituição de parâmetros existentes e sem leitura ou gravação de eventos. O formulário de orçamento valida valores e datas, e passa pela função de campanha existente. O dashboard diferencia orçamento planejado de gasto registrado. O CMS oferece prévia local e informa que salvar e publicar estão indisponíveis. Endereços administrativos legados redirecionam ao dashboard sob o layout autenticado. O CTA continua direcionando ao ScanHub.

@@ -116,3 +116,15 @@ O HEAD inicial `1201413` acrescentava sete documentos à base auditada `b00d6b4`
 Os formulários foram testados com componentes renderizados e chamada de campanha simulada. Gravação real de campanhas, painel autenticado e matriz RLS com admin/editor/inativo/sem perfil aguardam sessões apropriadas em ambiente controlado. Esta execução não aplicou migrations, não escreveu no Supabase oficial e não publicou a aplicação.
 
 A revisão ocorre no [PR #1](https://github.com/lucasccp/garimpopop/pull/1). Se surgir uma regressão, corrigir na branch de trabalho antes da aprovação, preservando o histórico e mantendo desativada a gravação indevida de métricas. Antes de abrir 03B, obter aceite do 03A, fechar o pré-checkpoint autenticado e receber autorização explícita.
+
+## 11. Lote 03B — gestão inicial de grupos
+
+07/12/2026 (UTC), HEAD inicial `ed1aae4`, código `f4530d6`. O titular confirmou o login no Codespaces, aprovou 03A e autorizou a retomada de 03B, dispensando a matriz RLS com contas de teste por haver apenas uma conta operacional. A matriz permanece sem execução e as políticas vigentes foram preservadas.
+
+**GO condicionado para revisão da gestão de grupos. NO-GO para aceite integral de 03B.** Em `/admin/groups`, o cadastro usa os campos existentes da tabela e começa em espera, sem observação de ocupação atual. A edição passa pelo cliente RLS e exige admin ativo. O arquivamento preserva os registros e o histórico; edições em cima de uma versão desatualizada pedem recarregamento. A ordenação interna usa prioridade e UUID como desempate. A elegibilidade exige grupo ativo, convite oficial, contagem válida de até 24 h e vagas. A leitura pública e o ScanHub seguem como estavam.
+
+- Implementação em `CommunityGroups.tsx`, `community.functions.ts`, `community.ts`, `queries.ts` e na rota administrativa de grupos. Regressão em `community.test.ts`.
+- `NODE_USE_ENV_PROXY=1 node_modules/.bin/vitest run --maxWorkers=2`: 75/75 testes em 12 arquivos, incluindo 13 verificações de acesso anônimo e os casos de seleção de grupos.
+- `node_modules/.bin/tsc --noEmit` e `node_modules/.bin/vite build`: aprovados. `node_modules/.bin/eslint .`: 0 erros, 6 avisos preexistentes.
+- Escritas autenticadas em produção e teste de navegador autenticado ficaram fora desta execução. Nenhuma migration foi aplicada. A operação atômica está proposta em [PHASE_03B_SNAPSHOTS.md](PHASE_03B_SNAPSHOTS.md) para revisão no Lovable. A proposta SQL ainda precisa ser executada e validada em ambiente controlado.
+- Para concluir 03B, integrar a operação de snapshots depois de aplicar e validar o contrato, e definir a leitura segura e a publicação de prova social verificada. A seleção interna ainda não controla a distribuição pública. O [PR #1](https://github.com/lucasccp/garimpopop/pull/1) segue em rascunho. 03C aguarda conclusão, aceite e autorização.
