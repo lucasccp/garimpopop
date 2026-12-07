@@ -1,0 +1,1 @@
+CREATE INDEX marketing_settings_updated_by_idx ON public.marketing_settings (updated_by);

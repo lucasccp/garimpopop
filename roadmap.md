@@ -1,3 +1,13 @@
+# Growth 01 — Infraestrutura de rastreamento
+
+- [x] Ler a especificação Growth Center e registrar o novo escopo.
+- [ ] Inspecionar landing, consentimento, analytics, configurações administrativas, schema e erros atuais.
+- [ ] Implementar configurações de marketing com acesso administrativo e orçamento inicial de R$ 100.
+- [ ] Implementar consentimento, Meta Pixel condicional e eventos sem duplicidade.
+- [ ] Implementar UTMs, classificação de origem e rastreamento interno autorizado.
+- [ ] Adicionar diagnóstico com dados reais, testes, documentação e checkpoint.
+- [ ] Preservar landing, links existentes, autenticação, permissões e demais fases; não avançar para Growth 02.
+
 # Fase 3 — Gestão de divulgação e aquisição
 
 - [x] Ler a especificação substitutiva e os documentos das fases anteriores.

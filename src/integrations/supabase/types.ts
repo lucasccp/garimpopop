@@ -49,6 +49,7 @@ export type Database = {
           id: string
           occurred_at: string
           offer_id: string | null
+          page_path: string | null
           utm_campaign: string | null
           utm_content: string | null
           utm_medium: string | null
@@ -65,6 +66,7 @@ export type Database = {
           id?: string
           occurred_at?: string
           offer_id?: string | null
+          page_path?: string | null
           utm_campaign?: string | null
           utm_content?: string | null
           utm_medium?: string | null
@@ -80,6 +82,7 @@ export type Database = {
           id?: string
           occurred_at?: string
           offer_id?: string | null
+          page_path?: string | null
           utm_campaign?: string | null
           utm_content?: string | null
           utm_medium?: string | null
@@ -102,6 +105,52 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      analytics_sessions: {
+        Row: {
+          created_at: string
+          id: string
+          landing_path: string
+          origin_category: string
+          referrer_domain: string | null
+          session_id: string
+          updated_at: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          landing_path: string
+          origin_category: string
+          referrer_domain?: string | null
+          session_id: string
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          landing_path?: string
+          origin_category?: string
+          referrer_domain?: string | null
+          session_id?: string
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Relationships: []
       }
       audit_logs: {
         Row: {
@@ -345,6 +394,51 @@ export type Database = {
         }
         Relationships: []
       }
+      marketing_settings: {
+        Row: {
+          created_at: string
+          id: string
+          internal_tracking_enabled: boolean
+          meta_pixel_enabled: boolean
+          meta_pixel_id: string | null
+          monthly_budget: number
+          setting_key: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          internal_tracking_enabled?: boolean
+          meta_pixel_enabled?: boolean
+          meta_pixel_id?: string | null
+          monthly_budget?: number
+          setting_key?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          internal_tracking_enabled?: boolean
+          meta_pixel_enabled?: boolean
+          meta_pixel_id?: string | null
+          monthly_budget?: number
+          setting_key?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_settings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "admin_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       marketplaces: {
         Row: {
           created_at: string
@@ -553,6 +647,8 @@ export type Database = {
         | "whatsapp_invite_click"
         | "offer_view"
         | "group_join_confirmed"
+        | "whatsapp_group_click"
+        | "instagram_click"
       app_role: "admin" | "editor"
       campaign_status: "draft" | "active" | "paused" | "completed" | "archived"
       offer_status: "draft" | "active" | "expired" | "archived"
@@ -698,6 +794,8 @@ export const Constants = {
         "whatsapp_invite_click",
         "offer_view",
         "group_join_confirmed",
+        "whatsapp_group_click",
+        "instagram_click",
       ],
       app_role: ["admin", "editor"],
       campaign_status: ["draft", "active", "paused", "completed", "archived"],
