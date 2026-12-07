@@ -39,7 +39,9 @@ export function AdminShell() {
     await navigate({ to: "/admin/login" });
   }
   if (!identity) return null;
-  const modules = adminModules.filter((module) => canAccessModule(identity.role, module.id));
+  const modules = adminModules.filter(
+    (module) => module.id === "dashboard" && canAccessModule(identity.role, module.id),
+  );
   return (
     <div className="min-h-dvh bg-background">
       {mobileOpen && (

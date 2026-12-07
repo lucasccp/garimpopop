@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LandingMetrics } from "@/components/landing/LandingMetrics";
+import { marketingMetricsAvailable } from "@/lib/admin/marketing-metrics.functions";
 import { landingConfig } from "@/config/landing";
 import { getGroupAvailability } from "@/lib/landing-rules";
 import { AnnouncementBar } from "@/components/landing/AnnouncementBar";
@@ -39,10 +41,12 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
+  loader: () => marketingMetricsAvailable(),
   component: Index,
 });
 
 function Index() {
+  const metricsEnabled = Route.useLoaderData();
   const { visibility, copy, featuredOffers, socialProof } = landingConfig;
   const availability = getGroupAvailability(landingConfig.groupAvailability);
   const availabilityNote =
@@ -81,6 +85,7 @@ function Index() {
         <MeetPopinho />
       </main>
       <Footer />
+      {metricsEnabled && <LandingMetrics />}
       {visibility.stickyMobileCta && <StickyMobileCTA />}
       {visibility.socialProof && (
         <SocialProofToast
