@@ -1,6 +1,6 @@
 # Fase 3 — pré-checkpoint
 
-Data: 06/12/2026. **Pré-checkpoint incompleto; Fase 3 não implementada.**
+Data do pré-checkpoint: 06/12/2026. **Pré-checkpoint incompleto.** As seções 1 a 9 registram a rodada inicial. A seção 10 registra a estabilização posterior.
 
 ## 1. Resumo executivo e recomendação
 
@@ -87,3 +87,32 @@ Até haver evidência desses testes, manter o pré-checkpoint incompleto e não 
 ## 9. Custos e limites de fase
 
 Nenhum serviço contratado, cobrança, anúncio, conexão externa ou publicação. Recursos utilizados: banco existente, execução de testes e navegador de verificação. **Fase 4 não iniciada.**
+
+## 10. Lote 03A — estabilização
+
+07/12/2026 (UTC). **GO condicionado para revisão de 03A no PR #1.** A aprovação integral do pré-checkpoint continua pendente. O comando `RETOMAR` autorizou apenas correções locais independentes.
+
+O HEAD inicial `1201413` acrescentava sete documentos à base auditada `b00d6b4`. A base já continha os primeiros componentes de orçamento, UTM e CMS. O checkpoint histórico da rodada inicial precede essas mudanças. O commit `308cdc9` contém a implementação do lote.
+
+- **UTM:** `UtmLinkManager.tsx` e `utm.ts` geram e copiam no navegador. A prévia acompanha os campos, a URL preserva parâmetros alheios e fragmento, e parâmetros UTM informados substituem duplicatas. O servidor deixou de gravar `cta_click` no gerador e de consultar `analytics_events` no módulo UTM.
+- **Campanhas:** `BudgetManager.tsx`, `rules.ts` e `mutations.server.ts` ligam o formulário à função de criação existente e validam datas e valores na interface e no servidor. A consulta de campanhas substitui a lista vazia fixa. No dashboard, `repository.server.ts` e `AdminModulePage.tsx` mostram orçamento planejado e gasto real em reais. Totais ficam indisponíveis se a consulta devolver apenas parte dos registros.
+- **CMS:** `CmsPageEditor.tsx` mostra uma prévia local dos textos e informa que salvar e publicar estão indisponíveis. As funções de gravação sequencial foram retiradas. A página pública segue usando sua configuração estática.
+- **Navegação:** os endereços administrativos legados de Ofertas e Marketplaces redirecionam ao dashboard sob o layout autenticado. O menu já omitia os dois módulos. As tabelas e a vitrine pública foram preservadas.
+- **Ambiente:** a auditoria do `.env` no HEAD inicial e em suas revisões na branch classificou somente chaves publicáveis do Supabase, URLs e IDs de projeto. O arquivo local foi preservado, seu rastreamento foi retirado e `.env.example` foi adicionado sem valores.
+
+### Validações de 03A
+
+| Verificação | Resultado |
+|---|---|
+| `bun install --frozen-lockfile` | Dependências instaladas pelo lockfile. |
+| `NODE_USE_ENV_PROXY=1 bunx vitest run --maxWorkers=2` | 72/72 testes em 11 arquivos, incluindo 13 verificações reais de acesso anônimo ao Supabase. A primeira execução sem proxy falhou por DNS nesses testes. |
+| `bun run lint` e ESLint final | 0 erros, 6 avisos preexistentes de Fast Refresh. |
+| `bun run build` | Build Nitro aprovado. |
+| `node_modules/.bin/tsc --noEmit` | Aprovado. |
+| Chromium com Playwright, Vite em desenvolvimento | Landing em 320, 375, 390, 768, 1024 e 1440 px, com CTA ScanHub, sem rolagem horizontal nem erro de execução. Visitante redirecionado ao login nos cinco caminhos testados: ofertas, marketplaces, orçamento, UTM e conteúdo. O `vite preview` procurava `dist/server/server.js`, enquanto o build produz `.output`. |
+| ScanHub | A URL pública preservada retornou HTTP 307 para o domínio HTTPS `chat.whatsapp.com`. O convite individual e a entrada no grupo ficaram fora do teste. |
+| `git diff --check` | Aprovado. Nenhuma diferença na configuração pública da landing, nos assets, na árvore de rotas gerada ou nas migrations gerenciadas. |
+
+Os formulários foram testados com componentes renderizados e chamada de campanha simulada. Gravação real de campanhas, painel autenticado e matriz RLS com admin/editor/inativo/sem perfil aguardam sessões apropriadas em ambiente controlado. Esta execução não aplicou migrations, não escreveu no Supabase oficial e não publicou a aplicação.
+
+A revisão ocorre no [PR #1](https://github.com/lucasccp/garimpopop/pull/1). Se surgir uma regressão, corrigir na branch de trabalho antes da aprovação, preservando o histórico e mantendo desativada a gravação indevida de métricas. Antes de abrir 03B, obter aceite do 03A, fechar o pré-checkpoint autenticado e receber autorização explícita.
