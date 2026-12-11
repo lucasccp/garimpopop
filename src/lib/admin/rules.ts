@@ -11,6 +11,8 @@ export type AdminRole = Database["public"]["Enums"]["app_role"];
 export const moduleIds = [
   "dashboard",
   "groups",
+  "offers",
+  "marketplaces",
   "social-proof",
   "campaigns",
   "analytics",
@@ -25,6 +27,8 @@ export type AdminModule = (typeof moduleIds)[number];
 const editorModules: readonly AdminModule[] = [
   "dashboard",
   "groups",
+  "offers",
+  "marketplaces",
   "social-proof",
   "campaigns",
   "content",

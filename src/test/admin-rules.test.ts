@@ -19,9 +19,9 @@ describe("Administrative permissions", () => {
   });
   it("allows editors to read operational content", () => {
     expect(
-      (["groups", "offers", "marketplaces", "social-proof", "campaigns", "content"] as const).every(
-        (module) => canAccessModule("editor", module),
-      ),
+      (
+        ["groups", "offers", "marketplaces", "social-proof", "campaigns", "content", "utm"] as const
+      ).every((module) => canAccessModule("editor", module)),
     ).toBe(true);
   });
   it("denies editors users, permissions, private settings, analytics and audit", () => {

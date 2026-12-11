@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -24,7 +23,6 @@ import { Link as RouterLink } from "@tanstack/react-router";
 import { ExternalLink, Link, Copy, CheckCircle2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { createUtmLinkMutation } from "@/lib/admin/mutations.server";
 
 const utmSchema = z.object({
   url: z.string().url("Informe uma URL válida."),
@@ -36,7 +34,6 @@ const utmSchema = z.object({
 });
 
 export function UtmLinkManager() {
-  const [saving, setSaving] = useState(false);
   const form = useForm<z.infer<typeof utmSchema>>({
     resolver: zodResolver(utmSchema),
     defaultValues: {
@@ -49,36 +46,29 @@ export function UtmLinkManager() {
     },
   });
 
-  const createUtmLink = createUtmLinkMutation.useMutation({
-    onSuccess: () => {
-      setSaving(false);
-      toast.success("Link UTM registrado com sucesso.");
-    },
-    onError: () => {
-      setSaving(false);
-      toast.error("Não foi possível registrar o link UTM. Tente novamente.");
-    },
-  });
-
-  function buildUrl(values: z.infer<typeof utmSchema>): string {
-    const base = values.url.endsWith("?") || values.url.includes("?")
-      ? values.url.replace(/\?+$/, "")
-      : values.url;
-    const separator = base.includes("?") ? "&" : "?";
-    const params = new URLSearchParams();
-    params.set("utm_source", values.utm_source);
-    params.set("utm_medium", values.utm_medium);
-    params.set("utm_campaign", values.utm_campaign);
-    if (values.utm_term) params.set("utm_term", values.utm_term);
-    if (values.utm_content) params.set("utm_content", values.utm_content);
-    return `${base}${separator}${params.toString()}`;
+  function buildUrl(values: z.infer<typeof utmSchema>): string | null {
+    try {
+      const url = new URL(values.url);
+      url.searchParams.set("utm_source", values.utm_source);
+      url.searchParams.set("utm_medium", values.utm_medium);
+      url.searchParams.set("utm_campaign", values.utm_campaign);
+      if (values.utm_term) url.searchParams.set("utm_term", values.utm_term);
+      if (values.utm_content) url.searchParams.set("utm_content", values.utm_content);
+      return url.toString();
+    } catch {
+      return null;
+    }
   }
+
+  const values = form.watch();
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase text-secondary">Marketing · Links UTM</p>
+          <p className="mb-2 text-xs font-semibold uppercase text-secondary">
+            Marketing · Links UTM
+          </p>
           <h1 className="text-3xl text-primary">Gerador de links UTM</h1>
         </div>
         <p className="text-sm text-muted-foreground">
@@ -104,11 +94,7 @@ export function UtmLinkManager() {
                   <FormItem>
                     <FormLabel>URL de destino</FormLabel>
                     <FormControl>
-                      <Input
-                        placeholder="https://seusite.com/pagina"
-                        type="url"
-                        {...field}
-                      />
+                      <Input placeholder="https://seusite.com/pagina" type="url" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -185,7 +171,6 @@ export function UtmLinkManager() {
       </Card>
 
       {(() => {
-        const values = form.getValues();
         if (!values.url || !values.utm_source || !values.utm_medium || !values.utm_campaign) {
           return (
             <Card>
@@ -200,6 +185,15 @@ export function UtmLinkManager() {
         }
 
         const generatedUrl = buildUrl(values);
+        if (!generatedUrl) {
+          return (
+            <Card>
+              <CardContent className="p-6 text-center">
+                <p className="text-sm text-muted-foreground">Informe uma URL de destino válida.</p>
+              </CardContent>
+            </Card>
+          );
+        }
         return (
           <Card>
             <CardHeader>
@@ -237,7 +231,7 @@ export function UtmLinkManager() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  "inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  "inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 )}
               >
                 <ExternalLink className="size-4" /> Abrir link de destino

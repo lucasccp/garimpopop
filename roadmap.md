@@ -2,7 +2,8 @@
 
 - [ ] Instalar um único Meta Pixel com o ID real, PageView e Lead somente nos cliques dos CTAs do grupo — aguardando o ID numérico solicitado no novo arquivo; nenhum código de Pixel antes da resposta.
 - [x] Ler a especificação Growth Center e registrar o novo escopo.
-- [ ] Inspecionar landing, consentimento, analytics, configurações administrativas, schema e erros atuais.
+- [x] Inspecionar landing, consentimento, analytics, configurações administrativas, schema e erros atuais.
+- [x] Restabelecer a compilação do painel e a compatibilidade dos módulos existentes; 52 testes internos aprovados e verificação pública no navegador.
 - [ ] Implementar configurações de marketing com acesso administrativo e orçamento inicial de R$ 100.
 - [ ] Implementar consentimento, Meta Pixel condicional e eventos sem duplicidade.
 - [ ] Implementar UTMs, classificação de origem e rastreamento interno autorizado.

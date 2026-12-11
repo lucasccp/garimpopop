@@ -74,7 +74,11 @@ export function AdminModulePage({ module }: { module: AdminModule }) {
                 empty: "Sem ocupação atualizada para acompanhar.",
                 icon: Users,
               },
-              { title: "Resumo de campanhas", empty: "Sem resultados de campanha disponíveis.", icon: Megaphone },
+              {
+                title: "Resumo de campanhas",
+                empty: "Sem resultados de campanha disponíveis.",
+                icon: Megaphone,
+              },
             ].map((item) => (
               <section key={item.title}>
                 <h2 className="text-lg text-primary">{item.title}</h2>

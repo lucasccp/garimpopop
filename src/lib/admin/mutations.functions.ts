@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
-import type { Database } from "@/integrations/supabase/types";
 
 const campaignSchema = z.object({
   name: z.string().trim().min(2, "Informe o nome da campanha."),
@@ -24,13 +23,13 @@ export const createCampaignMutation = createServerFn({ method: "POST" })
       .insert({
         name: data.name,
         platform: data.platform,
-        objective: data.objective,
+        objective: data.objective ?? null,
         budget: data.budget,
         actual_spend: data.actual_spend,
         start_date: data.start_date,
         end_date: data.end_date ?? null,
         status: data.status,
-        utm_campaign: data.utm_campaign,
+        utm_campaign: data.utm_campaign ?? null,
       })
       .select()
       .maybeSingle();
@@ -52,7 +51,7 @@ export const updateCampaignMutation = createServerFn({ method: "POST" })
       end_date: z.string().optional().nullable(),
       status: z.enum(["draft", "active", "paused", "completed", "archived"]),
       utm_campaign: z.string().optional(),
-    })
+    }),
   )
   .handler(async ({ context, data }) => {
     const { data: updated, error } = await context.supabase
@@ -60,13 +59,13 @@ export const updateCampaignMutation = createServerFn({ method: "POST" })
       .update({
         name: data.name,
         platform: data.platform,
-        objective: data.objective,
+        objective: data.objective ?? null,
         budget: data.budget,
         actual_spend: data.actual_spend,
         start_date: data.start_date,
         end_date: data.end_date ?? null,
         status: data.status,
-        utm_campaign: data.utm_campaign,
+        utm_campaign: data.utm_campaign ?? null,
         updated_at: new Date().toISOString(),
       })
       .eq("id", data.id)
@@ -88,7 +87,7 @@ const landingSettingsSchema = z.object({
 
 type LandingSettings = z.infer<typeof landingSettingsSchema>;
 
-function settingsEntries(values: LandingSettings): Array<{ key: string; value: unknown }> {
+function settingsEntries(values: LandingSettings): Array<{ key: string; value: string }> {
   return [
     { key: "announcement", value: values.announcement },
     { key: "hero_headline", value: values.heroHeadline },
@@ -117,7 +116,7 @@ export const saveLandingSettingsMutation = createServerFn({ method: "POST" })
           updated_by: userId,
           updated_at: now,
         },
-        { onConflict: "setting_key" }
+        { onConflict: "setting_key" },
       );
       if (error) throw new Error(error.message);
     }
@@ -142,7 +141,7 @@ export const publishLandingSettingsMutation = createServerFn({ method: "POST" })
           updated_by: userId,
           updated_at: now,
         },
-        { onConflict: "setting_key" }
+        { onConflict: "setting_key" },
       );
       if (error) throw new Error(error.message);
     }

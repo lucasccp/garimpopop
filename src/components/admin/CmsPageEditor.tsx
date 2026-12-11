@@ -1,14 +1,9 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -25,7 +20,10 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { FileText, Globe, Play, Save, Archive, Eye, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { saveLandingSettingsMutation, publishLandingSettingsMutation } from "@/lib/admin/mutations.server";
+import {
+  saveLandingSettingsMutation,
+  publishLandingSettingsMutation,
+} from "@/lib/admin/mutations.functions";
 
 const cmsSchema = z.object({
   announcement: z.string().trim().min(1, "Informe o texto do anúncio."),
@@ -59,7 +57,9 @@ export function CmsPageEditor() {
     defaultValues: defaultContent,
   });
 
-  const saveSettings = saveLandingSettingsMutation.useMutation({
+  const saveSettings = useMutation({
+    mutationFn: (values: z.infer<typeof cmsSchema>) =>
+      saveLandingSettingsMutation({ data: values }),
     onSuccess: () => {
       setStatus("draft");
       setSaving(false);
@@ -71,7 +71,9 @@ export function CmsPageEditor() {
     },
   });
 
-  const publishSettings = publishLandingSettingsMutation.useMutation({
+  const publishSettings = useMutation({
+    mutationFn: (values: z.infer<typeof cmsSchema>) =>
+      publishLandingSettingsMutation({ data: values }),
     onSuccess: () => {
       setStatus("published");
       setSaving(false);
@@ -113,16 +115,12 @@ export function CmsPageEditor() {
               <SheetTitle>Pré-visualização da landing page</SheetTitle>
             </SheetHeader>
             <div className="p-6 border border-border rounded-lg bg-background">
-              <p className="text-sm text-muted-foreground mb-4">
-                {form.getValues().announcement}
-              </p>
+              <p className="text-sm text-muted-foreground mb-4">{form.getValues().announcement}</p>
               <h2 className="text-2xl font-bold text-foreground mb-2">
                 {form.getValues().heroHeadline}
               </h2>
-              <p className="text-muted-foreground mb-6">
-                {form.getValues().heroDescription}
-              </p>
-              <Button variant="primary" size="sm">
+              <p className="text-muted-foreground mb-6">{form.getValues().heroDescription}</p>
+              <Button variant="default" size="sm">
                 {form.getValues().heroCta}
               </Button>
             </div>
@@ -147,15 +145,11 @@ export function CmsPageEditor() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <form onSubmit={onPublish} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onPublish)} className="space-y-6">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               <div className="space-y-2">
                 <Label>Anúncio do topo</Label>
-                <Textarea
-                  {...form.register("announcement")}
-                  rows={2}
-                  className="min-h-[80px]"
-                />
+                <Textarea {...form.register("announcement")} rows={2} className="min-h-[80px]" />
               </div>
               <div className="space-y-2">
                 <Label>Headline hero</Label>

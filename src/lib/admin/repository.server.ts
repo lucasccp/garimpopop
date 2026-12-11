@@ -56,8 +56,7 @@ export async function readAdminModule(
     const reliableGroups =
       groupCount.count === snapshots.length &&
       snapshots.every((group) => group.status !== "unavailable");
-    const totalBudget =
-      campaigns.data?.reduce((sum, c) => sum + Number(c.budget ?? 0), 0) ?? null;
+    const totalBudget = campaigns.data?.reduce((sum, c) => sum + Number(c.budget ?? 0), 0) ?? null;
     const totalSpend =
       campaigns.data?.reduce((sum, c) => sum + Number(c.actual_spend ?? 0), 0) ?? null;
     return {
@@ -94,6 +93,8 @@ export async function readAdminModule(
   }
   const table = {
     groups: "whatsapp_groups",
+    offers: "featured_offers",
+    marketplaces: "marketplaces",
     "social-proof": "social_proof_events",
     campaigns: "marketing_campaigns",
     content: "landing_page_settings",
@@ -114,19 +115,19 @@ export async function readAdminModule(
     id: row.id,
     title:
       "name" in row
-        ? row.name
+        ? String(row.name)
         : "title" in row
-          ? row.title
+          ? String(row.title)
           : "display_name" in row
-            ? row.display_name
+            ? String(row.display_name)
             : "setting_key" in row
-              ? row.setting_key
+              ? String(row.setting_key)
               : "event_name" in row
-                ? row.event_name
+                ? String(row.event_name)
                 : "event_type" in row
-                  ? row.event_type
+                  ? String(row.event_type)
                   : "entity_type" in row
-                    ? row.entity_type
+                    ? String(row.entity_type)
                     : "Registro",
     detail:
       "status" in row

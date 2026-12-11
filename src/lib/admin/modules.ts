@@ -9,9 +9,9 @@ import {
   ShieldCheck,
   ScrollText,
   Link,
-  Document,
   CreditCard,
-  Code,
+  ShoppingBag,
+  Store,
 } from "lucide-react";
 import type { AdminModule } from "./rules";
 
@@ -29,6 +29,20 @@ export const adminModules = [
     group: "Operação",
     icon: Users,
     empty: "Nenhum grupo cadastrado.",
+  },
+  {
+    id: "offers",
+    title: "Ofertas",
+    group: "Operação",
+    icon: ShoppingBag,
+    empty: "Nenhuma oferta cadastrada.",
+  },
+  {
+    id: "marketplaces",
+    title: "Marketplaces",
+    group: "Operação",
+    icon: Store,
+    empty: "Nenhum marketplace cadastrado.",
   },
   {
     id: "social-proof",

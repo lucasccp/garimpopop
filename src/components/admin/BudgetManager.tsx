@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -24,8 +25,14 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { createCampaignMutation } from "@/lib/admin/mutations.server";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { createCampaignMutation } from "@/lib/admin/mutations.functions";
 
 const campaignSchema = z.object({
   name: z.string().trim().min(2, "Informe o nome da campanha."),
@@ -56,7 +63,9 @@ export function BudgetManager() {
     },
   });
 
-  const createCampaign = createCampaignMutation.useMutation({
+  const createCampaign = useMutation({
+    mutationFn: (values: z.infer<typeof campaignSchema>) =>
+      createCampaignMutation({ data: values }),
     onSuccess: () => {
       setSaving(false);
       toast.success("Campanha criada com sucesso.");
@@ -77,87 +86,92 @@ export function BudgetManager() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase text-secondary">Marketing · Orçamento</p>
+          <p className="mb-2 text-xs font-semibold uppercase text-secondary">
+            Marketing · Orçamento
+          </p>
           <h1 className="text-3xl text-primary">Orçamento manual de campanhas</h1>
         </div>
-        <Form {...form} onSubmit={onCreate}>
-          <Button type="submit" variant="outline" className="flex items-center gap-2">
-            <Plus className="size-4" /> Nova campanha
-          </Button>
-        </Form>
+        <Button
+          type="button"
+          variant="outline"
+          className="flex items-center gap-2"
+          onClick={() => void form.handleSubmit(onCreate)()}
+        >
+          <Plus className="size-4" /> Nova campanha
+        </Button>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>Definir orçamento e gasto real</CardTitle>
           <CardDescription>
-            Insira o orçamento planejado e o gasto confirmado para cada campanha de divulgação.
-            Os valores são usados no dashboard com dados reais.
+            Insira o orçamento planejado e o gasto confirmado para cada campanha de divulgação. Os
+            valores são usados no dashboard com dados reais.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Form {...form} onSubmit={onCreate}>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Nome da campanha</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Ex.: Divulgação grupo WhatsApp" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="platform"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Plataforma</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Ex.: Meta Ads" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="budget"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Orçamento (R$)</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="0,00" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="actual_spend"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Gasto real (R$)</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="0,00" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="status"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Status</FormLabel>
-                    <FormControl asChild>
-                      <Select {...field}>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onCreate)} className="space-y-4">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Nome da campanha</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Ex.: Divulgação grupo WhatsApp" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="platform"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Plataforma</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Ex.: Meta Ads" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="budget"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Orçamento (R$)</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder="0,00" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="actual_spend"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Gasto real (R$)</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder="0,00" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="status"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Status</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <SelectTrigger>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
@@ -169,20 +183,20 @@ export function BudgetManager() {
                           <SelectItem value="archived">Arquivada</SelectItem>
                         </SelectContent>
                       </Select>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            <CardFooter>
-              <Button type="submit" disabled={saving || createCampaign.isPending}>
-                {saving || createCampaign.isPending ? (
-                  <Loader2 className="mr-2 size-4 animate-spin" />
-                ) : null}
-                Salvar campanha
-              </Button>
-            </CardFooter>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <CardFooter>
+                <Button type="submit" disabled={saving || createCampaign.isPending}>
+                  {saving || createCampaign.isPending ? (
+                    <Loader2 className="mr-2 size-4 animate-spin" />
+                  ) : null}
+                  Salvar campanha
+                </Button>
+              </CardFooter>
+            </form>
           </Form>
         </CardContent>
       </Card>
