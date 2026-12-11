@@ -82,6 +82,10 @@ export function WhatsAppCTA({
         onClick={(event) => {
           trackMetaGroupClick(event.nativeEvent, url, landingConfig.links.whatsappGroup);
           track({ name: "cta_click", source, hasInviteLink: true });
+          if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+            event.preventDefault();
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
         }}
       >
         {label}
