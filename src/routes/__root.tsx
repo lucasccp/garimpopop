@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AdminAuthObserver } from "@/hooks/admin-auth";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieBanner } from "@/components/landing/CookieBanner";
 
 function NotFoundComponent() {
   return (
@@ -140,6 +141,7 @@ function RootComponent() {
       <AdminAuthObserver>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <CookieBanner />
         <Toaster />
       </AdminAuthObserver>
     </QueryClientProvider>

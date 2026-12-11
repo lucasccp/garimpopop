@@ -32,10 +32,7 @@ function gtag(...args: unknown[]) {
 
 // Set by the Consent Mode defaults head script.
 function askEverywhere(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    (window as unknown as { consentAskEverywhere?: boolean }).consentAskEverywhere === true
-  );
+  return true;
 }
 
 function isConsentRequiredRegion(): Promise<boolean> {
