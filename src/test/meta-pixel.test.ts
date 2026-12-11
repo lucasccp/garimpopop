@@ -10,7 +10,7 @@ vi.mock("@/lib/consent", () => ({
   },
 }));
 
-const group = "https://www.scanhubapp.com.br/g/garimpopop";
+const group = "https://chat.whatsapp.com/BPSlQm1FJwnBUWepRuD0QZ?s=cl&p=a&iam=2";
 
 beforeEach(() => {
   vi.resetModules();
