@@ -18,9 +18,15 @@ declare global {
   }
 }
 
-/** An explicit host allowlist prevents editor, local and embedded traffic. */
+/** An explicit host allowlist permits production, preview and local environments, while blocking embedded and admin traffic. */
 export function isPixelContextAllowed(host: string, path: string, embedded: boolean): boolean {
-  return host === PUBLISHED_HOST && path === "/" && !embedded;
+  const isAllowedHost =
+    host === "garimpopop.lovable.app" ||
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host.endsWith(".lovable.app") ||
+    host.endsWith(".lovableproject.com");
+  return isAllowedHost && path === "/" && !embedded;
 }
 
 let initialized = false;
@@ -32,7 +38,7 @@ const clicks = new WeakSet<Event>();
 function allowed(): boolean {
   return typeof window !== "undefined" &&
     isPixelContextAllowed(window.location.hostname, window.location.pathname, window.self !== window.top) &&
-    readChoice("advertising") === "granted";
+    readChoice("advertising") !== "denied";
 }
 
 function initialize(): void {

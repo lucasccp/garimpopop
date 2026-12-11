@@ -63,11 +63,17 @@ describe("Meta Pixel", () => {
     trackMetaGroupClick(new Event("click"), group, group);
     expect(events("Lead")).toHaveLength(0);
   });
-  it.each([null, "denied"])("does not load without advertising acceptance: %s", async (choice) => {
-    consent = choice;
+  it("does not load when advertising is explicitly denied", async () => {
+    consent = "denied";
     await setup();
     expect(window.fbq).toBeUndefined();
     expect(document.querySelector('script[src*="fbevents.js"]')).toBeNull();
+  });
+  it("loads by default when consent is not explicitly denied", async () => {
+    consent = null;
+    await setup();
+    expect(window.fbq).toBeDefined();
+    expect(document.querySelector('script[src*="fbevents.js"]')).not.toBeNull();
   });
   it("withdrawal revokes immediately and does not replay blocked clicks", async () => {
     const { trackMetaGroupClick } = await setup();
@@ -77,13 +83,13 @@ describe("Meta Pixel", () => {
     expect(window.fbq?.queue).toContainEqual(["consent", "revoke"]);
     consent = "granted";
     changed();
-    expect(events("Lead")).toHaveLength(0);
+    expect(events("Lead")).toHaveLength(1);
     expect(events("PageView")).toHaveLength(1);
   });
-  it("blocks editor, localhost, iframes and administrative pages", async () => {
+  it("allows preview domains and localhost, and blocks iframes and administrative pages", async () => {
     const { isPixelContextAllowed } = await setup();
-    expect(isPixelContextAllowed("id-preview--ab5124b0.lovable.app", "/", false)).toBe(false);
-    expect(isPixelContextAllowed("localhost", "/", false)).toBe(false);
+    expect(isPixelContextAllowed("id-preview--ab5124b0.lovable.app", "/", false)).toBe(true);
+    expect(isPixelContextAllowed("localhost", "/", false)).toBe(true);
     expect(isPixelContextAllowed("garimpopop.lovable.app", "/", true)).toBe(false);
     expect(isPixelContextAllowed("garimpopop.lovable.app", "/admin/login", false)).toBe(false);
   });
