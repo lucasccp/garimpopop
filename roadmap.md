@@ -1,6 +1,7 @@
 # Growth 01 — Infraestrutura de rastreamento
 
-- [ ] Instalar um único Meta Pixel com o ID real, PageView e Lead somente nos cliques dos CTAs do grupo — aguardando o ID numérico solicitado no novo arquivo; nenhum código de Pixel antes da resposta.
+- [x] Receber ID real 2987530111639752 e implementar um único Pixel: PageView por carregamento e Lead somente nos cliques voluntários dos CTAs do grupo, sem preview/iframe.
+- [ ] Finalizar escolha de consentimento e verificar no site publicado — aguarda resposta sobre aviso; publicação não autorizada e recebimento na Meta não verificado.
 - [x] Ler a especificação Growth Center e registrar o novo escopo.
 - [x] Inspecionar landing, consentimento, analytics, configurações administrativas, schema e erros atuais.
 - [x] Restabelecer a compilação do painel e a compatibilidade dos módulos existentes; 52 testes internos aprovados e verificação pública no navegador.

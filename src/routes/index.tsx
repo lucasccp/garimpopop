@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { mountMetaPixel } from "@/lib/meta-pixel";
 import { landingConfig } from "@/config/landing";
 import { getGroupAvailability } from "@/lib/landing-rules";
 import { AnnouncementBar } from "@/components/landing/AnnouncementBar";
@@ -43,6 +45,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useEffect(mountMetaPixel, []);
   const { visibility, copy, featuredOffers, socialProof } = landingConfig;
   const availability = getGroupAvailability(landingConfig.groupAvailability);
   const availabilityNote =

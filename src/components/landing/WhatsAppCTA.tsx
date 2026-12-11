@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowRight, Clock } from "lucide-react";
 import { landingConfig } from "@/config/landing";
 import { track, type CtaSource } from "@/lib/analytics";
+import { trackMetaGroupClick } from "@/lib/meta-pixel";
 import { isValidWhatsAppGroupUrl } from "@/lib/landing-rules";
 import { cn } from "@/lib/utils";
 
@@ -78,7 +79,10 @@ export function WhatsAppCTA({
         target="_blank"
         rel="noopener noreferrer"
         data-cta-source={source}
-        onClick={() => track({ name: "cta_click", source, hasInviteLink: true })}
+        onClick={(event) => {
+          trackMetaGroupClick(event.nativeEvent, url, landingConfig.links.whatsappGroup);
+          track({ name: "cta_click", source, hasInviteLink: true });
+        }}
       >
         {label}
         {showIcon && (
